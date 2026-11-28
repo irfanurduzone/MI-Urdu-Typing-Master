@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>یادداشت کا امتحان - Typing Zone</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .game-container {
+            background: #1a1a2e;
+            border: 2px solid #b388ff;
+            border-radius: 15px;
+            max-width: 450px;
+            width: 100%;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(179, 136, 255, 0.3);
+            position: relative;
+        }
+        .back-btn {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #6c757d;
+            color: white;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .back-btn:hover { background: #5a6268; }
+        
+        h2 { color: #b388ff; margin-bottom: 10px; font-size: 24px; }
+        p { color: #ddd; margin-bottom: 20px; font-size: 15px; }
+        
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            background: rgba(0,0,0,0.3);
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: #09111d;
+            border: 2px solid #b388ff;
+            border-radius: 10px;
+            height: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 35px;
+            cursor: pointer;
+            transition: transform 0.3s, background 0.3s;
+            user-select: none;
+        }
+
+        .card.flipped {
+            background: #302b63;
+            transform: rotateY(180deg);
+        }
+
+        .card.matched {
+            background: #00c853;
+            border-color: #00c853;
+            cursor: default;
+            transform: scale(0.95);
+        }
+
+        /* کارڈ کے اندر کا ایموجی (جو چھپا ہوا ہوتا ہے) */
+        .card .front { display: none; }
+        .card.flipped .front, .card.matched .front { display: block; }
+        .card.flipped .back, .card.matched .back { display: none; }
+
+        button.restart-btn {
+            background: #b388ff;
+            color: #000;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+            width: 100%;
+        }
+        button.restart-btn:hover { background: #d1b3ff; transform: scale(1.02); }
+        
+        #winMessage {
+            display: none;
+            color: #00c853;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="game-container">
+        <a href="index.html" class="back-btn">🔙 واپس جائیں</a>
+        
+        <h2>🧠 یادداشت کا امتحان</h2>
+        <p>کارڈز کو کھول کر ایک جیسی جوڑیاں تلاش کریں!</p>
+        
+        <div class="stats">
+            <span style="color: #ffd200;">🏆 چالیں: <span id="moves">0</span></span>
+            <span style="color: #ffd200;">✅ جوڑیاں: <span id="matches">0</span>/8</span>
+        </div>
+
+        <div id="winMessage">🎉 شاندار! آپ نے گیم جیت لی!</div>
+
+        <div class="grid-container" id="gameBoard">
+            <!-- کارڈز یہاں JavaScript سے بنیں گے -->
+        </div>
+
+        <button class="restart-btn" onclick="initGame()">🔄 دوبارہ کھیلیں</button>
+    </div>
+
+    <script>
+        const emojis = ['🍎', '🍌', '🍇', '🍉', '🍓', '🍒', '🍍', '🥝'];
+        let cards = [];
+        let flippedCards = [];
+        let matchedPairs = 0;
+        let moves = 0;
+        let lockBoard = false;
+
+        function initGame() {
+            const board = document.getElementById('gameBoard');
+            board.innerHTML = '';
+            flippedCards = [];
+            matchedPairs = 0;
+            moves = 0;
+            lockBoard = false;
+            
+            document.getElementById('moves').innerText = moves;
+            document.getElementById('matches').innerText = matchedPairs;
+            document.getElementById('winMessage').style.display = 'none';
+
+            // 8 ایموجیز کی 2 کاپیاں بنا کر شفل کریں (کل 16 کارڈز)
+            let gameCards = [...emojis, ...emojis];
+            gameCards.sort(() => Math.random() - 0.5);
+
+            // کارڈز بنائیں
+            gameCards.forEach((emoji) => {
+                const card = document.createElement('div');
+                card.classList.add('card');
+                card.dataset.emoji = emoji;
+                
+                // کارڈ کا پچھلا حصہ (الٹا ہوا)
+                const back = document.createElement('span');
+                back.classList.add('back');
+                back.innerText = '❓';
+                
+                // کارڈ کا اگلا حصہ (ایموجی)
+                const front = document.createElement('span');
+                front.classList.add('front');
+                front.innerText = emoji;
+                
+                card.appendChild(back);
+                card.appendChild(front);
+                
+                card.addEventListener('click', flipCard);
+                board.appendChild(card);
+            });
+        }
+
+        function flipCard() {
+            if (lockBoard) return;
+            if (this === flippedCards[0]) return; // ایک ہی کارڈ کو دوبارہ کلک نہ کریں
+            if (this.classList.contains('matched')) return;
+
+            this.classList.add('flipped');
+            flippedCards.push(this);
+
+            if (flippedCards.length === 2) {
+                checkMatch();
+            }
+        }
+
+        function checkMatch() {
+            moves++;
+            document.getElementById('moves').innerText = moves;
+            lockBoard = true;
+
+            const [card1, card2] = flippedCards;
+
+            if (card1.dataset.emoji === card2.dataset.emoji) {
+                // میچ ہو گیا
+                card1.classList.add('matched');
+                card2.classList.add('matched');
+                card1.classList.remove('flipped');
+                card2.classList.remove('flipped');
+                matchedPairs++;
+                document.getElementById('matches').innerText = matchedPairs;
+                flippedCards = [];
+                lockBoard = false;
+
+                if (matchedPairs === 8) {
+                    document.getElementById('winMessage').style.display = 'block';
+                }
+            } else {
+                // میچ نہیں ہوا، کارڈز واپس الٹ دیں
+                setTimeout(() => {
+                    card1.classList.remove('flipped');
+                    card2.classList.remove('flipped');
+                    flippedCards = [];
+                    lockBoard = false;
+                }, 1000);
+            }
+        }
+
+        // گیم شروع کریں
+        initGame();
+    </script>
+
+</body>
+</html>

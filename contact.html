@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رابطہ کریں - MI Urdu Typing Master</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Noto Nastaliq Urdu', 'Poppins', sans-serif;
+            background: #08080a;
+            color: #fff;
+            min-height: 100vh;
+            padding: 40px 8%;
+            line-height: 2;
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(0,240,255,0.1);
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #6dd5ff;
+            text-decoration: none;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            color: #aaa;
+            text-decoration: none;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+        .nav-links a:hover {
+            color: #6dd5ff;
+        }
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: #111115;
+            padding: 40px;
+            border-radius: 14px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        h1 {
+            color: #6dd5ff;
+            font-size: 32px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        p {
+            color: #aaa;
+            font-size: 16px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        /* ===== ڈویلپر کارڈ ===== */
+        .dev-card {
+            background: #0a0a0f;
+            border: 2px solid #25d366;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 0 20px rgba(37, 211, 102, 0.1);
+        }
+        .dev-card h2 {
+            color: #25d366;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        .dev-card p {
+            color: #ddd;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .contact-info a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #111115;
+            padding: 10px 20px;
+            border-radius: 8px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            border: 1px solid #333;
+            transition: 0.3s;
+        }
+        .contact-info a:hover {
+            border-color: #25d366;
+            color: #25d366;
+            transform: translateY(-2px);
+        }
+        .whatsapp-btn {
+            background: #25d366 !important;
+            color: #000 !important;
+            border-color: #25d366 !important;
+            font-weight: bold;
+        }
+        .whatsapp-btn:hover {
+            background: #1ebe5d !important;
+            color: #000 !important;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            color: #aaa;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #333;
+            background: #0a0a0f;
+            color: #fff;
+            font-family: inherit;
+            font-size: 16px;
+            direction: rtl;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #6dd5ff;
+        }
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #6dd5ff, #49ff87);
+            color: #000;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-submit:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 30px rgba(109,213,255,0.3);
+        }
+        .btn-back {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 30px;
+            background: #6dd5ff;
+            color: #000;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .btn-back:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(109,213,255,0.3);
+        }
+        #contactStatus {
+            text-align: center;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #555;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            margin-top: 40px;
+        }
+        @media (max-width: 600px) {
+            .navbar { flex-direction: column; text-align: center; }
+            .nav-links { justify-content: center; }
+            .container { padding: 20px; }
+            .contact-info { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== نیویگیشن ===== -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">🖊️ MI Urdu Typing Master</a>
+        <ul class="nav-links">
+            <li><a href="index.html">ہوم</a></li>
+            <li><a href="index.html#download">ڈاؤن لوڈز</a></li>
+            <li><a href="about.html">ہمارے بارے میں</a></li>
+            <li><a href="contact.html" style="color:#6dd5ff;">رابطہ</a></li>
+        </ul>
+    </nav>
+
+    <!-- ===== مین مواد ===== -->
+    <div class="container">
+        <h1>📧 رابطہ کریں</h1>
+        
+        <!-- ڈویلپر کی معلومات -->
+        <div class="dev-card">
+            <h2>👨‍💻 محمد عرفان</h2>
+            <p>سافٹ ویئر ڈویلپر</p>
+            <div class="contact-info">
+                <a href="mailto:irfanaarfeen121@gmail.com">📧 irfanaarfeen121@gmail.com</a>
+                <a href="https://wa.me/923337550347" target="_blank" class="whatsapp-btn">💬 واٹس ایپ: 03337550347</a>
+            </div>
+        </div>
+
+        <p style="color: #aaa; margin-bottom: 20px;">نیچے دیے گئے فارم سے بھی اپنا پیغام بھیج سکتے ہیں:</p>
+
+        <form id="contactForm">
+            <div class="form-group">
+                <label>آپ کا نام *</label>
+                <input type="text" id="contactName" placeholder="مکمل نام" required>
+            </div>
+            <div class="form-group">
+                <label>آپ کا ای میل *</label>
+                <input type="email" id="contactEmail" placeholder="example@email.com" required>
+            </div>
+            <div class="form-group">
+                <label>موضوع</label>
+                <input type="text" id="contactSubject" placeholder="کیا مدد چاہیے؟">
+            </div>
+            <div class="form-group">
+                <label>پیغام *</label>
+                <textarea id="contactMessage" rows="5" placeholder="اپنا پیغام یہاں لکھیں..." required></textarea>
+            </div>
+            <button type="submit" class="btn-submit">📨 پیغام بھیجیں</button>
+        </form>
+        <div id="contactStatus"></div>
+
+        <div style="text-align:center; margin-top:20px;">
+            <a href="index.html" class="btn-back">🏠 ہوم پیج پر واپس جائیں</a>
+        </div>
+    </div>
+
+    <!-- ===== فوٹر ===== -->
+    <div class="footer">
+        <p>© 2026 MI Urdu Typing Master — تمام حقوق محفوظ</p>
+    </div>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('contactName').value.trim();
+            const email = document.getElementById('contactEmail').value.trim();
+            const subject = document.getElementById('contactSubject').value.trim();
+            const message = document.getElementById('contactMessage').value.trim();
+            
+            if (!name || !email || !message) {
+                document.getElementById('contactStatus').style.color = '#ff6b6b';
+                document.getElementById('contactStatus').innerHTML = '⚠️ براہ کرم تمام ضروری فیلڈز بھریں۔';
+                return;
+            }
+            
+            // لوکل اسٹوریج میں محفوظ کریں
+            const contacts = JSON.parse(localStorage.getItem('contacts') || '[]');
+            contacts.push({
+                name: name,
+                email: email,
+                subject: subject || 'N/A',
+                message: message,
+                date: new Date().toLocaleString('ur-PK')
+            });
+            localStorage.setItem('contacts', JSON.stringify(contacts));
+            
+            document.getElementById('contactStatus').style.color = '#49ff87';
+            document.getElementById('contactStatus').innerHTML = '✅ آپ کا پیغام موصول ہوگیا! ہم جلد رابطہ کریں گے۔';
+            document.getElementById('contactForm').reset();
+            
+            console.log('نیا پیغام:', { name, email, subject, message });
+        });
+    </script>
+
+</body>
+</html>

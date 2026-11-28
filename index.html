@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MI Urdu Typing Master - Official Website</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+                /* ===== بائیں جانب اینالاگ گھڑی کا ڈیزائن ===== */
+        .custom-clock {
+            position: fixed;
+            top: 20px;
+            /* اسے سکرین کے کونے کی بجائے کارڈ کے قریب لائیں */
+            left: calc(50% - 550px); 
+            width: 100px;
+            height: 100px;
+            background: #f5e6c8;
+            border: 4px solid #ffd200;
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(255, 210, 0, 0.6), inset 0 0 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ===== نیویگیشن بار ===== */
+               /* ===== نیویگیشن بار ===== */
+        .navbar {
+            display: flex;
+            justify-content: space-between; /* لنکس کو بیچ میں اور نام کو دائیں کرنے کے لیے */
+            align-items: center;
+            padding: 10px 0 20px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            flex-wrap: wrap;
+            gap: 15px;
+            position: relative;
+            /* گھڑی سے بچنے کے لیے بائیں طرف جگہ چھوڑیں */
+            padding-left: 120px; 
+        }
+
+        /* مینو لنکس کو بیچ میں لائیں */
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px; /* لنکس کے درمیان فاصلہ */
+            flex-wrap: wrap;
+            margin: 0 auto; /* بیچ میں لانے کے لیے */
+        }
+        .nav-links a {
+            color: #aaa;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .nav-links a:hover {
+            color: #ffd200;
+        }
+
+        /* نام اور لوگو کو دائیں طرف رکھیں */
+        .navbar-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            order: 2; /* اسے دائیں طرف دھکیلنے کے لیے */
+        }
+
+        /* ===== 3D گھومنے والا لوگو (اسکرین کے دائیں کونے پر) ===== */
+        .slide-logo {
+            position: fixed;    /* کارڈ سے نکال کر اسکرین پر فکس کرنے کے لیے */
+            top: 20px;          /* اوپر سے فاصلہ */
+            right: 20px;        /* دائیں کونے سے فاصلہ */
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            box-shadow: 0 0 30px rgba(255, 210, 0, 0.3);
+            cursor: pointer;
+            flex-shrink: 0;
+            border: 2px solid rgba(255, 210, 0, 0.3);
+            text-decoration: none;
+            overflow: hidden;
+            transition: transform 1s ease-in-out, box-shadow 0.6s ease;
+            transform: rotateY(0deg) rotateX(2deg);
+            z-index: 1000;
+        }
+
+        .slide-logo img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .slide-logo.rotate-3d-1 {
+            transform: rotateY(15deg) rotateX(2deg) scale(1.02);
+            box-shadow: 0 0 40px rgba(255, 210, 0, 0.5);
+        }
+        .slide-logo.rotate-3d-2 {
+            transform: rotateY(-15deg) rotateX(2deg) scale(1.02);
+            box-shadow: 0 0 40px rgba(255, 210, 0, 0.5);
+        }
+        .slide-logo.rotate-3d-3 {
+            transform: rotateY(0deg) rotateX(2deg) scale(1);
+            box-shadow: 0 0 30px rgba(255, 210, 0, 0.3);
+        }
+        .slide-logo:hover {
+            transform: rotateY(25deg) rotateX(5deg) scale(1.1) !important;
+            box-shadow: 0 0 60px rgba(255, 210, 0, 0.6);
+        }
+
+        /* ===== نیویگیشن لنکس ===== */
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            color: #aaa;
+            text-decoration: none;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+        .nav-links a:hover {
+            color: #ffd200;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 3rem;
+            margin: 20px 0 10px 0;
+            font-weight: bold;
+            font-family: 'Jameel Noori Nastaleeq Kasheeda', Tahoma, sans-serif !important;
+            background: linear-gradient(to bottom, #fff5b2 0%, #ffd700 40%, #e6a800 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 
+                -1px -1px 0 #d4145a,  
+                 1px -1px 0 #d4145a,
+                -1px  1px 0 #d4145a,
+                 1px  1px 0 #d4145a,
+                 0px  4px 3px rgba(0, 0, 0, 0.8); 
+            transition: transform 0.3s ease;
+            letter-spacing: 1px;
+        }
+
+        h1:hover {
+            transform: scale(1.03);
+        }
+        .subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #aaa;
+            margin-bottom: 30px;
+        }
+        .badge {
+            display: inline-block;
+            background: #00c853;
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            margin: 10px 5px;
+        }
+        .badge.warning {
+            background: #ff6d00;
+        }
+        .badge.danger {
+            background: #d50000;
+        }
+        .section {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 4px solid #ffd200;
+        }
+        .section h2 {
+            color: #ffd200;
+            margin-bottom: 15px;
+            font-size: 1.6rem;
+        }
+        .section h3 {
+            color: #ffab00;
+            margin: 15px 0 10px 0;
+        }
+        .section ul, .section ol {
+            padding-left: 25px;
+            line-height: 1.8;
+        }
+        .section li {
+            margin: 8px 0;
+            color: #ddd;
+        }
+        .section li strong {
+            color: #fff;
+        }
+        .download-box {
+            background: linear-gradient(135deg, #1a237e, #0d47a1);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            margin: 25px 0;
+        }
+        .download-btn {
+            display: inline-block;
+            background: #ffd200;
+            color: #000;
+            padding: 18px 50px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 210, 0, 0.3);
+        }
+        .download-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 25px rgba(255, 210, 0, 0.5);
+        }
+        .download-btn small {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: normal;
+            color: #333;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+                /* ===== گیم کارڈز کی ڈیزائننگ اور ہوور ایفیکٹ ===== */
+        .feature-card {
+            background: rgba(255, 255, 255, 0.06);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease-in-out; /* اینیمیشن کی رفتار */
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* جب ماؤس کارڈ پر آئے تو یہ اوپر اٹھے گا، رنگ بدلے گا اور چمکے گا */
+        .feature-card:hover {
+            transform: translateY(-8px) scale(1.02); /* اوپر اٹھنا اور تھوڑا بڑا ہونا */
+            background: rgba(255, 255, 255, 0.12); /* پس منظر تھوڑا روشن */
+            border-color: #00d2ff; /* بارڈر کا رنگ نیلا ہونا */
+            box-shadow: 0 10px 25px rgba(0, 210, 255, 0.4); /* نیلا سایہ (Glow) */
+            cursor: pointer;
+        }
+
+        /* ایک چھوٹا سا تیر (Arrow) جو ہوور کرنے پر نمودار ہوگا */
+        .feature-card::after {
+            content: '👆 کلک کریں';
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #00d2ff;
+            color: #000;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 3px 10px;
+            border-radius: 20px;
+            opacity: 0;
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        /* ماؤس لانے پر 'کلک کریں' کا لیبل اوپر آ جائے گا */
+        .feature-card:hover::after {
+            bottom: 10px;
+            opacity: 1;
+        }
+
+        .feature-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        /* ماؤس لانے پر آئیکن تھوڑا سا ہلے گا */
+        .feature-card:hover .icon {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        .feature-card h4 {
+            color: #ffd200;
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+
+        .feature-card p {
+            color: #bbb;
+            font-size: 0.95rem;
+        }
+		                /* ===== موبائل کے لیے بالکل پرفیکٹ ڈیزائن (فکس) ===== */
+        @media (max-width: 768px) {
+            html, body {
+                width: 100%;
+                max-width: 100%;
+                overflow-x: hidden !important; /* سائیڈ سکرول کو زبردستی روکنے کے لیے */
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            
+            body {
+                padding: 10px;
+            }
+
+            /* کارڈ کو پوری سکرین پر فٹ کریں */
+            .container {
+                width: 100% !important;
+                max-width: 100% !important;
+                padding: 15px !important;
+                margin: 0 !important;
+                box-sizing: border-box;
+                border-radius: 10px;
+            }
+
+            /* لوگو اور گھڑی کو فکس (Fixed) ہٹا کر نارمل کریں تاکہ وہ سکرین سے باہر نہ نکلیں */
+            .custom-clock, .slide-logo {
+                position: relative !important;
+                top: 0 !important;
+                left: 0 !important;
+                right: 0 !important;
+                margin: 0 auto 15px auto !important;
+                display: block !important;
+                width: 80px;
+                height: 80px;
+            }
+            #analogClockCanvas {
+                width: 70px;
+                height: 70px;
+            }
+
+            /* نیویگیشن بار کو درمیان میں لائیں */
+            .navbar {
+                flex-direction: column;
+                align-items: center;
+                padding-top: 10px;
+                width: 100%;
+                box-sizing: border-box;
+            }
+            .navbar-left {
+                display: none; 
+            }
+            .nav-links {
+                justify-content: center;
+                padding: 0;
+                gap: 10px;
+                margin-bottom: 10px;
+                width: 100%;
+            }
+
+            /* ہیڈنگ اور ٹائٹل */
+            h1 {
+                font-size: 1.8rem !important;
+                margin: 15px 0 5px 0;
+                text-align: center;
+                width: 100%;
+            }
+            .subtitle {
+                font-size: 0.9rem;
+                text-align: center;
+                margin-bottom: 15px;
+                width: 100%;
+            }
+
+            /* ڈاؤن لوڈ بٹن */
+            .dl-btn {
+                width: 100% !important;
+                max-width: 100% !important;
+                box-sizing: border-box;
+            }
+            div[style*="display: flex; gap: 20px;"] {
+                flex-direction: column;
+                align-items: center;
+                width: 100%;
+            }
+
+            /* کارڈز کو ایک کے نیچے ایک اور پوری سکرین پر کریں */
+            .grid-2, .tools-grid {
+                display: flex;
+                flex-direction: column;
+                width: 100% !important;
+                gap: 15px;
+            }
+            .feature-card, .tool-card {
+                width: 100% !important;
+                max-width: 100% !important;
+                box-sizing: border-box;
+                margin: 0 !important;
+            }
+
+            /* پاپ اپس (Popups) کو سکرین کے حساب سے بنائیں */
+            #softwareGuideModal, #reminderGuideModal, #gameModal {
+                align-items: center !important;
+                padding: 10px !important;
+            }
+            #softwareGuideModal > div,
+            #reminderGuideModal > div,
+            #gameModal > div {
+                padding: 15px !important;
+                width: 100% !important; 
+                max-width: 100% !important;
+                margin: 0 auto;
+                max-height: 90vh !important;
+                overflow-y: auto;
+                box-sizing: border-box;
+            }
+        }
+
+				/* گیمز اور فیچرز کے کارڈز کو ایک کالم میں کریں */
+				.grid-2 {
+					grid-template-columns: 1fr !important;
+				}
+				.tools-grid {
+					grid-template-columns: 1fr !important;
+				}
+				
+				/* پاپ اپ (Popup) کو موبائل اسکرین کے حساب سے بنائیں */
+				#softwareGuideModal > div,
+				#reminderGuideModal > div,
+				#gameModal > div {
+					padding: 15px !important;
+					max-height: 85vh !important;
+				}
+				
+				/* گھڑی کا سائز چھوٹا کریں تاکہ اسکرین پر فٹ آئے */
+				.custom-clock {
+					width: 80px;
+					height: 80px;
+					top: 10px;
+					left: 10px;
+				}
+				#analogClockCanvas {
+					width: 70px;
+					height: 70px;
+				}
+				
+				/* لوگو کا سائز موبائل کے لیے ایڈجسٹ کریں */
+				.slide-logo {
+					width: 70px;
+					height: 70px;
+					top: 10px;
+					right: 10px;
+				}
+			}
+
+        /* ===== اینڈرائیڈ ایپ اور ٹولز کا سیکشن ===== */
+        .tools-section {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 4px solid #b388ff;
+        }
+        .tools-section h2 {
+            color: #b388ff;
+            margin-bottom: 8px;
+            font-size: 1.6rem;
+        }
+        .tools-section .sub-tools {
+            color: #aaa;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+        .tool-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 18px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: 0.3s;
+            text-decoration: none;
+            color: #fff;
+            display: block;
+        }
+        .tool-card:hover {
+            transform: translateY(-5px);
+            border-color: #b388ff;
+            box-shadow: 0 8px 25px rgba(179, 136, 255, 0.15);
+        }
+        .tool-card .tool-icon {
+            font-size: 2rem;
+            margin-bottom: 6px;
+            display: block;
+        }
+        .tool-card h4 {
+            color: #b388ff;
+            margin-bottom: 4px;
+            font-size: 15px;
+        }
+        .tool-card p {
+            color: #888;
+            font-size: 12px;
+        }
+        .badge-android {
+            display: inline-block;
+            background: #00c853;
+            color: #000;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 12px;
+            border-radius: 20px;
+            margin-top: 6px;
+        }
+        .badge-coming {
+            display: inline-block;
+            background: #ff6d00;
+            color: #fff;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 12px;
+            border-radius: 20px;
+            margin-top: 6px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #777;
+            font-size: 0.9rem;
+        }
+        .footer a {
+            color: #ffd200;
+        }
+        @media (max-width: 700px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            .container {
+                padding: 20px;
+            }
+            .download-btn {
+                padding: 14px 30px;
+                font-size: 1.1rem;
+            }
+            .navbar {
+                flex-direction: column;
+                align-items: center;
+            }
+            .nav-links {
+                justify-content: center;
+            }
+            .tools-grid {
+                grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            }
+        }
+        .highlight {
+            color: #ffd200;
+            font-weight: bold;
+        }
+
+        /* ===== فونٹ شامل کریں ===== */
+        @font-face {
+            font-family: 'Jameel Noori Nastaleeq Kasheeda';
+            src: url('JameelNooriNastaleeq.otf') format('opentype'); 
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        body, h1, h2, h3, h4, p, a, span, div, li, button, input, textarea {
+            font-family: 'Jameel Noori Nastaleeq Kasheeda', 'Jameel Noori Nastaleeq', Tahoma, sans-serif !important;
+        }
+
+        body {
+            font-size: 18px; 
+        }
+        h1, h2, h3 {
+            line-height: 1.6;
+        }
+            
+        /* ===== ڈاؤن لوڈ بٹن کی اینیمیشن اور ہوور ایفیکٹ ===== */
+        .dl-btn {
+            position: relative;
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center; 
+            width: 260px; 
+            padding: 15px 20px; 
+            background: linear-gradient(135deg, #ffd200, #ffb703); 
+            color: #000; 
+            border-radius: 12px; 
+            text-decoration: none; 
+            font-weight: bold; 
+            font-size: 1.1rem; 
+            box-shadow: 0 6px 0 #b37f00, 0 10px 20px rgba(255, 210, 0, 0.3); 
+            transition: all 0.2s ease-in-out; 
+            border: 1px solid #ffeb3b;
+            cursor: pointer;
+        }
+
+        .dl-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 0 #b37f00, 0 15px 30px rgba(255, 210, 0, 0.6);
+            background: linear-gradient(135deg, #ffeb3b, #ffc107);
+        }
+
+        .dl-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #b37f00;
+        }
+
+        /* ===== ٹول ٹپ ===== */
+        .dl-btn::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 110%;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            background: #1a1a2e;
+            color: #ffd200;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: normal;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            border: 1px solid #ffd200;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .dl-btn::before {
+            content: '';
+            position: absolute;
+            bottom: 105%;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 6px;
+            border-style: solid;
+            border-color: #ffd200 transparent transparent transparent;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .dl-btn:hover::after,
+        .dl-btn:hover::before {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+		
+        /* ===== بائیں جانب اینالاگ گھڑی کا ڈیزائن ===== */
+        .custom-clock {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            width: 100px;
+            height: 100px;
+            background: #f5e6c8;
+            border: 4px solid #ffd200;
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(255, 210, 0, 0.6), inset 0 0 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #analogClockCanvas {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== لوگو کارڈ کے باہر (دائیں کونے پر) ===== -->
+<a href="#" class="slide-logo" id="slideLogo" title="MI Urdu Typing Master">
+    <img src="logo.png" alt="MI Urdu Typing Master لوگو">
+</a>
+
+<div class="container">
+
+    <!-- ===== نیویگیشن بار ===== -->
+    <nav class="navbar">
+        <div class="navbar-left">
+            <span class="site-name">مسلسل محنت کامیابی کی ضامن ہے</span>
+        </div>
+                <ul class="nav-links">
+            <li><a href="index.html">ہوم</a></li>
+            <li><a href="#download">ڈاؤن لوڈز</a></li>
+            <li><a href="about.html">ہمارے بارے میں</a></li>
+            <li><a href="contact.html">رابطہ</a></li>
+        </ul>
+    </nav>
+
+    <!-- HEADER -->
+    <h1>⌨️ MI Urdu Typing Zone</h1>
+    <p class="subtitle">⚡ پاکستان کا پہلا آف لائن اردو ٹائپنگ ماسٹر</p>
+
+    <div style="text-align: center; margin-bottom: 20px;">
+        <span class="badge">✅ مکمل مفت ڈاؤن لوڈ</span>
+        <span class="badge warning">🔑 چلانے کے لیے لائسنس درکار</span>
+        <span class="badge">🛡️ وائرس پاک (تصدیق شدہ)</span>
+    </div>
+
+    <!-- دونوں بٹن ایک جیسے سائز اور رنگ میں -->
+    <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px;">
+        
+        <!-- سیٹ اپ بٹن -->
+        <a href="https://github.com/irfanurduzone/MI-Urdu-Typing-Master/releases/download/v1.0.0/2.in.1.Typing.Master.Setup.x64.1.0.0.exe" target="_blank" 
+           class="dl-btn"
+           data-tooltip="MI Urdu Typing Master download karny k liye click karein">
+            <span style="font-size: 24px; margin-bottom: 5px;">⬇️</span>
+            💻 سیٹ اپ صرف کمپیوٹر کے لیئے (Installer)
+            <span style="font-size: 0.8rem; font-weight: normal; margin-top: 5px; color: #333;">انسٹال کرنے کے لیے</span>
+        </a>
+
+        <!-- پورٹیبل بٹن -->
+        <a href="https://github.com/irfanurduzone/MI-Urdu-Typing-Master/releases/download/v1.0.0/2.in.1.Typing.Master-Portable-x641.0.0.exe" target="_blank" 
+           class="dl-btn"
+           data-tooltip="MI Urdu Typing Master download karny k liye click karein">
+            <span style="font-size: 24px; margin-bottom: 5px;">⬇️</span>
+            🚀 پورٹیبل صرف کمپیوٹر کے لیئے (Portable)
+            <span style="font-size: 0.8rem; font-weight: normal; margin-top: 5px; color: #333;">انسٹال کیے بغیر چلائیں</span>
+        </a>
+        
+    </div>
+
+    <!-- SECURITY SECTION -->
+    <div class="section" style="border-left-color: #ff3d00; background: rgba(255, 0, 0, 0.08);">
+        <h2>🛡️ سیکیورٹی گائیڈ - پڑھنا ضروری ہے!</h2>
+        <p style="color: #ff8a80; font-size: 1.1rem; margin-bottom: 15px;">
+            ⚠️ Windows آپ کو "Unknown Publisher" یا "Windows protected your PC" کی وارننگ دے سکتا ہے۔ 
+            <br><strong style="color: #ffd200;">یہ معمول کی بات ہے، فائل مکمل طور پر محفوظ ہے!</strong>
+        </p>
+
+        <h3>📌 طریقہ 1: آن لائن تصدیق</h3>
+        <p style="color: #ddd;">VirusTotal پر اپنی EXE فائل اسکین کروائیں:</p>
+        <div style="margin: 15px 0;">
+            <a href="https://www.virustotal.com" target="_blank" style="background: #1a237e; color: #fff; padding: 12px 30px; border-radius: 30px; text-decoration: none; display: inline-block; border: 1px solid #4fc3f7;">
+                🔍 VirusTotal پر اسکین کریں
+            </a>
+        </div>
+        <div class="vt-link">
+            📎 <strong>ہمارا اسکین رزلٹ (SHA256):</strong> 
+            <br><code style="color: #4fc3f7;">77ad26e2f43bec9f69a22f862a1bbfd924da8fa6e68d360035e52218b5c80b27</code>
+        </div>
+
+        <h3>📌 طریقہ 2: Windows کی وارننگ کیسے ختم کریں؟</h3>
+        <div class="steps-box">
+            <ol>
+                <li><strong>فائل پر رائٹ کلک کریں</strong> → <strong>Properties</strong></li>
+                <li><strong>General</strong> ٹیب میں <strong>"Unblock"</strong> چیک کریں</li>
+                <li><strong>Apply</strong> اور <strong>OK</strong> کریں</li>
+                <li>اگر پھر بھی وارننگ آئے تو <strong>"More Info"</strong> پھر <strong>"Run Anyway"</strong></li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- FEATURES -->
+    <div class="section">
+        <h2>✨ گیم کھیلیں</h2>
+        <div class="grid-2">
+            <a href="game.html" class="feature-card" style="text-decoration: none; cursor: pointer; display: block; color: inherit;">
+    <div class="icon">🎮</div>
+    <h4 style="color: #ffd200;">مزیدار مفت گیم</h4>
+    <p>تیز نظر گیم! 30 سیکنڈ میں کتنے پوائنٹس بنا سکتے ہیں؟ (بچوں اور بڑوں کے لیے)</p>
+</a>
+            <a href="spelling-game.html" class="feature-card" style="text-decoration: none; cursor: pointer; display: block; color: inherit;">
+    <div class="icon">🔤</div>
+    <h4 style="color: #00d2ff;">اسپیلنگ ماسٹر</h4>
+    <p>گڈمڈ انگریزی حروف کو جوڑ کر صحیح لفظ بنائیں! (انگلش سیکھنے کے لیے بہترین)</p>
+</a>
+            <a href="translator.html" class="feature-card" style="text-decoration: none; color: inherit; display: block;">
+    <div class="icon">🌐</div>
+    <h4 style="color: #00d2ff;">مفت ٹرانسلیٹر</h4>
+    <p>اردو سے انگریزی اور انگریزی سے اردو ترجمہ کریں!</p>
+</a>
+            <div class="feature-card">
+                <div class="icon">📈</div>
+                <h4>پروگریس ٹریکنگ</h4>
+                <p>اپنی پیشرفت کو ٹریک کریں اور مہارت حاصل کریں</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== اینڈرائیڈ ایپ اور مزید ٹولز ===== -->
+    <div class="tools-section" id="tools">
+        <h2>📱 اینڈرائیڈ ایپ اور مزید ٹولز</h2>
+        <p class="sub-tools">ہمارے دوسرے پروجیکٹس بھی دیکھیں</p>
+        <div class="tools-grid">
+            
+            <a href="quiz.html" class="tool-card">
+                <span class="tool-icon">📝</span>
+                <h4>مفت کوئز ٹیسٹ،، یہاں آپ کسی بھی ٹیسٹ کے لیئے تیاری کرسکتے ہیں ۔بہتر طریقے سے!</h4>
+                <p>آپریٹر اور کلرک کی تیاری</p>
+                <span class="badge-android">✅ دستیاب</span>
+            </a>
+            
+            <a href="javascript:void(0)" onclick="openReminderGuide()" class="tool-card">
+                <span class="tool-icon">⏰</span>
+                <h4>اینڈرائیڈ ریمائنڈر ایپ</h4>
+                <p>اہم کاموں کی یاد دہانی</p>
+                <span class="badge-android">ℹ️ تفصیلات دیکھیں</span>
+            </a>
+            
+            <a href="javascript:void(0)" onclick="openSoftwareGuide()" class="tool-card">
+                <span class="tool-icon">💡</span>
+                <h4>MI اردو ٹائپنگ ماسٹر کیسے کام کرتا ہے اور چلتاہے ؟ جاننے کے لیئے کلک کریں۔</h4>
+                <p>استعمال کا طریقہ اور خصوصیات</p>
+                <span class="badge-android">✅ رہنمائی</span>
+            </a>
+            
+        </div>
+    </div>
+
+    <!-- PRICING / LICENSE -->
+    <div class="section" style="border-left-color: #00c853;">
+        <h2>💰 لائسنس کی معلومات</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center;">
+            <div style="flex: 1; min-width: 200px; background: rgba(0, 0, 0, 0.3); padding: 20px; border-radius: 12px; text-align: center;">
+                <h3 style="color: #fff;">📥 مفت ٹرائل</h3>
+                <p style="color: #aaa; font-size: 1.2rem;">30 منٹ</p>
+                <p style="color: #aaa;">مکمل فیچرز</p>
+                <p style="color: #aaa;">بغیر کسی پابندی کے</p>
+            </div>
+            <div style="flex: 1; min-width: 200px; background: rgba(255, 210, 0, 0.1); padding: 20px; border-radius: 12px; text-align: center; border: 2px solid #ffd200;">
+                <h3 style="color: #ffd200;">⭐ پریمیم لائسنس</h3>
+                <p style="color: #fff; font-size: 1.8rem; font-weight: bold;">700</p>
+                <p style="color: #aaa;">(پاکستانی روپے)</p>
+                <p style="color: #aaa;">✅ لائف ٹائم اپ ڈیٹس</p>
+                <p style="color: #aaa;">✅ 24/7 واٹس ایپ سپورٹ</p>
+                <p style="color: #aaa;">✅ کوئی ایڈز نہیں</p>
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 20px; color: #aaa;">
+            📞 ادائیگی اور لائسنس حاصل کرنے کے لیے واٹس ایپ کریں: 
+            <strong style="color: #ffd200;">3337550347+92-</strong>
+        </p>
+    </div>
+
+        <!-- ABOUT -->
+    <div class="section" id="about" style="border-left-color: #b388ff;">
+        <h2>👨‍💻 ڈویلپر کے بارے میں</h2>
+        
+        <div style="background: rgba(0, 0, 0, 0.3); padding: 15px; border-radius: 10px; margin-bottom: 20px; border-right: 4px solid #b388ff;">
+            <p style="color: #fff; font-size: 1.05rem; line-height: 1.8; margin: 0;">
+                <strong>💡 سافٹ ویئر کو پیڈ رکھنے کا ہمارا مقصد:</strong><br>
+                ہمارا مقصد یہ ہے کہ آپ یہ سافٹ ویئر صرف ایک بار خریدیں۔ اس کے بعد آپ کو نہ انٹرنیٹ کی ضرورت ہوگی، نہ اشتہارات (Ads) کی پریشانی، اور نہ ہی کوئی اور مسئلہ۔ جب تک آپ کے پاس یہ لائسنس (یعنی وہ کوڈ جو آپ خریدیں گے) موجود ہے، آپ اسے ہمیشہ کے لیے پرامن طریقے سے استعمال کر سکیں گے۔
+            </p>
+        </div>
+
+        <p style="color: #ddd; line-height: 1.8; font-size: 1.05rem;">
+            یہ سافٹ ویئر (exe فائل) <strong>محمد عرفان</strong> نے تیار کی ہے۔ مقصد پاکستانی اور اردو بولنے والے طلباء و پروفیشنلز کو مفت اور بہترین ٹائپنگ سکھانا ہے۔
+        </p>
+        
+        <!-- ای میل اور سوشل میڈیا لنکس -->
+        <div style="margin-top: 15px; display: flex; gap: 20px; flex-wrap: wrap; align-items: center;">
+            <p style="margin: 0; font-size: 1.05rem;">
+                📧 <a href="https://www.facebook.com/profile.php?id=61560203874001" style="color: #ffd200; text-decoration: none;">irfanurduzone@gmail.com</a>
+            </p>
+            <p style="margin: 0; font-size: 1.05rem;">
+                📘 <a href="https://www.facebook.com/profile.php?id=61560203874001" target="_blank" style="color: #4fc3f7; text-decoration: none;">Facebook Page (facts about electronic devices)</a>
+            </p>
+        </div>
+    </div>
+
+<!-- ===== 1. سافٹ ویئر گائیڈ کا پاپ اپ ===== -->
+<div id="softwareGuideModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 9999; justify-content: center; align-items: center; padding: 20px; backdrop-filter: blur(5px);">
+    <div style="background: #1a1a2e; border: 2px solid #ffd200; border-radius: 15px; max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 25px; position: relative; text-align: right; box-shadow: 0 0 30px rgba(255, 210, 0, 0.2);">
+        <button onclick="closeSoftwareGuide()" style="position: absolute; top: 15px; left: 15px; background: #ff4d4d; color: white; border: none; border-radius: 50%; width: 35px; height: 35px; font-size: 20px; cursor: pointer; font-weight: bold;">✕</button>
+        <h2 style="color: #ffd200; margin-bottom: 15px; font-size: 22px;">💡 MI اردو ٹائپنگ ماسٹر کیسے کام کرتا ہے؟</h2>
+        <div style="color: #ddd; line-height: 1.8; font-size: 15px;">
+            <p style="margin-bottom: 15px;"><strong>📌 تعارف:</strong> یہ ایک آف لائن سافٹ ویئر ہے جو آپ کو کمپیوٹر پر تیز رفتار اردو ٹائپنگ سکھاتا ہے۔ اس میں <strong>فونیٹک (Phonetic)</strong> کی بورڈ استعمال کیا گیا ہے۔</p>
+            
+            <h3 style="color: #b388ff; margin: 15px 0 5px 0;">🌟 خاص خصوصیات:</h3>
+            <ul style="margin-right: 20px; margin-bottom: 15px;">
+                <li>ابتدائی اور درمیانہ لیولز میں ٹائپنگ کی مشق۔</li>
+                <li>رفتار (WPM)، درستگی اور غلطیوں کی لائیو رپورٹ۔</li>
+                <li>مکمل آف لائن استعمال کریں، انٹرنیٹ کی ضرورت نہیں۔</li>
+            </ul>
+
+            <h3 style="color: #b388ff; margin: 15px 0 5px 0;">🛠️ استعمال کرنے کا طریقہ:</h3>
+            <ol style="margin-right: 20px; margin-bottom: 15px;">
+                <li>سافٹ ویئر ڈاؤن لوڈ اور انسٹال کریں۔</li>
+                <li>پروگرام کھولیں، یہ آپ سے لائسنس طلب کرے گا۔</li>
+                <li>لائسنس کے لیے ہارڈ ویئر آئی ڈی (Hardware ID) واٹس ایپ پر بھیجیں۔</li>
+                <li>لائسنس ملنے کے بعد اسے درج کریں اور سافٹ ویئر فعال ہو جائے گا۔</li>
+            </ol>
+        </div>
+    </div>
+</div>
+
+<!-- ===== 2. ریمائنڈر ایپ گائیڈ کا پاپ اپ ===== -->
+<div id="reminderGuideModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 9999; justify-content: center; align-items: center; padding: 20px; backdrop-filter: blur(5px);">
+    <div style="background: #1a1a2e; border: 2px solid #00c853; border-radius: 15px; max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 25px; position: relative; text-align: right; box-shadow: 0 0 30px rgba(0, 200, 83, 0.2);">
+        <button onclick="closeReminderGuide()" style="position: absolute; top: 15px; left: 15px; background: #ff4d4d; color: white; border: none; border-radius: 50%; width: 35px; height: 35px; font-size: 20px; cursor: pointer; font-weight: bold;">✕</button>
+        <h2 style="color: #00c853; margin-bottom: 15px; font-size: 22px;">⏰ اینڈرائیڈ ریمائنڈر ایپ</h2>
+        <div style="color: #ddd; line-height: 1.8; font-size: 15px;">
+            <p style="margin-bottom: 15px;"><strong>📌 یہ ایپ کیا ہے؟</strong> یہ ایک بہترین اینڈرائیڈ ایپلیکیشن ہے جو آپ کو آپ کے روزمرہ کے اہم کاموں اور میٹنگز کے اوقات یاد دلاتی ہے۔</p>
+            
+            <h3 style="color: #b388ff; margin: 15px 0 5px 0;">🌟 خاص خصوصیات:</h3>
+            <ul style="margin-right: 20px; margin-bottom: 15px;">
+                <li>آسان اور خوبصورت یوزر انٹرفیس۔</li>
+                <li>مختلف قسم کی ساؤنڈز کے ساتھ یاد دہانی۔</li>
+                <li>روزانہ، ہفتہ وار اور ماہانہ کاموں کی سیٹنگ۔</li>
+                <li>مکمل طور پر مفت اور بغیر کسی اشتہار کے۔</li>
+            </ul>
+
+            <div style="margin-top: 20px; padding: 15px; background: rgba(0, 200, 83, 0.1); border: 1px solid #00c853; border-radius: 10px; text-align: center;">
+                <p style="margin-bottom: 10px; color: #fff;">ایپ ڈاؤن لوڈ کرنے کے لیے نیچے کلک کریں:</p>
+                <a href="https://github.com/irfanurduzone/ReminderApp" target="_blank" style="display: inline-block; background: #00c853; color: #000; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: bold;">
+                    ⬇️ GitHub سے ڈاؤن لوڈ کریں
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== گھڑی کا ڈھانچہ (کارڈ کے باہر) ===== -->
+<div class="custom-clock">
+    <canvas id="analogClockCanvas" width="100" height="100"></canvas>
+</div>
+
+<!-- ===== سارے جاوا اسکرپٹ ===== -->
+<script>
+    // 1. لوگو کی 3D اینیمیشن
+    const slideLogo = document.getElementById('slideLogo');
+    let logoState = 0;
+
+    function animateLogo3D() {
+        slideLogo.classList.remove('rotate-3d-1', 'rotate-3d-2', 'rotate-3d-3');
+        if (logoState === 0) {
+            slideLogo.classList.add('rotate-3d-1');
+            logoState = 1;
+        } else if (logoState === 1) {
+            slideLogo.classList.add('rotate-3d-2');
+            logoState = 2;
+        } else {
+            slideLogo.classList.add('rotate-3d-3');
+            logoState = 0;
+        }
+    }
+
+    slideLogo.classList.add('rotate-3d-3');
+    setInterval(animateLogo3D, 3000);
+
+    // 2. سافٹ ویئر گائیڈ کے فنکشنز
+    function openSoftwareGuide() {
+        document.getElementById('softwareGuideModal').style.display = 'flex';
+    }
+    function closeSoftwareGuide() {
+        document.getElementById('softwareGuideModal').style.display = 'none';
+    }
+
+    // 3. ریمائنڈر گائیڈ کے فنکشنز
+    function openReminderGuide() {
+        document.getElementById('reminderGuideModal').style.display = 'flex';
+    }
+    function closeReminderGuide() {
+        document.getElementById('reminderGuideModal').style.display = 'none';
+    }
+
+    // 4. کسی بھی پاپ اپ کے باہر کلک کرنے پر اسے بند کرنے کے لیے
+    window.onclick = function(event) {
+        var softwareModal = document.getElementById('softwareGuideModal');
+        var reminderModal = document.getElementById('reminderGuideModal');
+        if (event.target == softwareModal) {
+            softwareModal.style.display = "none";
+        }
+        if (event.target == reminderModal) {
+            reminderModal.style.display = "none";
+        }
+    }
+
+    // 5. اینالاگ گھڑی کو چلانے کا کوڈ
+    function drawClock() {
+        const canvas = document.getElementById('analogClockCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const radius = canvas.height / 2;
+        ctx.translate(radius, radius);
+        const innerRadius = radius * 0.9;
+        
+        function drawFace() {
+            ctx.clearRect(-radius, -radius, canvas.width, canvas.height);
+            
+            // نمبر باہر کی طرف اور گلابی رنگ میں
+            ctx.font = "bold 14px Arial";
+            ctx.fillStyle = "#ff66b2"; // گلابی رنگ
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            
+            ctx.fillText("12", 0, -innerRadius + 6);
+            ctx.fillText("3", innerRadius - 6, 0);
+            ctx.fillText("6", 0, innerRadius - 6);
+            ctx.fillText("9", -innerRadius + 6, 0);
+            
+            ctx.beginPath();
+            ctx.arc(0, 0, 3, 0, 2 * Math.PI);
+            ctx.fillStyle = "#0d1b2a";
+            ctx.fill();
+        }
+        
+        function drawTime() {
+            const now = new Date();
+            let hour = now.getHours();
+            let minute = now.getMinutes();
+            let second = now.getSeconds();
+            
+            hour = hour % 12;
+            hour = (hour * Math.PI / 6) + (minute * Math.PI / (6 * 60)) + (second * Math.PI / (360 * 60));
+            drawHand(ctx, hour, innerRadius * 0.5, 4, "#0d1b2a"); // گہرا نیلا
+            
+            minute = (minute * Math.PI / 30) + (second * Math.PI / (30 * 60));
+            drawHand(ctx, minute, innerRadius * 0.8, 3, "#0d1b2a"); // گہرا نیلا
+            
+            second = (second * Math.PI / 30);
+            drawHand(ctx, second, innerRadius * 0.9, 1.5, "#ff4d4d"); // سرخ رنگ
+        }
+        
+        function drawHand(ctx, pos, length, width, color) {
+            ctx.beginPath();
+            ctx.lineWidth = width;
+            ctx.lineCap = "round";
+            ctx.strokeStyle = color;
+            ctx.moveTo(0, 0);
+            ctx.rotate(pos);
+            ctx.lineTo(0, -length);
+            ctx.stroke();
+            ctx.rotate(-pos);
+        }
+        
+        function update() {
+            drawFace();
+            drawTime();
+        }
+        
+        update();
+        setInterval(update, 1000);
+    }
+
+    window.onload = function() {
+        drawClock();
+    }; 
+</script>
+
+</body>
+</html>
