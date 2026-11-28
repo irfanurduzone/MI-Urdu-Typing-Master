@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اسپیلنگ ماسٹر - Typing Zone</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .game-container {
+            background: #1a1a2e;
+            border: 2px solid #00d2ff;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 100%;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(0, 210, 255, 0.3);
+            position: relative;
+        }
+        .back-btn {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #6c757d;
+            color: white;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            z-index: 10;
+        }
+        .back-btn:hover { background: #5a6268; }
+        
+        h2 { color: #00d2ff; margin-bottom: 10px; font-size: 24px; }
+        p { color: #ddd; margin-bottom: 15px; font-size: 15px; }
+        
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            background: rgba(0,0,0,0.3);
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        /* اردو نام اور ایموجی دکھانے کی جگہ */
+        .word-clue {
+            background: #09111d;
+            border: 2px dashed #b388ff;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        .word-clue .emoji {
+            font-size: 50px;
+            margin-bottom: 5px;
+        }
+        .word-clue .urdu-name {
+            font-size: 32px;
+            font-weight: bold;
+            color: #ffd200;
+            font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', Tahoma, sans-serif;
+        }
+
+        /* لفظ جہاں بنایا جائے گا */
+        .word-display {
+            background: #09111d;
+            border: 2px solid #00d2ff;
+            border-radius: 10px;
+            padding: 15px;
+            font-size: 30px;
+            font-weight: bold;
+            letter-spacing: 10px;
+            min-height: 70px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+            color: #fff;
+            text-transform: uppercase;
+            direction: ltr;
+        }
+
+        /* حروف کے بٹن */
+        .letters-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .letter-btn {
+            background: #1a1a2e;
+            border: 2px solid #00d2ff;
+            color: #fff;
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            font-size: 22px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            text-transform: uppercase;
+            direction: ltr;
+        }
+
+        .letter-btn:hover {
+            background: #00d2ff;
+            color: #000;
+            transform: scale(1.1);
+        }
+
+        .letter-btn:disabled {
+            background: #333;
+            border-color: #555;
+            color: #777;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .message {
+            font-size: 20px;
+            font-weight: bold;
+            min-height: 30px;
+            margin-bottom: 15px;
+        }
+        .msg-success { color: #00c853; }
+        .msg-error { color: #ff4d4d; }
+
+        button.next-btn {
+            background: #00c853;
+            color: #000;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+            width: 100%;
+            display: none; 
+        }
+        button.next-btn:hover { background: #00e676; }
+        
+    </style>
+</head>
+<body>
+
+    <div class="game-container">
+        <a href="index.html" class="back-btn">🔙 واپس جائیں</a>
+        
+        <h2>🔤 اسپیلنگ ماسٹر</h2>
+        <p>اردو نام کو دیکھ کر صحیح انگریزی اسپیلنگ بنائیں!</p>
+        
+        <div class="stats">
+            <span style="color: #ffd200;">🏆 سکور: <span id="score">0</span></span>
+            <span style="color: #ffd200;">📝 لفظ: <span id="wordCount">1</span>/10</span>
+        </div>
+
+        <!-- اردو نام اور ایموجی -->
+        <div class="word-clue">
+            <div class="emoji" id="clueEmoji">🐘</div>
+            <div class="urdu-name" id="clueUrdu">ہاتھی</div>
+        </div>
+
+        <!-- لفظ جہاں بنایا جائے گا -->
+        <div class="word-display" id="wordDisplay"></div>
+
+        <!-- حروف کے بٹن -->
+        <div class="letters-container" id="lettersContainer"></div>
+
+        <!-- پیغام (صحیح یا غلط) -->
+        <div class="message" id="message"></div>
+
+        <!-- اگلا لفظ -->
+        <button class="next-btn" id="nextBtn" onclick="nextWord()">اگلا لفظ ➡️</button>
+    </div>
+
+    <script>
+        // گیم کے الفاظ (اردو نام اور انگریزی اسپیلنگ کے ساتھ)
+        const wordsList = [
+            { urdu: "ہاتھی", english: "ELEPHANT", emoji: "🐘" },
+            { urdu: "سیب", english: "APPLE", emoji: "🍎" },
+            { urdu: "شیر", english: "LION", emoji: "🦁" },
+            { urdu: "بندر", english: "MONKEY", emoji: "🐒" },
+            { urdu: "کتاب", english: "BOOK", emoji: "📖" },
+            { urdu: "گھر", english: "HOUSE", emoji: "🏠" },
+            { urdu: "درخت", english: "TREE", emoji: "🌳" },
+            { urdu: "پھول", english: "FLOWER", emoji: "🌸" },
+            { urdu: "مچھلی", english: "FISH", emoji: "🐟" },
+            { urdu: "پرندہ", english: "BIRD", emoji: "🐦" },
+            { urdu: "گاڑی", english: "CAR", emoji: "🚗" },
+            { urdu: "سورج", english: "SUN", emoji: "☀️" },
+            { urdu: "چاند", english: "MOON", emoji: "🌙" },
+            { urdu: "پہاڑ", english: "MOUNTAIN", emoji: "⛰️" },
+            { urdu: "پانی", english: "WATER", emoji: "💧" }
+        ];
+
+        let currentWordObj = null;
+        let typedWord = "";
+        let score = 0;
+        let wordIndex = 0;
+        let totalWords = 10; // ایک گیم میں کتنے الفاظ آئیں گے
+        let gameWords = [];
+
+        function initGame() {
+            // الفاظ کو شفل کریں اور صرف 10 اٹھائیں
+            gameWords = [...wordsList].sort(() => Math.random() - 0.5).slice(0, totalWords);
+            wordIndex = 0;
+            score = 0;
+            document.getElementById('score').innerText = score;
+            loadWord();
+        }
+
+                function loadWord() {
+            if (wordIndex >= totalWords) {
+                endGame();
+                return;
+            }
+
+            currentWordObj = gameWords[wordIndex];
+            typedWord = "";
+            document.getElementById('wordCount').innerText = wordIndex + 1;
+            document.getElementById('message').innerText = "";
+            document.getElementById('message').className = "message";
+            document.getElementById('nextBtn').style.display = "none";
+            document.getElementById('wordDisplay').innerText = "";
+            
+            // اردو نام اور ایموجی دکھائیں
+            document.getElementById('clueEmoji').innerText = currentWordObj.emoji;
+            document.getElementById('clueUrdu').innerText = currentWordObj.urdu;
+            
+            // ===== نیا کوڈ: اصل حروف کے ساتھ کچھ اضافی حروف ملانا =====
+            let targetEnglish = currentWordObj.english;
+            let letters = targetEnglish.split('');
+            
+            // 3 رینڈم (اضافی) حروف شامل کریں
+            const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+            let extraLettersCount = 4; // آپ چاہیں تو اسے 2 یا 4 بھی کر سکتے ہیں
+            for (let i = 0; i < extraLettersCount; i++) {
+                let randomChar = alphabet[Math.floor(Math.random() * alphabet.length)];
+                letters.push(randomChar);
+            }
+
+            // اب تمام حروف (اصل + اضافی) کو گڈمڈ (شفل) کریں
+            letters.sort(() => Math.random() - 0.5);
+
+            // حروف کے بٹن بنائیں
+            const container = document.getElementById('lettersContainer');
+            container.innerHTML = '';
+            
+            letters.forEach((letter) => {
+                const btn = document.createElement('button');
+                btn.classList.add('letter-btn');
+                btn.innerText = letter;
+                btn.onclick = () => handleLetterClick(btn, letter);
+                container.appendChild(btn);
+            });
+        }
+
+        function handleLetterClick(btn, letter) {
+            if (btn.disabled) return;
+            
+            typedWord += letter;
+            btn.disabled = true;
+            
+            document.getElementById('wordDisplay').innerText = typedWord;
+            
+            if (typedWord.length === currentWordObj.english.length) {
+                checkWord();
+            }
+        }
+
+        function checkWord() {
+            const msgEl = document.getElementById('message');
+            if (typedWord === currentWordObj.english) {
+                // صحیح جواب
+                score++;
+                document.getElementById('score').innerText = score;
+                msgEl.innerText = "✅ شاندار! بالکل صحیح۔";
+                msgEl.className = "message msg-success";
+                document.getElementById('nextBtn').style.display = "block";
+            } else {
+                // غلط جواب
+                msgEl.innerText = "❌ غلط اسپیلنگ! دوبارہ کوشش کریں۔";
+                msgEl.className = "message msg-error";
+                
+                setTimeout(() => {
+                    typedWord = "";
+                    document.getElementById('wordDisplay').innerText = "";
+                    document.getElementById('message').innerText = "";
+                    
+                    const buttons = document.querySelectorAll('.letter-btn');
+                    buttons.forEach(b => b.disabled = false);
+                }, 1500);
+            }
+        }
+
+        function nextWord() {
+            wordIndex++;
+            loadWord();
+        }
+
+        function endGame() {
+            document.getElementById('clueEmoji').innerText = "🎉";
+            document.getElementById('clueUrdu').innerText = "گیم مکمل!";
+            document.getElementById('wordDisplay').innerText = "";
+            document.getElementById('lettersContainer').innerHTML = "";
+            document.getElementById('message').innerText = `آپ کا کل سکور: ${score} / ${totalWords}`;
+            document.getElementById('message').className = "message msg-success";
+            document.getElementById('nextBtn').innerText = "🔄 دوبارہ کھیلیں";
+            document.getElementById('nextBtn').style.display = "block";
+            document.getElementById('nextBtn').onclick = initGame;
+        }
+
+        // گیم شروع کریں
+        initGame();
+    </script>
+
+</body>
+</html>
