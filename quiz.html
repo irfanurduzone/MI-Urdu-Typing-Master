@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>کمپیوٹر آپریٹر مشق ٹیسٹ - 50 سوالات</title>
+<title>کمپیوٹر آپریٹر مشق ٹیسٹ - 100 سوالات</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -202,49 +202,53 @@
   .form-message.success { background: #d4edda; color: #155724; }
   .form-message.error { background: #f8d7da; color: #721c24; }
 
-         .divider { margin: 20px 0; border: none; border-top: 1px solid #ddd; }
+  .divider { margin: 20px 0; border: none; border-top: 1px solid #ddd; }
 
-        /* ===== نیا فونٹ شامل کیا گیا ہے ===== */
-        @font-face {
-            font-family: 'Jameel Noori Nastaleeq Kasheeda';
-            src: url('JameelNooriNastaleeq.otf') format('opentype');
-            font-weight: normal;
-            font-style: normal;
-        }
+  /* ===== فونٹ ===== */
+  @font-face {
+    font-family: 'Jameel Noori Nastaleeq Kasheeda';
+    src: url('JameelNooriNastaleeq.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+  }
 
-        /* پورے صفحے پر فونٹ لگائیں */
-        body, h1, h2, h3, h4, p, a, span, div, li, button, input, textarea, .option, .question-text {
-            font-family: 'Jameel Noori Nastaleeq Kasheeda', 'Jameel Noori Nastaleeq', Tahoma, sans-serif !important;
-        }
+  body, h1, h2, h3, h4, p, a, span, div, li, button, input, textarea, .option, .question-text {
+    font-family: 'Jameel Noori Nastaleeq Kasheeda', 'Jameel Noori Nastaleeq', Tahoma, sans-serif !important;
+  }
 
-        /* چونکہ یہ فونٹ تھوڑا بڑا ہوتا ہے، اس لیے کوئز کے سائز کو تھوڑا ایڈجسٹ کریں */
-        body {
-            font-size: 18px;
-        }
-        .question-text {
-            font-size: 22px !important; /* سوال کو تھوڑا بڑا کریں */
-            line-height: 1.8;
-        }
-        .option {
-            font-size: 19px !important; /* آپشنز کو تھوڑا بڑا کریں */
-            line-height: 1.5;
-        }
-    </style>
+  body { font-size: 18px; }
+  .question-text { font-size: 22px !important; line-height: 1.8; }
+  .option { font-size: 19px !important; line-height: 1.5; }
+
+  /* ===== ڈراپ ڈاؤن کے لیے چھوٹا اسٹائل ===== */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    background: #f0f4ff;
+    border-bottom: 2px solid #667eea;
+  }
+  .filter-bar select {
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    font-family: inherit;
+    cursor: pointer;
+  }
+</style>
 </head>
 <body>
 <div class="container">
   <header>
     <h1>🖥️ کمپیوٹر آپریٹر مشق ٹیسٹ</h1>
-    <p>50 سوالات — بائنری اکائیاں اور کمپیوٹر کے بنیادی سوالات</p>
-	<div class="container">
-    <!-- واپسی کا بٹن یہاں لگائیں -->
-    <div style="text-align: left; margin-bottom: 15px;">
-        <a href="index.html" style="display: inline-block; background: #6c757d; color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: bold; font-family: Tahoma, sans-serif;">
-            🔙 مین ویب سائٹ پر واپس جائیں
-        </a>
-    </div>
+    <p>100 سوالات — کمپیوٹر، پاکستان سٹڈیز، اسلامیات اور جنرل نالج</p>
   </header>
 
+  <!-- اوپر والا بار: کل سوالات + بٹن -->
   <div class="top-bar">
     <span>کل سوالات: <b id="totalCount">0</b></span>
     <button class="add-btn" id="addBtn">⚙️ سوالات تبدیل کریں</button>
@@ -257,26 +261,24 @@
     <div><div class="num" id="statCorrect" style="color:#28a745">0</div><div>درست</div></div>
     <div><div class="num" id="statWrong" style="color:#dc3545">0</div><div>غلط</div></div>
   </div>
-     <div class="top-bar" style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;">
-    <span>کل سوالات: <b id="totalCount">0</b></span>
-    
-    <!-- نیا شامل کیا گیا: کیٹیگری اور شفل کا ڈراپ ڈاؤن -->
-    <div style="display: flex; gap: 10px;">
-        <select id="categorySelect" onchange="changeCategory()" style="padding: 8px; border-radius: 8px; font-size: 16px; border: 1px solid #ccc;">
-            <option value="all">تمام سوالات (100)</option>
-            <option value="computer">کمپیوٹر اور آپریٹر</option>
-            <option value="pakistan">پاکستان سٹڈیز</option>
-            <option value="islamiat">اسلامیاات</option>
-            <option value="gk">جنرل نالج</option>
-        </select>
-        
-        <select id="shuffleSelect" onchange="changeCategory()" style="padding: 8px; border-radius: 8px; font-size: 16px; border: 1px solid #ccc;">
-            <option value="yes">ترتیب بدلیں (شفل)</option>
-            <option value="no">ترتیب ویسی ہی رکھیں</option>
-        </select>
-    </div>
 
+  <!-- فلٹر بار: کیٹیگری + شفل -->
+  <div class="filter-bar">
+    <select id="categorySelect">
+      <option value="all">تمام سوالات</option>
+      <option value="computer">کمپیوٹر اور آپریٹر</option>
+      <option value="pakistan">پاکستان سٹڈیز</option>
+      <option value="islamiat">اسلامیات</option>
+      <option value="gk">جنرل نالج</option>
+      <option value="general">دیگر (شامل کردہ سوالات)</option>
+    </select>
+
+    <select id="shuffleSelect">
+      <option value="yes">ترتیب بدلیں (شفل)</option>
+      <option value="no">ترتیب ویسی ہی رکھیں</option>
+    </select>
   </div>
+
   <!-- کوئز ایریا -->
   <div class="quiz-area" id="quizArea">
     <div class="question-number" id="qNum"></div>
@@ -291,7 +293,7 @@
     <h2>🎉 ٹیسٹ مکمل!</h2>
     <div class="score-circle">
       <div id="finalScore">0</div>
-      <div class="label" id="totalLabel">/ 50</div>
+      <div class="label" id="totalLabel">/ 0</div>
     </div>
     <div class="result-message" id="resultMessage"></div>
     <div class="review-list" id="reviewList"></div>
@@ -307,10 +309,10 @@
     </p>
     <div class="form-group">
       <label>📋 سوالات کا کوڈ پیسٹ کریں:</label>
-      <textarea id="jsPasteBox" placeholder='مثال:&#10;[&#10;  { q: "سوال", options: ["ا", "ب", "ج", "د"], answer: 0, explain: "وضاحت" },&#10;  ...&#10;]'></textarea>
+      <textarea id="jsPasteBox" placeholder='مثال:&#10;[&#10;  { "q": "سوال", "options": ["ا", "ب", "ج", "د"], "answer": 0, "explain": "وضاحت", "cat": "general" },&#10;  ...&#10;]'></textarea>
     </div>
     <button class="btn" style="background:#28a745;" onclick="replaceAllQuestions()">🔄 سوالات لوڈ کریں</button>
-    <button class="btn" style="background:#6c757d;margin-top:8px;" onclick="resetToDefault()">↩️ ڈیفالٹ 50 سوالات بحال کریں</button>
+    <button class="btn" style="background:#6c757d;margin-top:8px;" onclick="resetToDefault()">↩️ ڈیفالٹ 100 سوالات بحال کریں</button>
     <div class="form-message" id="pasteMsg"></div>
 
     <hr class="divider">
@@ -346,6 +348,13 @@
     </div>
     <button class="btn" onclick="addNewQuestion()">➕ سوال شامل کریں</button>
     <div class="form-message" id="formMessage"></div>
+  </div>
+
+  <!-- 🔙 واپسی کا بٹن — نیچے -->
+  <div style="text-align: center; padding: 20px; background: #f0f4ff; border-top: 2px solid #667eea;">
+    <a href="index.html" style="display: inline-block; background: #6c757d; color: white; padding: 12px 25px; border-radius: 8px; text-decoration: none; font-weight: bold; font-family: Tahoma, sans-serif; font-size: 16px;">
+      🔙 مین ویب سائٹ پر واپس جائیں
+    </a>
   </div>
 </div>
 
