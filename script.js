@@ -21,37 +21,37 @@ const masterQuestions = [
   { q: "HTTP کا مطلب کیا ہے؟", options: ["HyperText Transfer Protocol", "High Transfer Text Protocol", "HyperText Transmission Process", "Home Transfer Protocol"], answer: 0, explain: "HyperText Transfer Protocol", cat: "computer" },
   { q: "ای میل بھیجنے کے لیے کون سا پروٹوکول استعمال ہوتا ہے؟", options: ["POP3", "SMTP", "FTP", "HTTP"], answer: 1, explain: "SMTP", cat: "computer" },
   { q: "FTP کس لیے استعمال ہوتا ہے؟", options: ["ای میل", "فائل ٹرانسفر", "ویب براؤزنگ", "چیٹنگ"], answer: 1, explain: "File Transfer Protocol", cat: "computer" },
-  { q: "Word میں Header اور Footer کہاں دکھتے ہیں؟", options: ["Normal View", "Print Layout View", "Web View", "Draft View"], answer: 1, explain: "Print Layout", cat: "computer" },
+  { q: "MS Word میں Find and Replace کھولنے کی شارٹ کٹ کی (Shortcut Key) کیا ہے؟", options: ["Ctrl + F", "Ctrl + H", "Ctrl + R", "Ctrl + G"], answer: 1, explain: "Ctrl + H سے Find and Replace ڈائیلاگ باکس کھلتا ہے", cat: "computer" },
   { q: "Subscript اور Superscript کیا ہیں؟", options: ["بڑا/چھوٹا متن", "نیچے/اوپر لکھا متن", "بولڈ/اٹالک", "انڈر لائن/اوور لائن"], answer: 1, explain: "نیچے/اوپر", cat: "computer" },
   { q: "Excel میں قطار اور کالم کا ملاپ کیا کہلاتا ہے؟", options: ["Cell", "Row", "Column", "Range"], answer: 0, explain: "Cell", cat: "computer" },
   { q: "BIOS کا مطلب کیا ہے؟", options: ["Basic Input Output System", "Binary Input Output System", "Basic Internal Operating System", "Boot Input Output Service"], answer: 0, explain: "Basic Input Output System", cat: "computer" },
   { q: "کون سی میموری سب سے تیز ہے؟", options: ["RAM", "Hard Disk", "Cache", "DVD"], answer: 2, explain: "Cache", cat: "computer" },
   { q: "Hard Disk کس قسم کی میموری ہے؟", options: ["Volatile", "Non-volatile", "Cache", "RAM"], answer: 1, explain: "Non-volatile", cat: "computer" },
-  { q: "1 GB میں کتنے بٹس ہوتے ہیں؟", options: ["1,048,576", "1,073,741,824", "8,589,934,592", "1024"], answer: 2, explain: "8,589,934,592 بٹس", cat: "computer" },
+  { q: "4 بٹس (Bits) مل کر کتنے کے برابر ہوتے ہیں؟", options: ["1 Byte", "1 Nibble", "1 KB", "2 Bytes"], answer: 1, explain: "4 بٹس = 1 Nibble (اور 8 بٹس = 1 Byte)", cat: "computer" },
 
   // ===== پاکستان سٹڈیز (26-50) =====
-  { q: "پاکستان کا قومی دن کون سا ہے؟", options: ["14 اگست", "23 مارچ", "6 ستمبر", "25 دسمبر"], answer: 0, explain: "14 اگست یوم آزادی", cat: "pakistan" },
+  { q: "قراردادِ پاکستان کب منظور ہوئی؟", options: ["14 اگست 1947", "23 مارچ 1940", "3 جون 1947", "25 دسمبر 1876"], answer: 1, explain: "قراردادِ پاکستان 23 مارچ 1940 کو منٹو پارک (اقبال پارک) لاہور میں منظور ہوئی", cat: "pakistan" },
   { q: "پاکستان کا دارالحکومت کیا ہے؟", options: ["کراچی", "لاہور", "اسلام آباد", "پشاور"], answer: 2, explain: "اسلام آباد", cat: "pakistan" },
   { q: "پاکستان کے پہلے گورنر جنرل کون تھے؟", options: ["قائد اعظم", "لیاقت علی خان", "اسکندر مرزا", "ایوب خان"], answer: 0, explain: "قائد اعظم محمد علی جناح", cat: "pakistan" },
   { q: "پاکستان کا قومی پھول کون سا ہے؟", options: ["گلاب", "چنبیلی", "سورج مکھی", "لالہ"], answer: 1, explain: "چنبیلی", cat: "pakistan" },
   { q: "پاکستان کا قومی درخت کون سا ہے؟", options: ["دیودار", "آم", "نیم", "بیر"], answer: 0, explain: "دیودار", cat: "pakistan" },
   { q: "پاکستان کا قومی پرندہ کون سا ہے؟", options: ["طوطا", "کبوتر", "چکور", "باز"], answer: 2, explain: "چکور", cat: "pakistan" },
-  { q: "پاکستان میں کل کتنے صوبے ہیں؟", options: ["3", "4", "5", "6"], answer: 1, explain: "4 صوبے", cat: "pakistan" },
+  { q: "زیارت ریذیڈنسی پاکستان کے کس صوبے میں واقع ہے؟", options: ["پنجاب", "سندھ", "بلوچستان", "خیبر پختونخوا"], answer: 2, explain: "زیارت ریذیڈنسی صوبہ بلوچستان میں واقع ہے جہاں قائداعظم نے زندگی کے آخری ایام گزارے", cat: "pakistan" },
   { q: "سب سے بڑا صوبہ رقبے کے لحاظ سے کون سا ہے؟", options: ["پنجاب", "سندھ", "بلوچستان", "خیبر پختونخوا"], answer: 2, explain: "بلوچستان", cat: "pakistan" },
   { q: "پاکستان کا سب سے بڑا شہر کون سا ہے؟", options: ["لاہور", "کراچی", "اسلام آباد", "فیصل آباد"], answer: 1, explain: "کراچی", cat: "pakistan" },
   { q: "پاکستان کا قومی ترانہ کس نے لکھا؟", options: ["علامہ اقبال", "حفیظ جالندھری", "فیض احمد فیض", "احمد فراز"], answer: 1, explain: "حفیظ جالندھری", cat: "pakistan" },
   { q: "قائد اعظم کی تاریخ پیدائش کیا ہے؟", options: ["25 دسمبر 1876", "14 اگست 1947", "23 مارچ 1940", "6 ستمبر 1965"], answer: 0, explain: "25 دسمبر 1876", cat: "pakistan" },
-  { q: "پاکستان کا سب سے بڑا ڈیم کون سا ہے؟", options: ["منگلا ڈیم", "تربیلا ڈیم", "وارسک ڈیم", "دائرہ خوش"], answer: 1, explain: "تربیلا ڈیم", cat: "pakistan" },
+  { q: "پاکستان کا سب سے بڑا ڈیم کون سا ہے؟", options: ["منگلا ڈیم", "تربیلا ڈیم", "وارسک ڈیم", "میرانی ڈیم"], answer: 1, explain: "تربیلا ڈیم دریائے سندھ پر واقع پاکستان کا سب سے بڑا ڈیم ہے", cat: "pakistan" },
   { q: "پاکستان کا سب سے اونچا پہاڑ کون سا ہے؟", options: ["K-2", "Nanga Parbat", "Rakaposhi", "Tirich Mir"], answer: 0, explain: "K-2", cat: "pakistan" },
   { q: "پاکستان کا سب سے بڑا صحرا کون سا ہے؟", options: ["صحرائے تھر", "صحرائے چولستان", "صحرائے خاران", "صحرائے بلوچستان"], answer: 0, explain: "صحرائے تھر", cat: "pakistan" },
   { q: "پاکستان کا قومی کھیل کون سا ہے؟", options: ["کرکٹ", "ہاکی", "فٹبال", "سکواش"], answer: 1, explain: "ہاکی", cat: "pakistan" },
   { q: "پاکستان کا سب سے بڑا ہوائی اڈہ کون سا ہے؟", options: ["لاہور", "کراچی", "اسلام آباد", "پشاور"], answer: 1, explain: "کراچی", cat: "pakistan" },
   { q: "پاکستان کا سب سے لمبا دریا کون سا ہے؟", options: ["دریائے سندھ", "دریائے جہلم", "دریائے چناب", "دریائے راوی"], answer: 0, explain: "دریائے سندھ", cat: "pakistan" },
-  { q: "پاکستان کا قومی پہاڑ کون سا ہے؟", options: ["K-2", "Nanga Parbat", "Rakaposhi", "Tirich Mir"], answer: 1, explain: "Nanga Parbat", cat: "pakistan" },
+  { q: "پاکستان کے پہلے وزیراعظم کون تھے؟", options: ["قائد اعظم", "لیاقت علی خان", "خواجہ ناظم الدین", "محمد علی بوگرہ"], answer: 1, explain: "لیاقت علی خان پاکستان کے پہلے وزیراعظم تھے", cat: "pakistan" },
   { q: "پاکستان کی قومی زبان کون سی ہے؟", options: ["پنجابی", "سندھی", "اردو", "بلوچی"], answer: 2, explain: "اردو", cat: "pakistan" },
   { q: "پاکستان کا قومی جانور کون سا ہے؟", options: ["شیر", "مارخور", "ہرن", "چیتا"], answer: 1, explain: "مارخور", cat: "pakistan" },
   { q: "پاکستان میں سب سے زیادہ آبادی والا صوبہ کون سا ہے؟", options: ["پنجاب", "سندھ", "بلوچستان", "خیبر پختونخوا"], answer: 0, explain: "پنجاب", cat: "pakistan" },
-  { q: "پاکستان کا قومی مشروب کون سا ہے؟", options: ["چائے", "لال شربت", "دودھ", "کافی"], answer: 1, explain: "لال شربت", cat: "pakistan" },
+  { q: "پاکستان کا قومی شاعر کسے کہا جاتا ہے؟", options: ["فیض احمد فیض", "علامہ محمد اقبال", "احمد فراز", "حفیظ جالندھری"], answer: 1, explain: "علامہ محمد اقبال کو شاعرِ مشرق اور پاکستان کا قومی شاعر کہا جاتا ہے", cat: "pakistan" },
   { q: "پاکستان کا سب سے بڑا جنگل کون سا ہے؟", options: ["چھانگا مانگا", "لال سہانرا", "کالا چٹا", "جھنگ"], answer: 0, explain: "چھانگا مانگا", cat: "pakistan" },
   { q: "پاکستان کا قومی پھل کون سا ہے؟", options: ["آم", "سیب", "کیلا", "انار"], answer: 0, explain: "آم", cat: "pakistan" },
   { q: "پاکستان کا قومی رنگ کون سا ہے؟", options: ["سبز", "سفید", "نیلا", "سرخ"], answer: 0, explain: "سبز", cat: "pakistan" },
@@ -61,50 +61,50 @@ const masterQuestions = [
   { q: "قرآن پاک میں کتنی سورتیں ہیں؟", options: ["100", "114", "120", "130"], answer: 1, explain: "114 سورتیں", cat: "islamiat" },
   { q: "قرآن پاک میں کتنے پارے ہیں؟", options: ["28", "30", "32", "35"], answer: 1, explain: "30 پارے", cat: "islamiat" },
   { q: "ہمارے نبی حضرت محمد ﷺ کی پیدائش کب ہوئی؟", options: ["571 عیسوی", "610 عیسوی", "632 عیسوی", "500 عیسوی"], answer: 0, explain: "571 عیسوی", cat: "islamiat" },
-  { q: "نماز میں کتنی رکعتیں فرض ہیں؟", options: ["2", "3", "4", "5"], answer: 3, explain: "5 نمازیں", cat: "islamiat" },
+  { q: "عشاء کی نماز میں کل کتنی رکعتیں ہوتی ہیں؟", options: ["13", "15", "17", "19"], answer: 2, explain: "عشاء کی کل 17 رکعتیں ہیں (4 فرض، 2 سنت مؤکدہ، 2 نفل، 3 وتر، 2 نفل)", cat: "islamiat" },
   { q: "زکوٰۃ کی شرح کیا ہے؟", options: ["2.5%", "5%", "10%", "20%"], answer: 0, explain: "2.5%", cat: "islamiat" },
   { q: "روزے کس مہینے میں رکھے جاتے ہیں؟", options: ["شعبان", "رمضان", "شوال", "رجب"], answer: 1, explain: "رمضان", cat: "islamiat" },
   { q: "حج کس مہینے میں ادا کیا جاتا ہے؟", options: ["رمضان", "شوال", "ذی الحج", "محرم"], answer: 2, explain: "ذی الحج", cat: "islamiat" },
   { q: "قرآن پاک کی سب سے لمبی سورت کون سی ہے؟", options: ["سورۃ البقرہ", "سورۃ آل عمران", "سورۃ النساء", "سورۃ المائدہ"], answer: 0, explain: "سورۃ البقرہ", cat: "islamiat" },
   { q: "قرآن پاک کی سب سے چھوٹی سورت کون سی ہے؟", options: ["سورۃ الکوثر", "سورۃ الاخلاص", "سورۃ الفلق", "سورۃ الناس"], answer: 0, explain: "سورۃ الکوثر", cat: "islamiat" },
   { q: "پہلی وحی کس غار میں نازل ہوئی؟", options: ["غار ثور", "غار حرا", "غار کہف", "غار صفا"], answer: 1, explain: "غار حرا", cat: "islamiat" },
-  { q: "اسلام میں کتنے آسمانی صحیفے ہیں؟", options: ["3", "4", "5", "6"], answer: 2, explain: "5 صحیفے", cat: "islamiat" },
+  { q: "غزوہ بدر کس ہجری میں پیش آیا؟", options: ["1 ہجری", "2 ہجری", "3 ہجری", "5 ہجری"], answer: 1, explain: "غزوہ بدر 2 ہجری (رمضان المبارک) میں پیش آیا", cat: "islamiat" },
   { q: "حضرت محمد ﷺ کی وفات کب ہوئی؟", options: ["610 عیسوی", "632 عیسوی", "571 عیسوی", "600 عیسوی"], answer: 1, explain: "632 عیسوی", cat: "islamiat" },
-  { q: "نماز میں کتنی رکعتیں سنت ہیں؟", options: ["2", "3", "4", "5"], answer: 3, explain: "5 نمازیں", cat: "islamiat" },
+  { q: "فجر کی نماز میں کل کتنی رکعتیں ہوتی ہیں؟", options: ["2", "4", "6", "8"], answer: 1, explain: "فجر کی کل 4 رکعتیں ہوتی ہیں (2 سنت، 2 فرض)", cat: "islamiat" },
   { q: "قبلہ کی سمت کیا ہے؟", options: ["مدینہ", "مکہ", "بیت المقدس", "طائف"], answer: 1, explain: "مکہ", cat: "islamiat" },
   { q: "قرآن پاک کس زبان میں نازل ہوا؟", options: ["عربی", "فارسی", "اردو", "عبرانی"], answer: 0, explain: "عربی", cat: "islamiat" },
-  { q: "اسلام میں کتنے فرشتے ہیں؟", options: ["3", "4", "5", "6"], answer: 1, explain: "4 فرشتے", cat: "islamiat" },
+  { q: "اسلام کے چار مشہور مقرب فرشتوں میں کون شامل نہیں ہے؟", options: ["حضرت جبرائیلؑ", "حضرت میکائیلؑ", "حضرت اسرافیلؑ", "حضرت ابوبکر صدیقؓ"], answer: 3, explain: "حضرت ابوبکر صدیقؓ صحابیِ رسول ہیں، جب کہ جبرائیل، میکائیل، اسرافیل اور عزرائیل مشہور فرشتے ہیں", cat: "islamiat" },
   { q: "پہلے خلیفہ کون تھے؟", options: ["حضرت عمر", "حضرت ابوبکر", "حضرت عثمان", "حضرت علی"], answer: 1, explain: "حضرت ابوبکر", cat: "islamiat" },
   { q: "دوسرے خلیفہ کون تھے؟", options: ["حضرت عمر", "حضرت ابوبکر", "حضرت عثمان", "حضرت علی"], answer: 0, explain: "حضرت عمر", cat: "islamiat" },
   { q: "تیسرے خلیفہ کون تھے؟", options: ["حضرت عمر", "حضرت ابوبکر", "حضرت عثمان", "حضرت علی"], answer: 2, explain: "حضرت عثمان", cat: "islamiat" },
-  { q: "چوتھے خلیفہ کون تھے؟", options: ["حضرت عمر", "حضرت ابوبکر", "حضرت عثمان", "حضرت علی"], answer: 3, explain: "حضرت علی", cat: "islamiat" },
-  { q: "اسلام میں کتنے مہینے ہیں؟", options: ["10", "11", "12", "13"], answer: 2, explain: "12 مہینے", cat: "islamiat" },
+  { q: "قرآنِ مجید کو کتابی شکل میں جمع کرنے کا حکم کس خلیفہ نے دیا؟", options: ["حضرت ابوبکر صدیقؓ", "حضرت عمر فاروقؓ", "حضرت عثمان غنیؓ", "حضرت علی المرتضیٰؓ"], answer: 0, explain: "حضرت ابوبکر صدیقؓ کے دورِ خلافت میں حضرت زید بن ثابتؓ کی نگرانی میں قرآنِ مجید جمع کیا گیا", cat: "islamiat" },
+  { q: "چار مشہور آسمانی کتابیں کون سی ہیں؟", options: ["تورات، زبور، انجیل، قرآنِ مجید", "زبور، صحیفے، انجیل، قرآنِ مجید", "تورات، زبور، حدیث، قرآنِ مجید", "انجیل، فرقان، زبور، فقہ"], answer: 0, explain: "چار مشہور آسمانی کتابیں تورات، زبور، انجیل اور قرآنِ مجید ہیں", cat: "islamiat" },
   { q: "عید الفطر کس مہینے میں آتی ہے؟", options: ["رمضان", "شوال", "ذی الحج", "محرم"], answer: 1, explain: "شوال", cat: "islamiat" },
-  { q: "عید الاضحیٰ کس مہینے میں آتی ہے؟", options: ["رمضان", "شوال", "ذی الحج", "محرم"], answer: 2, explain: "ذی الحج", cat: "islamiat" },
+  { q: "نماز کب فرض ہوئی؟", options: ["ہجرت کے وقت", "معراج کے موقع پر", "غزوہ بدر کے بعد", "صلح حدیبیہ کے وقت"], answer: 1, explain: "نماز معراج کے موقع پر فرض ہوئی", cat: "islamiat" },
   { q: "قرآن پاک میں کتنے رکوع ہیں؟", options: ["500", "540", "558", "600"], answer: 2, explain: "558 رکوع", cat: "islamiat" },
 
   // ===== جنرل نالج (76-100) =====
   { q: "دنیا کا سب سے بڑا سمندر کون سا ہے؟", options: ["بحر ہند", "بحر اوقیانوس", "بحر الکاہل", "بحر منجمد"], answer: 2, explain: "بحر الکاہل", cat: "gk" },
-  { q: "دنیا کا سب سے بڑا ملک کون سا ہے؟", options: ["چین", "روس", "امریکہ", "کینیڈا"], answer: 1, explain: "روس", cat: "gk" },
+  { q: "کس جنگ میں حضور ﷺ کے دانت مبارک شہید ہوئے؟", options: ["غزوہ بدر", "غزوہ اُحد", "غزوہ خندق", "غزوہ حنین"], answer: 1, explain: "غزوہ اُحد میں حضور ﷺ کے دانت مبارک شہید ہوئے", cat: "islamiat" },
   { q: "دنیا کا سب سے اونچا پہاڑ کون سا ہے؟", options: ["K-2", "ماؤنٹ ایورسٹ", "Nanga Parbat", "Rakaposhi"], answer: 1, explain: "ماؤنٹ ایورسٹ", cat: "gk" },
   { q: "دنیا کا سب سے لمبا دریا کون سا ہے؟", options: ["دریائے نیل", "دریائے ایمازون", "دریائے سندھ", "دریائے گنگا"], answer: 0, explain: "دریائے نیل", cat: "gk" },
-  { q: "سورج کس کے گرد گھومتا ہے؟", options: ["زمین", "چاند", "مریخ", "کوئی نہیں"], answer: 3, explain: "سورج نہیں گھومتا", cat: "gk" },
-  { q: "زمین کتنے دنوں میں سورج کا چکر لگاتی ہے؟", options: ["30 دن", "365 دن", "100 دن", "200 دن"], answer: 1, explain: "365 دن", cat: "gk" },
-  { q: "پانی کا کیمیائی فارمولا کیا ہے؟", options: ["CO2", "H2O", "O2", "NaCl"], answer: 1, explain: "H2O", cat: "gk" },
+  { q: "دنیا کا سب سے گہرا سمندر کون سا ہے؟", options: ["بحر اوقیانوس", "بحر الکاہل", "بحر ہند", "بحر منجمد شمالی"], answer: 1, explain: "بحر الکاہل (Pacific Ocean) دنیا کا سب سے گہرا سمندر ہے، جہاں ماریانا ٹرینچ واقع ہے", cat: "gk" },
+  { q: "دنیا کا سب سے بڑا جزیرہ (Island) کون سا ہے؟", options: ["گرین لینڈ (Greenland)", "آسٹریلیا", "مڈغاسکر", "بورنیو"], answer: 0, explain: "گرین لینڈ (Greenland) دنیا کا سب سے بڑا جزیرہ ہے", cat: "gk" },
+  { q: "پاکستان کا پہلا آئین کب نافذ ہوا؟", options: ["14 اگست 1947", "23 مارچ 1956", "8 جون 1962", "14 اگست 1973"], answer: 1, explain: "پاکستان کا پہلا آئین 23 مارچ 1956 کو نافذ ہوا", cat: "pakistan" },
   { q: "انسانی جسم میں کتنی ہڈیاں ہیں؟", options: ["200", "206", "210", "220"], answer: 1, explain: "206", cat: "gk" },
   { q: "دودھ کا سفید رنگ کس وجہ سے ہوتا ہے؟", options: ["کیسین", "لیکٹوز", "وٹامن", "پروٹین"], answer: 0, explain: "کیسین", cat: "gk" },
   { q: "دنیا کا سب سے بڑا صحرا کون سا ہے؟", options: ["صحرائے صحارا", "صحرائے گوبی", "صحرائے تھر", "صحرائے عرب"], answer: 0, explain: "صحارا", cat: "gk" },
   { q: "دنیا کی سب سے بڑی عمارت کون سی ہے؟", options: ["برج خلیفہ", "ٹائمز اسکوائر", "ایفل ٹاور", "سٹیٹ آف لبرٹی"], answer: 0, explain: "برج خلیفہ", cat: "gk" },
   { q: "دنیا کا سب سے بڑا جانور کون سا ہے؟", options: ["ہاتھی", "نیلی وہیل", "شیر", "زرافہ"], answer: 1, explain: "نیلی وہیل", cat: "gk" },
-  { q: "دنیا کی سب سے تیز رفتار پرندہ کون سا ہے؟", options: ["شکرا", "باز", "عقاب", "طوطا"], answer: 2, explain: "عقاب", cat: "gk" },
+  { q: "دنیا کا سب سے تیز رفتار پرندہ کون سا ہے؟", options: ["شکرا (Peregrine Falcon)", "باز", "عقاب", "شتر مرغ"], answer: 0, explain: "شکرہ (Peregrine Falcon) دنیا کا سب سے تیز رفتار پرندہ ہے", cat: "gk" },
   { q: "انسانی جسم کا سب سے بڑا عضو کون سا ہے؟", options: ["جگر", "دماغ", "جلد", "دل"], answer: 2, explain: "جلد", cat: "gk" },
-  { q: "انسانی جسم کا سب سے چھوٹا عضو کون سا ہے؟", options: ["کان", "ناک", "آنکھ", "گردن"], answer: 2, explain: "آنکھ", cat: "gk" },
+  { q: "انسانی جسم کی سب سے چھوٹی ہڈی کس حصے میں ہوتی ہے؟", options: ["ہاتھ", "پاؤں", "کان", "ریڑھ کی ہڈی"], answer: 2, explain: "انسانی جسم کی سب سے چھوٹی ہڈی (Stapes / رکاب) کان کے اندر ہوتی ہے", cat: "gk" },
   { q: "دنیا کا سب سے بڑا براعظم کون سا ہے؟", options: ["ایشیا", "افریقہ", "یورپ", "آسٹریلیا"], answer: 0, explain: "ایشیا", cat: "gk" },
   { q: "دنیا کا سب سے چھوٹا براعظم کون سا ہے؟", options: ["ایشیا", "افریقہ", "یورپ", "آسٹریلیا"], answer: 3, explain: "آسٹریلیا", cat: "gk" },
   { q: "دنیا کی سب سے بڑی آبادی والا ملک کون سا ہے؟", options: ["بھارت", "چین", "امریکہ", "روس"], answer: 0, explain: "بھارت", cat: "gk" },
-  { q: "دنیا کا سب سے امیر ملک کون سا ہے؟", options: ["امریکہ", "چین", "سعودی عرب", "متحدہ عرب امارات"], answer: 1, explain: "چین", cat: "gk" },
-  { q: "دنیا کا سب سے غریب ملک کون سا ہے؟", options: ["افغانستان", "صومالیہ", "یمن", "برونڈی"], answer: 3, explain: "برونڈی", cat: "gk" },
-  { q: "دنیا کا سب سے بڑا جزیرہ کون سا ہے؟", options: ["گرین لینڈ", "آسٹریلیا", "انڈونیشیا", "جاپان"], answer: 0, explain: "گرین لینڈ", cat: "gk" },
+  { q: "دنیا کا سب سے زیادہ پانی والا دریا کون سا ہے؟", options: ["دریائے نیل", "دریائے ایمازون", "دریائے سندھ", "دریائے گنگا"], answer: 1, explain: "دریائے ایمازون میں پانی کی مقدار دنیا میں سب سے زیادہ ہے", cat: "gk" },
+  { q: "زمین پر آکسیجن کے بعد سب سے زیادہ پایا جانے والا عنصر کون سا ہے؟", options: ["کاربن", "سلیکون", "نائٹروجن", "لوہا"], answer: 1, explain: "زمین کی قشرِ ارض (Crust) میں آکسیجن کے بعد سلیکون سب سے زیادہ پایا جاتا ہے", cat: "gk" },
+  { q: "روشنی کی رفتار تقریباً کتنی ہے؟", options: ["3 لاکھ کلومیٹر فی سیکنڈ", "1 لاکھ کلومیٹر فی سیکنڈ", "30 ہزار کلومیٹر فی سیکنڈ", "15 لاکھ کلومیٹر فی سیکنڈ"], answer: 0, explain: "خلا میں روشنی کی رفتار تقریباً 3 × 10^8 میٹر (3 لاکھ کلومیٹر) فی سیکنڈ ہے", cat: "gk" },
   { q: "دنیا کی سب سے بڑی جھیل کون سی ہے؟", options: ["جھیل سپیریئر", "جھیل وکٹوریہ", "جھیل قزوین", "بحیرہ قزوین"], answer: 3, explain: "بحیرہ قزوین", cat: "gk" },
   { q: "دنیا کا سب سے بڑا شہر کون سا ہے؟", options: ["ٹوکیو", "نیو یارک", "لندن", "کراچی"], answer: 0, explain: "ٹوکیو", cat: "gk" },
   { q: "دنیا کا سب سے خشک صحرا کون سا ہے؟", options: ["صحرائے صحارا", "صحرائے اٹاکاما", "صحرائے گوبی", "صحرائے تھر"], answer: 1, explain: "اٹاکاما", cat: "gk" },
@@ -117,19 +117,34 @@ const masterQuestions = [
 
 const STORAGE_KEY = 'quiz_questions_100';
 
+// ===== ڈپلیکیٹ ہٹانے کا فنکشن =====
+function removeDuplicates(arr) {
+  const seen = new Set();
+  return arr.filter(q => {
+    if (!q || !q.q) return false;
+    const key = q.q.trim();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+// ===== سوالات لوڈ کریں =====
 function loadQuestions() {
   const saved = localStorage.getItem(STORAGE_KEY);
   if (saved) {
     try {
       const parsed = JSON.parse(saved);
-      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        return removeDuplicates(parsed);
+      }
     } catch (e) {}
   }
-  return [...masterQuestions];
+  return removeDuplicates([...masterQuestions]);
 }
 
 let allQuestions = loadQuestions();
-let questions = []; // یہ فلٹر شدہ سوالات ہوں گے جو اس وقت چل رہے ہوں گے
+let questions = [];
 let currentQ = 0, correctCount = 0, wrongCount = 0, answered = false, userAnswers = [];
 
 // ===== عناصر =====
@@ -148,8 +163,12 @@ const totalCount = document.getElementById('totalCount');
 
 // ===== کیٹیگری اور شفل کے مطابق سوالات لوڈ کریں =====
 function loadCategoryQuestions() {
-  const cat = document.getElementById('categorySelect').value;
-  const shuffle = document.getElementById('shuffleSelect').value === 'yes';
+  const catEl = document.getElementById('categorySelect');
+  const shuffleEl = document.getElementById('shuffleSelect');
+  if (!catEl || !shuffleEl) return;
+
+  const cat = catEl.value;
+  const shuffle = shuffleEl.value === 'yes';
 
   // 1. کیٹیگری کے مطابق فلٹر کریں
   if (cat === 'all') {
@@ -169,9 +188,9 @@ function loadCategoryQuestions() {
   progressFill.style.width = '0%';
   resultScreen.classList.remove('show');
   quizArea.classList.remove('hidden');
-  
+
   if (totalCount) totalCount.textContent = questions.length;
-  
+
   loadQuestion();
 }
 
@@ -180,9 +199,14 @@ function loadQuestion() {
   answered = false;
 
   if (questions.length === 0) {
+    qNum.textContent = '';
     qText.textContent = 'اس کیٹیگری میں کوئی سوال موجود نہیں ہے۔';
     optionsEl.innerHTML = '';
+    feedback.className = 'feedback';
     nextBtn.disabled = true;
+    nextBtn.textContent = 'کوئی سوال نہیں';
+    progressFill.style.width = '0%';
+    statQ.textContent = '0';
     return;
   }
 
@@ -246,6 +270,9 @@ function showResult() {
   progressFill.style.width = '100%';
   document.getElementById('finalScore').textContent = correctCount;
   document.getElementById('totalLabel').textContent = `/ ${questions.length}`;
+
+  if (questions.length === 0) return;
+
   const pct = (correctCount / questions.length) * 100;
   let msg = pct >= 90 ? '🏆 شاندار! آپ بہت اچھی تیاری کر چکے ہیں۔' :
             pct >= 70 ? '👍 اچھا! تھوڑی مزید مشق کریں۔' :
@@ -267,10 +294,10 @@ function showResult() {
 
 // ===== دوبارہ =====
 function restartQuiz() {
-  loadCategoryQuestions(); // یہ خود ہی سوالات کو شفل اور ری سیٹ کر دے گا
+  loadCategoryQuestions();
 }
 
-// ===== پورا JS پیسٹ (اپڈیٹ شدہ) =====
+// ===== پورا JS پیسٹ (محفوظ) =====
 function replaceAllQuestions() {
   const input = document.getElementById('jsPasteBox').value.trim();
   const msg = document.getElementById('pasteMsg');
@@ -283,39 +310,61 @@ function replaceAllQuestions() {
 
   try {
     let arr = null;
+    let arrayText = null;
+
+    // ===== مرحلہ 1: array کا متن نکالیں =====
     if (input.startsWith('[')) {
-      arr = eval(input);
+      arrayText = input;
     } else {
-      const match = input.match(/const\s+(questions|defaultQuestions|masterQuestions)\s*=\s*(\[[\s\S]*?\]);/);
-      if (match) arr = eval(match[2]);
+      const match = input.match(
+        /(?:const|let|var)\s+(?:questions|defaultQuestions|masterQuestions|allQuestions)\s*=\s*(\[[\s\S]*?\])\s*;?/
+      );
+      if (match) {
+        arrayText = match[1];
+      }
     }
 
+    if (!arrayText) {
+      msg.textContent = '❌ کوئی درست array نہیں ملا۔';
+      msg.className = 'form-message show error';
+      return;
+    }
+
+    // ===== مرحلہ 2: صرف JSON.parse (محفوظ، کوئی کوڈ نہیں چلے گا) =====
+    arr = JSON.parse(arrayText);
+
+    // ===== مرحلہ 3: array کی جانچ =====
     if (!Array.isArray(arr) || arr.length === 0) {
       msg.textContent = '❌ کوئی درست array نہیں ملا۔';
       msg.className = 'form-message show error';
       return;
     }
 
-    // چیک کریں کہ سوالات میں cat موجود ہے یا نہیں، اگر نہیں تو "general" کر دیں
+    // ===== مرحلہ 4: ہر سوال کی جانچ اور ڈیفالٹ cat =====
     for (let i = 0; i < arr.length; i++) {
       const q = arr[i];
-      if (!q.q || !Array.isArray(q.options) || q.options.length < 2 || typeof q.answer !== 'number') {
+      if (!q || !q.q || !Array.isArray(q.options) || q.options.length < 2 || typeof q.answer !== 'number') {
         msg.textContent = `❌ سوال ${i + 1} میں خرابی (q, options, answer ضروری)`;
         msg.className = 'form-message show error';
         return;
       }
-      if (!q.cat) q.cat = 'general'; // ڈیفالٹ کیٹیگری
+      if (!q.cat) q.cat = 'general';
     }
 
+    // ===== مرحلہ 5: ڈپلیکیٹ ہٹائیں =====
+    arr = removeDuplicates(arr);
+
+    // ===== مرحلہ 6: محفوظ کریں اور کوئز چلائیں =====
     localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
     allQuestions = arr;
-    loadCategoryQuestions(); // نیا ڈیٹا لوڈ کر کے کوئز چلائیں
+    loadCategoryQuestions();
 
     msg.textContent = `✅ ${arr.length} سوالات کامیابی سے لوڈ ہو گئے!`;
     msg.className = 'form-message show success';
     document.getElementById('jsPasteBox').value = '';
+
   } catch (err) {
-    msg.textContent = '❌ کوڈ میں غلطی: ' + err.message;
+    msg.textContent = '❌ صرف درست JSON پیسٹ کریں: ' + err.message;
     msg.className = 'form-message show error';
   }
 }
@@ -323,7 +372,7 @@ function replaceAllQuestions() {
 // ===== ڈیفالٹ بحال =====
 function resetToDefault() {
   localStorage.removeItem(STORAGE_KEY);
-  allQuestions = [...masterQuestions];
+  allQuestions = removeDuplicates([...masterQuestions]);
   loadCategoryQuestions();
   const msg = document.getElementById('pasteMsg');
   msg.textContent = '🔄 ڈیفالٹ 100 سوالات بحال ہو گئے';
@@ -370,18 +419,19 @@ document.getElementById('addBtn').onclick = () => {
   area.classList.toggle('show');
   if (area.classList.contains('show')) area.scrollIntoView({ behavior: 'smooth' });
 };
-// ===== واپسی کا فنکشن (فارم بند کر کے کوئز پر واپس لے جائے) =====
+
+// ===== واپسی کا فنکشن =====
 function closeQuestionForm() {
   const area = document.getElementById('addQuestionArea');
-  area.classList.remove('show'); // فارم بند کریں
-  window.scrollTo({ top: 1, behavior: 'smooth' }); // صفحے کو اوپر لے جائیں
+  area.classList.remove('show');
+  window.scrollTo({ top: 1, behavior: 'smooth' });
 }
+
 // ===== شروع میں ڈراپ ڈاؤن کو لوڈ کرنے کا فنکشن =====
 window.onload = function() {
-  // اگر ڈراپ ڈاؤن موجود ہے تو اسے لوڈ کریں
-  if (document.getElementById('categorySelect')) {
-    document.getElementById('categorySelect').addEventListener('change', loadCategoryQuestions);
-    document.getElementById('shuffleSelect').addEventListener('change', loadCategoryQuestions);
-  }
-  loadCategoryQuestions(); // پہلی بار کوئز چلائیں
+  const catEl = document.getElementById('categorySelect');
+  const shuffleEl = document.getElementById('shuffleSelect');
+  if (catEl) catEl.addEventListener('change', loadCategoryQuestions);
+  if (shuffleEl) shuffleEl.addEventListener('change', loadCategoryQuestions);
+  loadCategoryQuestions();
 };
