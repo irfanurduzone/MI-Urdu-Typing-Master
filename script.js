@@ -115,7 +115,7 @@ const masterQuestions = [
 // ⬇️ نیچے کا کوڈ نہ چھیڑیں — خود بخود کام کرے گا
 // ============================================================
 
-const STORAGE_KEY = 'quiz_questions_100';
+const STORAGE_KEY = 'quiz_questions_v' + '20261203';
 
 // ===== ڈپلیکیٹ ہٹانے کا فنکشن =====
 function removeDuplicates(arr) {
