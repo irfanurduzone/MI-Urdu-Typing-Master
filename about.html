@@ -210,7 +210,7 @@
         </div>
     </div>
 
-    <!-- ===== فوٹر ===== -->
+       <!-- ===== فوٹر ===== -->
     <div class="footer">
         <p>© 2026 MI Urdu Typing Master — تمام حقوق محفوظ</p>
     </div>
@@ -219,25 +219,33 @@
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             
-            // ---- 1. ویب سائٹ وزٹرز کا کاؤنٹر (Firebase کے ذریعے) ----
-            // آپ کا Firebase ڈیٹا بیس لنک
+            // ---- 1. ویب سائٹ وزٹرز کا کاؤنٹر (10 گھنٹے میں صرف 1 بار) ----
             const firebaseURL = "https://mi-urdu-typing-default-rtdb.firebaseio.com/visitors.json";
+            const visitorCountEl = document.getElementById('visitorCount');
+            
+            const lastVisit = localStorage.getItem('lastVisitTime');
+            const now = new Date().getTime();
+            const tenHours = 10 * 60 * 60 * 1000; // 10 گھنٹے
 
-            // ہر بار ویب سائٹ کھولنے پر نمبر 1 بڑھائیں اور اسے دکھائیں
-            fetch(firebaseURL, {
-                method: 'PUT',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ '.sv': { 'increment': 1 } })
-            })
-            .then(response => response.json())
-            .then(data => {
-                // اگر ڈیٹا صحیح آیا تو نمبر دکھائیں، ورنہ 1 دکھائیں
-                document.getElementById('visitorCount').innerText = data ? data : 1;
-            })
-            .catch(error => {
-                console.error('وزٹرز کاؤنٹر کا مسئلہ:', error);
-                document.getElementById('visitorCount').innerText = 'دستیاب نہیں';
-            });
+            fetch(firebaseURL)
+                .then(res => res.json())
+                .then(currentCount => {
+                    let count = currentCount || 0;
+                    
+                    // اگر 10 گھنٹے گزر چکے ہیں، تو نمبر 1 بڑھائیں
+                    if (!lastVisit || (now - lastVisit) > tenHours) {
+                        count++;
+                        fetch(firebaseURL, {
+                            method: 'PUT',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(count)
+                        });
+                        localStorage.setItem('lastVisitTime', now);
+                    }
+                    visitorCountEl.innerText = count;
+                })
+                .catch(() => { visitorCountEl.innerText = "1"; });
+
 
             // ---- 2. سافٹ ویئر ڈاؤن لوڈز کا کاؤنٹر (GitHub سے) ----
             async function fetchRealDownloads() {
@@ -268,6 +276,7 @@
                 }
             }
 
+            // ڈاؤن لوڈز کا فنکشن چلائیں
             fetchRealDownloads();
         });
     </script>
