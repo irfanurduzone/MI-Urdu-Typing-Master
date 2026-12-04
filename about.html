@@ -96,7 +96,7 @@
             font-size: 14px;
         }
         
-        /* ===== صرف ڈاؤن لوڈز کا باکس ===== */
+        /* ===== کاؤنٹرز کا باکس ===== */
         .stats-box {
             background: rgba(0, 240, 255, 0.05);
             border: 1px dashed #6dd5ff;
@@ -173,11 +173,21 @@
             <li>• <strong>آف لائن ایپ</strong> - انٹرنیٹ کے بغیر بھی استعمال کریں</li>
         </ul>
 
-        <!-- ===== صرف ڈاؤن لوڈز کا کاؤنٹر ===== -->
-        <h2>📈 ہمارے اعداد و شمار</h2>
+        <!-- ===== اصل اعداد و شمار (ویب سائٹ وزٹرز اور ڈاؤن لوڈز) ===== -->
+        <h2>📈 ہمارے حقیقی اعداد و شمار</h2>
         <div class="stats-box">
-            <div class="stats-number" id="realDownloadCount">لوڈ ہو رہا ہے...</div>
-            <p style="margin-top: 5px;">سافٹ ویئر کے اصل ڈاؤن لوڈز (GitHub سے)</p>
+            <div style="display: flex; justify-content: space-around; flex-wrap: wrap; gap: 20px;">
+                <!-- ویب سائٹ وزٹرز -->
+                <div>
+                    <div class="stats-number" id="visitorCount">لوڈ ہو رہا ہے...</div>
+                    <p>ویب سائٹ کے اصل وزٹرز</p>
+                </div>
+                <!-- سافٹ ویئر ڈاؤن لوڈز -->
+                <div>
+                    <div class="stats-number" id="realDownloadCount">لوڈ ہو رہا ہے...</div>
+                    <p>سافٹ ویئر کے اصل ڈاؤن لوڈز</p>
+                </div>
+            </div>
         </div>
 
         <h2>👨‍💻 ڈویلپر</h2>
@@ -205,9 +215,31 @@
         <p>© 2026 MI Urdu Typing Master — تمام حقوق محفوظ</p>
     </div>
 
-    <!-- ===== جاوا اسکرپٹ (صرف GitHub ڈاؤن لوڈز کے لیے) ===== -->
+    <!-- ===== جاوا اسکرپٹ (Firebase وزٹرز اور GitHub ڈاؤن لوڈز) ===== -->
     <script>
         document.addEventListener('DOMContentLoaded', function() {
+            
+            // ---- 1. ویب سائٹ وزٹرز کا کاؤنٹر (Firebase کے ذریعے) ----
+            // آپ کا Firebase ڈیٹا بیس لنک
+            const firebaseURL = "https://mi-urdu-typing-default-rtdb.firebaseio.com/visitors.json";
+
+            // ہر بار ویب سائٹ کھولنے پر نمبر 1 بڑھائیں اور اسے دکھائیں
+            fetch(firebaseURL, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ '.sv': { 'increment': 1 } })
+            })
+            .then(response => response.json())
+            .then(data => {
+                // اگر ڈیٹا صحیح آیا تو نمبر دکھائیں، ورنہ 1 دکھائیں
+                document.getElementById('visitorCount').innerText = data ? data : 1;
+            })
+            .catch(error => {
+                console.error('وزٹرز کاؤنٹر کا مسئلہ:', error);
+                document.getElementById('visitorCount').innerText = 'دستیاب نہیں';
+            });
+
+            // ---- 2. سافٹ ویئر ڈاؤن لوڈز کا کاؤنٹر (GitHub سے) ----
             async function fetchRealDownloads() {
                 const countElement = document.getElementById('realDownloadCount');
                 try {
