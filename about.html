@@ -31,17 +31,17 @@
             color: #6dd5ff;
             text-decoration: none;
         }
-                .nav-links {
+        .nav-links {
             display: flex;
             list-style: none;
-            gap: 30px; /* پہلے 20px تھا، اب 30px کر دیں تاکہ لنکس دور دور نظر آئیں */
+            gap: 30px;
             flex-wrap: wrap;
         }
-                .nav-links a {
+        .nav-links a {
             color: #aaa;
             text-decoration: none;
-            font-size: 20px; /* پہلے 15px تھا، اب 18px کر دیں */
-            font-weight: bold; /* اگر آپ چاہیں تو اسے موٹا بھی کر سکتے ہیں */
+            font-size: 20px;
+            font-weight: bold;
             transition: 0.3s;
         }
         .nav-links a:hover {
@@ -95,6 +95,8 @@
             color: #666;
             font-size: 14px;
         }
+        
+        /* ===== ڈاؤن لوڈز کا باکس ===== */
         .stats-box {
             background: rgba(0, 240, 255, 0.05);
             border: 1px dashed #6dd5ff;
@@ -104,11 +106,12 @@
             text-align: center;
         }
         .stats-number {
-            font-size: 28px;
+            font-size: 32px;
             font-weight: bold;
             color: #49ff87;
             font-family: 'Poppins', sans-serif;
         }
+
         .btn-back {
             display: inline-block;
             margin-top: 30px;
@@ -170,19 +173,11 @@
             <li>• <strong>آف لائن ایپ</strong> - انٹرنیٹ کے بغیر بھی استعمال کریں</li>
         </ul>
 
-        <!-- ===== اصل اعداد و شمار ===== -->
-        <h2>📈 ہمارے حقیقی اعداد و شمار</h2>
+        <!-- ===== ڈاؤن لوڈز کا اصل کاؤنٹر ===== -->
+        <h2>📈 ہمارے اعداد و شمار</h2>
         <div class="stats-box">
-            <div style="display: flex; justify-content: space-around; flex-wrap: wrap; gap: 20px;">
-                <div>
-                    <div class="stats-number" id="realVisitorCount">لوڈ ہو رہا ہے...</div>
-                    <p>ویب سائٹ کے اصل وزٹرز</p>
-                </div>
-                <div>
-                    <div class="stats-number" id="realDownloadCount">لوڈ ہو رہا ہے...</div>
-                    <p>سافٹ ویئر کے اصل ڈاؤن لوڈز</p>
-                </div>
-            </div>
+            <div class="stats-number" id="realDownloadCount">لوڈ ہو رہا ہے...</div>
+            <p style="margin-top: 5px;">سافٹ ویئر کے اصل ڈاؤن لوڈز (GitHub سے)</p>
         </div>
 
         <h2>👨‍💻 ڈویلپر</h2>
@@ -210,21 +205,9 @@
         <p>© 2026 MI Urdu Typing Master — تمام حقوق محفوظ</p>
     </div>
 
-    <!-- ===== جاوا اسکرپٹ (اصل کاؤنٹرز کے لیے) ===== -->
+    <!-- ===== جاوا اسکرپٹ (GitHub ڈاؤن لوڈز کے لیے) ===== -->
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            
-            // 1. حقیقی وزٹرز کا کاؤنٹر (CounterAPI کے ذریعے)
-            fetch('https://api.counterapi.dev/v1/mi-urdu-typing-zone/visits/up')
-                .then(response => response.json())
-                .then(data => {
-                    document.getElementById('realVisitorCount').innerText = data.count;
-                })
-                .catch(() => {
-                    document.getElementById('realVisitorCount').innerText = 'دستیاب نہیں';
-                });
-
-            // 2. GitHub سے سافٹ ویئر کے اصل ڈاؤن لوڈز حاصل کرنا
             async function fetchRealDownloads() {
                 const countElement = document.getElementById('realDownloadCount');
                 try {
@@ -237,7 +220,6 @@
                     const releases = await response.json();
                     let totalDownloads = 0;
                     
-                    // تمام ریلیزز کی تمام فائلوں کے ڈاؤن لوڈ کاؤنٹ کو جمع کریں
                     releases.forEach(release => {
                         if (release.assets) {
                             release.assets.forEach(asset => {
@@ -254,7 +236,6 @@
                 }
             }
 
-            // ڈاؤن لوڈز کا فنکشن چلائیں
             fetchRealDownloads();
         });
     </script>
