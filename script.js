@@ -29,10 +29,8 @@ const masterQuestions = [
   { q: "Hard Disk کس قسم کی میموری ہے؟", options: ["Volatile", "Non-volatile", "Cache", "RAM"], answer: 1, explain: "Non-volatile", cat: "computer" },
   { q: "4 بٹس (Bits) مل کر کتنے کے برابر ہوتے ہیں؟", options: ["1 Byte", "1 Nibble", "1 KB", "2 Bytes"], answer: 1, explain: "4 بٹس = 1 Nibble (اور 8 بٹس = 1 Byte)", cat: "computer" },
 
-  // ===== پاکستان سٹڈیز (26-50) =====
-  { q: "قراردادِ پاکستان کب منظور ہوئی؟", options: ["14 اگست 1947", "23 مارچ 1940", "3 جون 1947", "25 دسمبر 1876"], answer: 1, explain: "قراردادِ پاکستان 23 مارچ 1940 کو منٹو پارک (اقبال پارک) لاہور میں منظور ہوئی", cat: "pakistan" },
-  { q: "پاکستان کا دارالحکومت کیا ہے؟", options: ["کراچی", "لاہور", "اسلام آباد", "پشاور"], answer: 2, explain: "اسلام آباد", cat: "pakistan" },
-  { q: "پاکستان کے پہلے گورنر جنرل کون تھے؟", options: ["قائد اعظم", "لیاقت علی خان", "اسکندر مرزا", "ایوب خان"], answer: 0, explain: "قائد اعظم محمد علی جناح", cat: "pakistan" },
+    { q: "پاکستان کا دارالحکومت کیا ہے؟", options: ["کراچی", "لاہور", "اسلام آباد", "پشاور"], answer: 2, explain: "اسلام آباد", cat: "pakistan" },
+  { q: "پاکستان کے پہلے گورنر جنرل کون تھے؟", options: ["قائد اعظم", "قائد اعظم محمد علی جناح", "اسکندر مرزا", "ایوب خان"], answer: 0, explain: "قائد اعظم محمد علی جناح پاکستان کے پہلے گورنر جنرل تھے", cat: "pakistan" },
   { q: "پاکستان کا قومی پھول کون سا ہے؟", options: ["گلاب", "چنبیلی", "سورج مکھی", "لالہ"], answer: 1, explain: "چنبیلی", cat: "pakistan" },
   { q: "پاکستان کا قومی درخت کون سا ہے؟", options: ["دیودار", "آم", "نیم", "بیر"], answer: 0, explain: "دیودار", cat: "pakistan" },
   { q: "پاکستان کا قومی پرندہ کون سا ہے؟", options: ["طوطا", "کبوتر", "چکور", "باز"], answer: 2, explain: "چکور", cat: "pakistan" },
@@ -115,7 +113,7 @@ const masterQuestions = [
 // ⬇️ نیچے کا کوڈ نہ چھیڑیں — خود بخود کام کرے گا
 // ============================================================
 
-const STORAGE_KEY = 'quiz_questions_v' + '20261203';
+const STORAGE_KEY = 'quiz_questions_100';
 
 // ===== ڈپلیکیٹ ہٹانے کا فنکشن =====
 function removeDuplicates(arr) {
@@ -131,19 +129,22 @@ function removeDuplicates(arr) {
 
 // ===== سوالات لوڈ کریں =====
 function loadQuestions() {
+  const abbrev = (typeof abbreviationQuestions !== 'undefined') ? abbreviationQuestions : [];
+  
   const saved = localStorage.getItem(STORAGE_KEY);
   if (saved) {
     try {
       const parsed = JSON.parse(saved);
       if (Array.isArray(parsed) && parsed.length > 0) {
-        return removeDuplicates(parsed);
+        return removeDuplicates([...parsed, ...abbrev]);
       }
     } catch (e) {}
   }
-  return removeDuplicates([...masterQuestions]);
+  return removeDuplicates([...masterQuestions, ...abbrev]);
 }
 
 let allQuestions = loadQuestions();
+let currentShuffledQ = null;
 let questions = [];
 let currentQ = 0, correctCount = 0, wrongCount = 0, answered = false, userAnswers = [];
 
@@ -200,7 +201,7 @@ function loadQuestion() {
 
   if (questions.length === 0) {
     qNum.textContent = '';
-    qText.textContent = 'اس کیٹیگری میں کوئی سوال موجود نہیں ہے۔';
+    qText.textContent = '⚠یہاں آپ کے شامل کردہ سوالات آتے ہیں ! ابھی کوئی سوال نہیں!';
     optionsEl.innerHTML = '';
     feedback.className = 'feedback';
     nextBtn.disabled = true;
@@ -210,7 +211,8 @@ function loadQuestion() {
     return;
   }
 
-  const q = questions[currentQ];
+  currentShuffledQ = shuffleQuestion(questions[currentQ]);
+const q = currentShuffledQ;
   qNum.textContent = `سوال ${currentQ + 1} / ${questions.length}`;
   qText.textContent = q.q;
   feedback.className = 'feedback';
@@ -234,10 +236,10 @@ function loadQuestion() {
 function selectAnswer(index, el) {
   if (answered) return;
   answered = true;
-  const q = questions[currentQ];
+  const q = currentShuffledQ;
   const allOptions = optionsEl.querySelectorAll('.option');
   allOptions.forEach(o => o.classList.add('disabled'));
-  userAnswers.push({ qIndex: currentQ, selected: index });
+  userAnswers.push({ qIndex: currentQ, selected: index, shuffledOptions: [...q.options], shuffledAnswer: q.answer });
 
   if (index === q.answer) {
     el.classList.add('correct');
@@ -283,7 +285,7 @@ function showResult() {
   const reviewList = document.getElementById('reviewList');
   reviewList.innerHTML = '<h3 style="margin-bottom:15px;">📋 جائزہ:</h3>';
   userAnswers.forEach((ua, i) => {
-    const q = questions[ua.qIndex];
+    const q = { ...questions[ua.qIndex], options: ua.shuffledOptions, answer: ua.shuffledAnswer };
     const isCorrect = ua.selected === q.answer;
     const div = document.createElement('div');
     div.className = `review-item ${isCorrect ? 'correct' : 'wrong'}`;
@@ -351,15 +353,15 @@ function replaceAllQuestions() {
       if (!q.cat) q.cat = 'general';
     }
 
-    // ===== مرحلہ 5: ڈپلیکیٹ ہٹائیں =====
+       // ===== مرحلہ 5: ڈپلیکیٹ ہٹائیں =====
     arr = removeDuplicates(arr);
 
-    // ===== مرحلہ 6: محفوظ کریں اور کوئز چلائیں =====
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
-    allQuestions = arr;
-    loadCategoryQuestions();
+    // ===== مرحلہ 6: پرانے سوالات میں شامل کریں (بدلنے کے بجائے) =====
+    const merged = removeDuplicates([...allQuestions, ...arr]);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+    allQuestions = merged;
 
-    msg.textContent = `✅ ${arr.length} سوالات کامیابی سے لوڈ ہو گئے!`;
+    msg.textContent = `✅ ${arr.length} سوالات شامل ہو گئے! کل سوالات: ${merged.length}`;
     msg.className = 'form-message show success';
     document.getElementById('jsPasteBox').value = '';
 
@@ -369,13 +371,13 @@ function replaceAllQuestions() {
   }
 }
 
-// ===== ڈیفالٹ بحال =====
 function resetToDefault() {
   localStorage.removeItem(STORAGE_KEY);
-  allQuestions = removeDuplicates([...masterQuestions]);
+  const abbrev = (typeof abbreviationQuestions !== 'undefined') ? abbreviationQuestions : [];
+  allQuestions = removeDuplicates([...masterQuestions, ...abbrev]);
   loadCategoryQuestions();
   const msg = document.getElementById('pasteMsg');
-  msg.textContent = '🔄 ڈیفالٹ 100 سوالات بحال ہو گئے';
+  msg.textContent = `🔄 ڈیفالٹ سوالات بحال ہو گئے (کل: ${allQuestions.length})`;
   msg.className = 'form-message show success';
 }
 
