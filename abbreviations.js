@@ -1,0 +1,127 @@
+// ============================================================
+// 📝 مخففات (Abbreviations / Full Forms) — 100 سوالات
+// ============================================================
+const abbreviationQuestions = [
+
+  // ===== کمپیوٹر (Computer) — 40 =====
+  { q: "MPA کا مکمل نام کیا ہے؟", options: ["Member of Provincial Assembly", "Member of Parliament Assembly", "Member of Public Assembly", "Minister of Provincial Assembly"], answer: 0, explain: "MPA = Member of Provincial Assembly (رکنِ صوبائی اسمبلی)", cat: "abbr" },
+  { q: "RAM کا مکمل نام کیا ہے؟", options: ["Random Access Memory", "Read Access Memory", "Rapid Access Memory", "Random Active Memory"], answer: 0, explain: "RAM = Random Access Memory", cat: "abbr" },
+  { q: "ROM کا مکمل نام کیا ہے؟", options: ["Read Only Memory", "Random Only Memory", "Read Open Memory", "Rapid Only Memory"], answer: 0, explain: "ROM = Read Only Memory", cat: "abbr" },
+  { q: "CPU کا مکمل نام کیا ہے؟", options: ["Central Processing Unit", "Computer Processing Unit", "Central Program Unit", "Control Processing Unit"], answer: 0, explain: "CPU = Central Processing Unit", cat: "abbr" },
+  { q: "SMTP کا مکمل نام کیا ہے؟", options: ["Simple Mail Transfer Protocol", "Small Mail Transfer Protocol", "Simple Message Transfer Protocol", "Standard Mail Transfer Protocol"], answer: 0, explain: "SMTP = Simple Mail Transfer Protocol", cat: "abbr" },
+  { q: "POP3 کا مکمل نام کیا ہے؟", options: ["Post Office Protocol 3", "Post Only Protocol 3", "Public Office Protocol 3", "Personal Office Protocol 3"], answer: 0, explain: "POP3 = Post Office Protocol 3", cat: "abbr" },
+  { q: "URL کا مکمل نام کیا ہے؟", options: ["Uniform Resource Locator", "Universal Resource Locator", "Uniform Reference Locator", "United Resource Locator"], answer: 0, explain: "URL = Uniform Resource Locator", cat: "abbr" },
+  { q: "HTML کا مکمل نام کیا ہے؟", options: ["HyperText Markup Language", "High Text Markup Language", "HyperText Machine Language", "Home Text Markup Language"], answer: 0, explain: "HTML = HyperText Markup Language", cat: "abbr" },
+  { q: "PDF کا مکمل نام کیا ہے؟", options: ["Portable Document Format", "Personal Document Format", "Portable Data Format", "Public Document Format"], answer: 0, explain: "PDF = Portable Document Format", cat: "abbr" },
+  { q: "WWW کا مکمل نام کیا ہے؟", options: ["World Wide Web", "World Web Wide", "Wide World Web", "Web World Wide"], answer: 0, explain: "WWW = World Wide Web", cat: "abbr" },
+  { q: "GUI کا مکمل نام کیا ہے؟", options: ["Graphical User Interface", "General User Interface", "Graphical Utility Interface", "Global User Interface"], answer: 0, explain: "GUI = Graphical User Interface", cat: "abbr" },
+  { q: "OS کا مکمل نام کیا ہے؟", options: ["Operating System", "Open System", "Output System", "Order System"], answer: 0, explain: "OS = Operating System", cat: "abbr" },
+  { q: "ISP کا مکمل نام کیا ہے؟", options: ["Internet Service Provider", "Internet System Provider", "Internal Service Provider", "Internet Software Provider"], answer: 0, explain: "ISP = Internet Service Provider", cat: "abbr" },
+  { q: "VPN کا مکمل نام کیا ہے؟", options: ["Virtual Private Network", "Virtual Public Network", "Visual Private Network", "Value Private Network"], answer: 0, explain: "VPN = Virtual Private Network", cat: "abbr" },
+  { q: "LCD کا مکمل نام کیا ہے؟", options: ["Liquid Crystal Display", "Light Crystal Display", "Liquid Color Display", "Laser Crystal Display"], answer: 0, explain: "LCD = Liquid Crystal Display", cat: "abbr" },
+  { q: "LED کا مکمل نام کیا ہے؟", options: ["Light Emitting Diode", "Low Emitting Diode", "Light Energy Diode", "Linear Emitting Diode"], answer: 0, explain: "LED = Light Emitting Diode", cat: "abbr" },
+  { q: "CSS کا مکمل نام کیا ہے؟", options: ["Cascading Style Sheets", "Computer Style Sheets", "Cascading System Sheets", "Creative Style Sheets"], answer: 0, explain: "CSS = Cascading Style Sheets", cat: "abbr" },
+  { q: "FTP کا مکمل نام کیا ہے؟", options: ["File Transfer Protocol", "Fast Transfer Protocol", "File Transmission Process", "Folder Transfer Protocol"], answer: 0, explain: "FTP = File Transfer Protocol", cat: "abbr" },
+  { q: "DNS کا مکمل نام کیا ہے؟", options: ["Domain Name System", "Digital Name System", "Data Name Server", "Direct Name System"], answer: 0, explain: "DNS = Domain Name System", cat: "abbr" },
+  { q: "DHCP کا مکمل نام کیا ہے؟", options: ["Dynamic Host Configuration Protocol", "Digital Host Configuration Protocol", "Dynamic Home Configuration Protocol", "Direct Host Control Protocol"], answer: 0, explain: "DHCP = Dynamic Host Configuration Protocol", cat: "abbr" },
+  { q: "IP کا مکمل نام کیا ہے؟", options: ["Internet Protocol", "Internal Protocol", "Internet Process", "Information Protocol"], answer: 0, explain: "IP = Internet Protocol", cat: "abbr" },
+  { q: "TCP کا مکمل نام کیا ہے؟", options: ["Transmission Control Protocol", "Transfer Control Protocol", "Transmission Computer Protocol", "Total Control Protocol"], answer: 0, explain: "TCP = Transmission Control Protocol", cat: "abbr" },
+  { q: "HTTP کا مکمل نام کیا ہے؟", options: ["HyperText Transfer Protocol", "High Transfer Text Protocol", "HyperText Transmission Process", "Home Transfer Protocol"], answer: 0, explain: "HTTP = HyperText Transfer Protocol", cat: "abbr" },
+  { q: "HTTPS کا مکمل نام کیا ہے؟", options: ["HyperText Transfer Protocol Secure", "HyperText Transfer Process Secure", "High Transfer Text Protocol Secure", "HyperText Transmission Protocol System"], answer: 0, explain: "HTTPS = HyperText Transfer Protocol Secure", cat: "abbr" },
+  { q: "BIOS کا مکمل نام کیا ہے؟", options: ["Basic Input Output System", "Binary Input Output System", "Basic Internal Operating System", "Boot Input Output Service"], answer: 0, explain: "BIOS = Basic Input Output System", cat: "abbr" },
+  { q: "LAN کا مکمل نام کیا ہے؟", options: ["Local Area Network", "Large Area Network", "Long Area Network", "Link Area Network"], answer: 0, explain: "LAN = Local Area Network", cat: "abbr" },
+  { q: "WAN کا مکمل نام کیا ہے؟", options: ["Wide Area Network", "World Area Network", "Wireless Area Network", "Web Area Network"], answer: 0, explain: "WAN = Wide Area Network", cat: "abbr" },
+  { q: "MAN کا مکمل نام کیا ہے؟", options: ["Metropolitan Area Network", "Main Area Network", "Multiple Area Network", "Medium Area Network"], answer: 0, explain: "MAN = Metropolitan Area Network", cat: "abbr" },
+  { q: "PAN کا مکمل نام کیا ہے؟", options: ["Personal Area Network", "Public Area Network", "Private Area Network", "Primary Area Network"], answer: 0, explain: "PAN = Personal Area Network", cat: "abbr" },
+  { q: "ATM کا مکمل نام کیا ہے؟", options: ["Automated Teller Machine", "Automatic Transfer Machine", "Automated Transaction Machine", "Automatic Teller Method"], answer: 0, explain: "ATM = Automated Teller Machine", cat: "abbr" },
+  { q: "PIN کا مکمل نام کیا ہے؟", options: ["Personal Identification Number", "Private Identification Number", "Personal Identity Number", "Public Identification Number"], cat: "abbr", answer: 0, explain: "PIN = Personal Identification Number" },
+  { q: "SIM کا مکمل نام کیا ہے؟", options: ["Subscriber Identity Module", "System Identity Module", "Subscriber Information Module", "Secure Identity Module"], answer: 0, explain: "SIM = Subscriber Identity Module", cat: "abbr" },
+  { q: "OTP کا مکمل نام کیا ہے؟", options: ["One Time Password", "One Time Process", "Online Time Password", "Original Time Password"], answer: 0, explain: "OTP = One Time Password", cat: "abbr" },
+  { q: "GPS کا مکمل نام کیا ہے؟", options: ["Global Positioning System", "Global Place System", "General Positioning System", "Global Path System"], answer: 0, explain: "GPS = Global Positioning System", cat: "abbr" },
+  { q: "DVD کا مکمل نام کیا ہے؟", options: ["Digital Versatile Disc", "Data Versatile Disc", "Direct Video Disc", "Dynamic Versatile Disc"], answer: 0, explain: "DVD = Digital Versatile Disc (ابتدا میں Digital Video Disc بھی کہا جاتا تھا)", cat: "abbr" },
+  { q: "CD کا مکمل نام کیا ہے؟", options: ["Compact Disc", "Computer Disc", "Central Disc", "Coded Disc"], answer: 0, explain: "CD = Compact Disc", cat: "abbr" },
+  { q: "PC کا مکمل نام کیا ہے؟", options: ["Personal Computer", "Public Computer", "Private Computer", "Program Computer"], answer: 0, explain: "PC = Personal Computer", cat: "abbr" },
+  { q: "IT کا مکمل نام کیا ہے؟", options: ["Information Technology", "Internet Technology", "Internal Technology", "Integrated Technology"], answer: 0, explain: "IT = Information Technology", cat: "abbr" },
+  { q: "AI کا مکمل نام کیا ہے؟", options: ["Artificial Intelligence", "Automatic Intelligence", "Advanced Intelligence", "Applied Intelligence"], answer: 0, explain: "AI = Artificial Intelligence", cat: "abbr" },
+  { q: "RAM (Computer) میں 'A' کا مطلب کیا ہے؟", options: ["Access", "Active", "Advance", "Automatic"], answer: 0, explain: "RAM = Random Access Memory (A = Access)", cat: "abbr" },
+
+  // ===== پاکستان (Pakistan) — 25 =====
+  { q: "NADRA کا مکمل نام کیا ہے؟", options: ["National Database and Registration Authority", "National Data and Registration Authority", "National Database and Records Authority", "National Digital and Registration Authority"], answer: 0, explain: "NADRA = National Database and Registration Authority", cat: "abbr" },
+  { q: "FIA کا مکمل نام کیا ہے؟", options: ["Federal Investigation Agency", "Federal Intelligence Agency", "Federal Inquiry Agency", "Federal Internal Agency"], answer: 0, explain: "FIA = Federal Investigation Agency", cat: "abbr" },
+  { q: "PIA کا مکمل نام کیا ہے؟", options: ["Pakistan International Airlines", "Pakistan Internal Airlines", "Pakistan International Airport", "Public International Airlines"], answer: 0, explain: "PIA = Pakistan International Airlines", cat: "abbr" },
+  { q: "WAPDA کا مکمل نام کیا ہے؟", options: ["Water and Power Development Authority", "Water and Power Distribution Authority", "Water and Public Development Authority", "Works and Power Development Authority"], answer: 0, explain: "WAPDA = Water and Power Development Authority", cat: "abbr" },
+  { q: "KE کا مکمل نام کیا ہے؟", options: ["K-Electric", "Karachi Electric", "Karachi Energy", "K-Electric Company"], answer: 0, explain: "KE = K-Electric (سابقہ KESC، کراچی الیکٹرک سپلائی کمپنی)", cat: "abbr" },
+  { q: "PTCL کا مکمل نام کیا ہے؟", options: ["Pakistan Telecommunication Company Limited", "Pakistan Telephone Company Limited", "Pakistan Telecom Communication Limited", "Public Telecommunication Company Limited"], answer: 0, explain: "PTCL = Pakistan Telecommunication Company Limited", cat: "abbr" },
+  { q: "NEPRA کا مکمل نام کیا ہے؟", options: ["National Electric Power Regulatory Authority", "National Energy Power Regulatory Authority", "National Electric Public Regulatory Authority", "National Electric Power Registration Authority"], answer: 0, explain: "NEPRA = National Electric Power Regulatory Authority", cat: "abbr" },
+  { q: "SBP کا مکمل نام کیا ہے؟", options: ["State Bank of Pakistan", "State Board of Pakistan", "Standard Bank of Pakistan", "State Bureau of Pakistan"], answer: 0, explain: "SBP = State Bank of Pakistan", cat: "abbr" },
+  { q: "SECP کا مکمل نام کیا ہے؟", options: ["Securities and Exchange Commission of Pakistan", "State Exchange Commission of Pakistan", "Securities and Economic Commission of Pakistan", "Standard Exchange Commission of Pakistan"], answer: 0, explain: "SECP = Securities and Exchange Commission of Pakistan", cat: "abbr" },
+  { q: "FBR کا مکمل نام کیا ہے؟", options: ["Federal Board of Revenue", "Federal Bureau of Revenue", "Federal Board of Registration", "Finance Board of Revenue"], answer: 0, explain: "FBR = Federal Board of Revenue", cat: "abbr" },
+  { q: "NHA کا مکمل نام کیا ہے؟", options: ["National Highway Authority", "National Housing Authority", "National Health Authority", "National Highways Agency"], answer: 0, explain: "NHA = National Highway Authority", cat: "abbr" },
+  { q: "PESCO کا مکمل نام کیا ہے؟", options: ["Peshawar Electric Supply Company", "Pakistan Electric Supply Company", "Punjab Electric Supply Company", "Public Electric Supply Company"], answer: 0, explain: "PESCO = Peshawar Electric Supply Company", cat: "abbr" },
+  { q: "LESCO کا مکمل نام کیا ہے؟", options: ["Lahore Electric Supply Company", "Lahore Energy Supply Company", "Lahore Electric System Company", "Lahore Electric Service Company"], answer: 0, explain: "LESCO = Lahore Electric Supply Company", cat: "abbr" },
+  { q: "IESCO کا مکمل نام کیا ہے؟", options: ["Islamabad Electric Supply Company", "Islamabad Energy Supply Company", "Islamabad Electric System Company", "Islamabad Electric Service Company"], answer: 0, explain: "IESCO = Islamabad Electric Supply Company", cat: "abbr" },
+  { q: "MEPCO کا مکمل نام کیا ہے؟", options: ["Multan Electric Power Company", "Multan Energy Power Company", "Multan Electric Public Company", "Multan Electric Power Corporation"], answer: 0, explain: "MEPCO = Multan Electric Power Company", cat: "abbr" },
+  { q: "SSGC کا مکمل نام کیا ہے؟", options: ["Sui Southern Gas Company", "Sui Southern Gas Corporation", "Sindh Southern Gas Company", "Sui Supply Gas Company"], answer: 0, explain: "SSGC = Sui Southern Gas Company", cat: "abbr" },
+  { q: "SNGPL کا مکمل نام کیا ہے؟", options: ["Sui Northern Gas Pipelines Limited", "Sui National Gas Pipelines Limited", "Sui Northern Gas Public Limited", "Sindh Northern Gas Pipelines Limited"], answer: 0, explain: "SNGPL = Sui Northern Gas Pipelines Limited", cat: "abbr" },
+  { q: "OGRA کا مکمل نام کیا ہے؟", options: ["Oil and Gas Regulatory Authority", "Oil and Gas Registration Authority", "Oil and Gas Research Authority", "Oil and Gas Regional Authority"], answer: 0, explain: "OGRA = Oil and Gas Regulatory Authority", cat: "abbr" },
+  { q: "PSO کا مکمل نام کیا ہے؟", options: ["Pakistan State Oil", "Pakistan Standard Oil", "Public State Oil", "Pakistan Supply Oil"], answer: 0, explain: "PSO = Pakistan State Oil", cat: "abbr" },
+  { q: "PQA کا مکمل نام کیا ہے؟", options: ["Port Qasim Authority", "Port Quetta Authority", "Pakistan Qasim Authority", "Port Quality Authority"], answer: 0, explain: "PQA = Port Qasim Authority", cat: "abbr" },
+  { q: "KPT کا مکمل نام کیا ہے؟", options: ["Karachi Port Trust", "Karachi Public Trust", "Karachi Port Terminal", "Karachi Port Transport"], answer: 0, explain: "KPT = Karachi Port Trust", cat: "abbr" },
+  { q: "PEC کا مکمل نام کیا ہے؟", options: ["Pakistan Engineering Council", "Pakistan Education Council", "Pakistan Electric Council", "Pakistan Employment Council"], answer: 0, explain: "PEC = Pakistan Engineering Council", cat: "abbr" },
+  { q: "HEC کا مکمل نام کیا ہے؟", options: ["Higher Education Commission", "High Education Council", "Higher Examination Commission", "Higher Education Council"], answer: 0, explain: "HEC = Higher Education Commission", cat: "abbr" },
+  { q: "NIC کا مکمل نام کیا ہے؟", options: ["National Identity Card", "National Information Card", "National Identity Certificate", "National Internal Card"], answer: 0, explain: "NIC = National Identity Card", cat: "abbr" },
+  { q: "CNIC کا مکمل نام کیا ہے؟", options: ["Computerized National Identity Card", "Central National Identity Card", "Computer National Information Card", "Certified National Identity Card"], answer: 0, explain: "CNIC = Computerized National Identity Card", cat: "abbr" },
+
+  // ===== اسلامیات (Islamiat) — 10 =====
+  { q: "PBUH کا مکمل نام کیا ہے؟", options: ["Peace Be Upon Him", "Pray Be Upon Him", "Peace Bring Upon Him", "Praise Be Upon Him"], answer: 0, explain: "PBUH = Peace Be Upon Him", cat: "abbr" },
+  { q: "R.A. کا مکمل نام کیا ہے؟", options: ["Radi Allahu Anhu", "Rahim Allah Anhu", "Rabbi Allah Anhu", "Raza Allah Anhu"], answer: 0, explain: "R.A. = Radi Allahu Anhu", cat: "abbr" },
+  { q: "A.S. کا مکمل نام کیا ہے؟", options: ["Alaihi Salam", "Allah Salam", "Alim Salam", "Amin Salam"], answer: 0, explain: "A.S. = Alaihi Salam", cat: "abbr" },
+  { q: "S.A.W. کا مکمل نام کیا ہے؟", options: ["Sallallahu Alaihi Wasallam", "Salam Allah Alaihi Wasallam", "Sallallahu Alim Wasallam", "Sada Allah Alaihi Wasallam"], answer: 0, explain: "S.A.W. = Sallallahu Alaihi Wasallam", cat: "abbr" },
+  { q: "A.H. کا مکمل نام کیا ہے؟", options: ["After Hijrah", "After Hajj", "Allah Hijrah", "Anno Hijrah"], answer: 0, explain: "A.H. = After Hijrah (ہجری)", cat: "abbr" },
+  { q: "B.C. کا مکمل نام کیا ہے؟", options: ["Before Christ", "Before Christianity", "Before Century", "Before Common"], answer: 0, explain: "B.C. = Before Christ", cat: "abbr" },
+  { q: "A.D. کا مکمل نام کیا ہے؟", options: ["Anno Domini", "After Death", "Anno Dominical", "After Domini"], answer: 0, explain: "A.D. = Anno Domini (عیسوی)", cat: "abbr" },
+  { q: "Quran میں 'S.W.T.' کا مکمل نام کیا ہے؟", options: ["Subhanahu Wa Ta'ala", "Subhan Allah Ta'ala", "Salam Wa Ta'ala", "Sada Wa Ta'ala"], answer: 0, explain: "S.W.T. = Subhanahu Wa Ta'ala", cat: "abbr" },
+  { q: "صحابہ کرام کے نام کے بعد کون سی علامت لکھی جاتی ہے؟", options: ["ؓ", "ؒ", "ؑ", "ؐ"], answer: 0, explain: "ؓ = رضی اللہ عنہ (صحابہ کرام کے لیے)", cat: "abbr" },
+ { q: "MNA کا مکمل نام کیا ہے؟", options: ["Member of National Assembly", "Member of National Authority", "Minister of National Assembly", "Member of National Agency"], answer: 0, explain: "MNA = Member of National Assembly (رکنِ قومی اسمبلی)", cat: "abbr" },
+
+  // ===== جنرل نالج (General Knowledge) — 25 =====
+  { q: "UNO کا مکمل نام کیا ہے؟", options: ["United Nations Organization", "United National Organization", "Universal Nations Organization", "United Nations Office"], answer: 0, explain: "UNO = United Nations Organization", cat: "abbr" },
+  { q: "WHO کا مکمل نام کیا ہے؟", options: ["World Health Organization", "World Human Organization", "World Health Office", "Wide Health Organization"], answer: 0, explain: "WHO = World Health Organization", cat: "abbr" },
+  { q: "UNESCO کا مکمل نام کیا ہے؟", options: ["United Nations Educational, Scientific and Cultural Organization", "United Nations Economic, Scientific and Cultural Organization", "Universal Nations Educational, Scientific and Cultural Organization", "United Nations Educational, Social and Cultural Organization"], answer: 0, explain: "UNESCO = United Nations Educational, Scientific and Cultural Organization", cat: "abbr" },
+  { q: "IMF کا مکمل نام کیا ہے؟", options: ["International Monetary Fund", "International Money Fund", "Internal Monetary Fund", "International Monetary Foundation"], answer: 0, explain: "IMF = International Monetary Fund", cat: "abbr" },
+  { q: "FIFA کا مکمل نام کیا ہے؟", options: ["Fédération Internationale de Football Association", "Football International Federation Association", "Federal International Football Association", "Federation of International Football Agencies"], answer: 0, explain: "FIFA = Fédération Internationale de Football Association", cat: "abbr" },
+  { q: "NATO کا مکمل نام کیا ہے؟", options: ["North Atlantic Treaty Organization", "North American Treaty Organization", "National Atlantic Treaty Organization", "North Atlantic Trade Organization"], answer: 0, explain: "NATO = North Atlantic Treaty Organization", cat: "abbr" },
+  { q: "OPEC کا مکمل نام کیا ہے؟", options: ["Organization of the Petroleum Exporting Countries", "Organization of the Petroleum Exporting Company", "Organization of the Public Exporting Countries", "Organization of the Petroleum External Countries"], answer: 0, explain: "OPEC = Organization of the Petroleum Exporting Countries", cat: "abbr" },
+  { q: "SAARC کا مکمل نام کیا ہے؟", options: ["South Asian Association for Regional Cooperation", "South Asian Association for Regional Countries", "South African Association for Regional Cooperation", "South Asian Agency for Regional Cooperation"], answer: 0, explain: "SAARC = South Asian Association for Regional Cooperation", cat: "abbr" },
+  { q: "OIC کا مکمل نام کیا ہے؟", options: ["Organization of Islamic Cooperation", "Organization of Islamic Countries", "Organization of International Cooperation", "Organization of Islamic Community"], answer: 0, explain: "OIC = Organization of Islamic Cooperation", cat: "abbr" },
+  { q: "NASA کا مکمل نام کیا ہے؟", options: ["National Aeronautics and Space Administration", "National Air and Space Administration", "National Aeronautics and Space Agency", "National Aviation and Space Administration"], answer: 0, explain: "NASA = National Aeronautics and Space Administration", cat: "abbr" },
+  { q: "BBC کا مکمل نام کیا ہے؟", options: ["British Broadcasting Corporation", "British Broadcasting Company", "British Business Corporation", "British Broadcast Channel"], answer: 0, explain: "BBC = British Broadcasting Corporation", cat: "abbr" },
+  { q: "CNN کا مکمل نام کیا ہے؟", options: ["Cable News Network", "Central News Network", "Cable National Network", "Computer News Network"], answer: 0, explain: "CNN = Cable News Network", cat: "abbr" },
+  { q: "WTO کا مکمل نام کیا ہے؟", options: ["World Trade Organization", "World Transport Organization", "World Trade Office", "Wide Trade Organization"], answer: 0, explain: "WTO = World Trade Organization", cat: "abbr" },
+  { q: "ILO کا مکمل نام کیا ہے؟", options: ["International Labour Organization", "International Legal Organization", "Internal Labour Organization", "International Labour Office"], answer: 0, explain: "ILO = International Labour Organization", cat: "abbr" },
+  { q: "UNICEF کا مکمل نام کیا ہے؟", options: ["United Nations International Children's Emergency Fund", "United Nations International Children's Education Fund", "United Nations Internal Children's Emergency Fund", "Universal Nations International Children's Emergency Fund"], answer: 0, explain: "UNICEF = United Nations International Children's Emergency Fund", cat: "abbr" },
+  { q: "UNDP کا مکمل نام کیا ہے؟", options: ["United Nations Development Programme", "United Nations Digital Programme", "United Nations Development Project", "Universal Nations Development Programme"], answer: 0, explain: "UNDP = United Nations Development Programme", cat: "abbr" },
+  { q: "UNHCR کا مکمل نام کیا ہے؟", options: ["United Nations High Commissioner for Refugees", "United Nations High Commission for Refugees", "United Nations Human Commissioner for Refugees", "Universal Nations High Commissioner for Refugees"], answer: 0, explain: "UNHCR = United Nations High Commissioner for Refugees", cat: "abbr" },
+  { q: "ICJ کا مکمل نام کیا ہے؟", options: ["International Court of Justice", "International Council of Justice", "Internal Court of Justice", "International Commission of Justice"], answer: 0, explain: "ICJ = International Court of Justice", cat: "abbr" },
+  { q: "ICC کا مکمل نام کیا ہے؟", options: ["International Cricket Council", "International Cricket Committee", "Internal Cricket Council", "International Cricket Corporation"], answer: 0, explain: "ICC = International Cricket Council", cat: "abbr" },
+  { q: "PCB کا مکمل نام کیا ہے؟", options: ["Pakistan Cricket Board", "Pakistan Cricket Bureau", "Public Cricket Board", "Pakistan Central Board"], answer: 0, explain: "PCB = Pakistan Cricket Board", cat: "abbr" },
+  { q: "FIA (Motorsport) کا مکمل نام کیا ہے؟", options: ["Fédération Internationale de l'Automobile", "Federal International Automobile", "Federation International Automobile", "Fédération Internal de l'Automobile"], answer: 0, explain: "FIA (Motorsport) = Fédération Internationale de l'Automobile", cat: "abbr" },
+ { q: "WWF کا مکمل نام کیا ہے؟", options: ["World Wide Fund for Nature", "World Wildlife Federation", "World Wide Fund for Wildlife", "World Welfare Fund for Nature"], answer: 0, explain: "WWF = World Wide Fund for Nature (اصل نام World Wildlife Fund تھا، 1986 میں تبدیل ہوا)", cat: "abbr" },
+  { q: "IUCN کا مکمل نام کیا ہے؟", options: ["International Union for Conservation of Nature", "International Union for Conservation of Wildlife", "Internal Union for Conservation of Nature", "International Unit for Conservation of Nature"], answer: 0, explain: "IUCN = International Union for Conservation of Nature", cat: "abbr" },
+  { q: "WEF کا مکمل نام کیا ہے؟", options: ["World Economic Forum", "World Education Forum", "World Economic Fund", "Wide Economic Forum"], answer: 0, explain: "WEF = World Economic Forum", cat: "abbr" },
+  { q: "ASEAN کا مکمل نام کیا ہے؟", options: ["Association of Southeast Asian Nations", "Association of South Asian Nations", "Association of Southeast African Nations", "Association of Southern Asian Nations"], answer: 0, explain: "ASEAN = Association of Southeast Asian Nations", cat: "abbr" }
+];
+
+// ============================================================
+// 🔀 شفل فنکشن — یہیں، array کے بند ہونے کے بعد
+// ============================================================
+function shuffleQuestion(q) {
+  const correctValue = q.options[q.answer];
+  const shuffled = [...q.options];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  const newAnswer = shuffled.indexOf(correctValue);
+  return { ...q, options: shuffled, answer: newAnswer };
+}
