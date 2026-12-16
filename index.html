@@ -1,6 +1,9 @@
+
+
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MI Urdu Typing Master - Official Website</title>
@@ -54,7 +57,7 @@
         .nav-links {
             display: flex;
             list-style: none;
-            gap: 30px; /* لنکس کے درمیان فاصلہ */
+            gap: 50px;
             flex-wrap: wrap;
             margin: 0 auto; /* بیچ میں لانے کے لیے */
         }
@@ -312,7 +315,7 @@
             color: #bbb;
             font-size: 0.95rem;
         }
-		                /* ===== موبائل کے لیے بالکل پرفیکٹ ڈیزائن (فکس) ===== */
+		  /* ===== موبائل کے لیے بالکل پرفیکٹ ڈیزائن (فکس) ===== */
         @media (max-width: 768px) {
             html, body {
                 width: 100%;
@@ -695,11 +698,125 @@
             align-items: center;
             justify-content: center;
         }
-        #analogClockCanvas {
+               #analogClockCanvas {
             width: 90px;
             height: 90px;
             border-radius: 50%;
         }
+
+        /* ===== نیویگیشن بار (3D شیشے جیسا) ===== */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            margin: 10px auto;
+            max-width: 1000px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.25), inset 0 0 20px rgba(255,255,255,0.1);
+            position: sticky;
+            top: 10px;
+            z-index: 1000;
+        }
+
+        .navbar-left .site-name {
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 10px;
+        }
+
+        .nav-links li a {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 16px;
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid #ffffff !important; /* واضح سفید اسٹروک */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3), inset 0 0 10px rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .nav-links li a:hover {
+            transform: translateY(-3px) scale(1.03);
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), inset 0 0 15px rgba(255,255,255,0.2);
+        }
+
+        .nav-links li a.admin-btn {
+            background: linear-gradient(135deg, rgba(0, 114, 255, 0.8), rgba(0, 198, 255, 0.8));
+            border: 2px solid rgba(255, 255, 255, 0.9) !important;
+        }
+
+        .nav-links li a.admin-btn:hover {
+            background: linear-gradient(135deg, rgba(0, 114, 255, 0.9), rgba(0, 198, 255, 0.9));
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 8px;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+		.welcome-item {
+			list-style: none;
+			background: rgba(255, 210, 0, 0.12);
+			border: 1px dashed rgba(255, 210, 0, 0.5);
+			border-radius: 10px;
+			padding: 6px 12px;
+			min-width: 200px;
+			min-height: 36px;
+			display: flex;
+			align-items: center;
+			justify-content: flex-start;   /* RTL میں flex-start = دائیں طرف سے شروع */
+			margin-right: 85px;            /* بٹن سے تھوڑا فاصلہ */
+			direction: rtl;                /* اردو کے لیے دائیں سے بائیں */
+		}
+
+		.welcome-quote {
+			color: #ffd200;
+			font-size: 15px;
+			font-weight: bold;
+			margin: 0;
+			min-height: 24px;
+			text-align: right;             /* متن دائیں سے شروع ہو */
+			width: 100%;
+		}
+		@media (max-width: 768px) {
+		.welcome-item {
+			flex: 1 1 100% !important;
+			margin: 8px 0 0 0 !important;
+			min-width: unset !important;
+			justify-content: center !important;
+		}
+		.welcome-quote {
+			white-space: normal !important;
+			font-size: 14px !important;
+			text-align: center !important;
+		}
+	}
     </style>
 </head>
 <body>
@@ -711,18 +828,22 @@
 
 <div class="container">
 
-    <!-- ===== نیویگیشن بار ===== -->
-    <nav class="navbar">
-        <div class="navbar-left">
-            <span class="site-name">مسلسل محنت کامیابی کی ضامن ہے</span>
-        </div>
-                <ul class="nav-links">
-            <li><a href="index.html">ہوم</a></li>
-            <li><a href="#download">ڈاؤن لوڈز</a></li>
-            <li><a href="about.html">ہمارے بارے میں</a></li>
-            <li><a href="contact.html">رابطہ</a></li>
-        </ul>
-    </nav>
+       <!-- ===== نیویگیشن بار (3D شیشے جیسا) ===== -->
+	   
+		<nav class="navbar">
+		<ul class="nav-links">
+			<li><a href="index.html"><i class="fas fa-home"></i> ہوم</a></li>
+			<li><a href="#download"><i class="fas fa-download"></i> ڈاؤن لوڈز</a></li>
+			<li><a href="about.html"><i class="fas fa-info-circle"></i> ہمارے بارے میں</a></li>
+			<li><a href="contact.html"><i class="fas fa-envelope"></i> رابطہ</a></li>
+			<li><a href="admin/index.html" class="admin-btn"><i class="fas fa-user-shield"></i> ایڈمن</a></li>
+			<!-- ٹیکسٹ یہاں، بٹنوں کے ساتھ -->
+			<li class="welcome-item">
+				<p class="welcome-quote" id="welcomeQuote"></p>
+			</li>
+		</ul>
+	</nav>
+	
 
     <!-- HEADER -->
     <h1>⌨️ MI Urdu Typing Zone</h1>
@@ -1071,10 +1192,45 @@
         setInterval(update, 1000);
     }
 
-    window.onload = function() {
+        window.onload = function() {
         drawClock();
-    }; 
-</script>
+        typeQuote();
+    };
+	// 1. پہلے quotes اور quoteIndex (فنکشن سے اوپر)
+const quotes = [
+    "مسلسل محنت کامیابی کی ضامن ہے",
+    "⚠نقالوں سے ہوشیار ",
+    "علم حاصل کرو، یہ نہ ختم ہونے والا خزانہ ہے",
+    "ہر مشکل کے بعد آسانی ہے",
+    "کوشش کرنے والے کبھی ناکام نہیں ہوتے"
+];
+let quoteIndex = 0;
 
+// 2. ٹائپ رائٹر فنکشن
+let typeTimer = null;
+
+function typeQuote() {
+    const quoteElement = document.getElementById("welcomeQuote");
+    if (!quoteElement) return;
+
+    if (typeTimer) clearInterval(typeTimer);
+
+    const quote = quotes[quoteIndex];
+    quoteIndex = (quoteIndex + 1) % quotes.length;
+
+    let charIndex = 0;
+    quoteElement.textContent = "";
+
+    typeTimer = setInterval(function () {
+        if (charIndex < quote.length) {
+            quoteElement.textContent += quote.charAt(charIndex);
+            charIndex++;
+        } else {
+            clearInterval(typeTimer);
+            setTimeout(typeQuote, 3000);
+        }
+    }, 100);
+}
+    </script>
 </body>
 </html>
