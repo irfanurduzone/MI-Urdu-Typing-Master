@@ -1,0 +1,293 @@
+import { auth, db } from './firebase-init.js';
+import { signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
+import { ref, push, set, onValue } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js";
+
+const loginScreen = document.getElementById('loginScreen');
+const adminPanel = document.getElementById('adminPanel');
+const loginError = document.getElementById('loginError');
+
+// لاگ ان فنکشن
+window.loginAdmin = async function() {
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    
+    try {
+        loginError.style.display = 'none';
+        await signInWithEmailAndPassword(auth, email, password);
+    } catch (error) {
+        console.error("Login Error:", error);
+        loginError.style.display = 'block';
+    }
+};
+
+// لاگ آؤٹ فنکشن
+window.logoutAdmin = async function() {
+    try {
+        await signOut(auth);
+    } catch (error) {
+        console.error("Logout Error:", error);
+    }
+};
+
+// سیکیورٹی چیک (لاگ ان رہنے پر پینل کھلا رہے گا)
+onAuthStateChanged(auth, (user) => {
+    if (user) {
+        loginScreen.style.display = 'none';
+        adminPanel.style.display = 'flex'; // یہاں flex کیا گیا ہے تاکہ کارڈز صحیح دکھیں
+        console.log("Logged in as:", user.email);
+    } else {
+        loginScreen.style.display = 'block';
+        adminPanel.style.display = 'none';
+    }
+});
+
+// ==========================================
+// کوئز کا سوال Firebase میں محفوظ کرنے کا فنکشن
+// ==========================================
+window.saveQuizQuestion = async function() {
+    const qText = document.getElementById('qText').value;
+    const opt1 = document.getElementById('opt1').value;
+    const opt2 = document.getElementById('opt2').value;
+    const opt3 = document.getElementById('opt3').value;
+    const opt4 = document.getElementById('opt4').value;
+    const correct = document.getElementById('correctAns').value;
+
+    if (!qText || !opt1 || !opt2 || !opt3 || !opt4 || !correct) {
+        alert("براہ کرم تمام خانے بھریں اور صحیح جواب منتخب کریں!");
+        return;
+    }
+
+    try {
+        const dbRef = ref(db, 'quiz_questions'); // کوئز کے لیے الگ جگہ
+        const newRef = push(dbRef);
+        
+        await set(newRef, {
+            question: qText,
+            options: [opt1, opt2, opt3, opt4],
+            correctOption: parseInt(correct),
+            createdAt: Date.now()
+        });
+
+        alert("✅ نیا سوال کامیابی سے محفوظ ہو گیا!");
+        
+        // فارم خالی کر دیں
+        document.getElementById('qText').value = '';
+        document.getElementById('opt1').value = '';
+        document.getElementById('opt2').value = '';
+        document.getElementById('opt3').value = '';
+        document.getElementById('opt4').value = '';
+        document.getElementById('correctAns').value = '';
+        
+    } catch (error) {
+        console.error("Save Error:", error);
+        alert("❌ محفوظ کرنے میں خرابی آئی: " + error.message);
+    }
+};
+// Firebase سے سوالات لسٹ میں دکھانے کا فنکشن
+window.loadQuizQuestionsList = function() {
+    const dbRef = ref(db, 'quiz_questions');
+    const listContainer = document.getElementById('quizListContainer');
+    
+    if(!listContainer) return;
+
+    onValue(dbRef, (snapshot) => {
+        listContainer.innerHTML = ''; // پہلے سے موجود لسٹ صاف کریں
+        
+        if (snapshot.exists()) {
+            let count = 1;
+            snapshot.forEach((childSnapshot) => {
+                const data = childSnapshot.val();
+                const qDiv = document.createElement('div');
+                qDiv.style.borderBottom = '1px solid rgba(255,255,255,0.1)';
+                qDiv.style.padding = '10px 0';
+                qDiv.innerHTML = `
+                    <strong>${count}. ${data.question}</strong><br>
+                    <span style="font-size: 12px; opacity: 0.8;">صحیح جواب: ${data.options[data.correctOption - 1]}</span>
+                `;
+                listContainer.appendChild(qDiv);
+                count++;
+            });
+        } else {
+            listContainer.innerHTML = '<p style="text-align: center; opacity: 0.7;">ابھی کوئی سوال محفوظ نہیں ہے...</p>';
+        }
+    });
+};
+// ==========================================
+// ٹرانسلیٹر کے فنکشنز
+// ==========================================
+
+// ٹرانسلیٹر کا لفظ محفوظ کرنے کا فنکشن
+window.saveTranslatorWord = async function() {
+    const word = document.getElementById('word').value;
+    const trans = document.getElementById('translation').value;
+    const gender = document.getElementById('gender').value;
+    const alts = document.getElementById('alternatives').value;
+
+    if (!word || !trans) {
+        alert("لفظ اور ترجمہ لکھنا لازمی ہے!");
+        return;
+    }
+
+    try {
+        const dbRef = ref(db, 'translator_words');
+        const newRef = push(dbRef);
+        
+        await set(newRef, {
+            word: word,
+            translation: trans,
+            gender: gender,
+            alternatives: alts.split(',').map(s => s.trim()).filter(Boolean),
+            createdAt: Date.now()
+        });
+
+        alert("✅ لفظ کامیابی سے محفوظ ہو گیا!");
+        
+        document.getElementById('word').value = '';
+        document.getElementById('translation').value = '';
+        document.getElementById('alternatives').value = '';
+        
+    } catch (error) {
+        console.error("Save Error:", error);
+        alert("❌ محفوظ کرنے میں خرابی آئی: " + error.message);
+    }
+};
+
+// ٹرانسلیٹر کی لسٹ لوڈ کرنے کا فنکشن
+window.loadTranslatorList = function() {
+    const dbRef = ref(db, 'translator_words');
+    const listContainer = document.getElementById('translatorListContainer');
+    
+    if(!listContainer) return;
+    listContainer.innerHTML = '<p style="text-align: center; opacity: 0.7;">ڈیٹا لوڈ ہو رہا ہے...</p>';
+
+    onValue(dbRef, (snapshot) => {
+        listContainer.innerHTML = ''; 
+        
+        if (snapshot.exists()) {
+            let count = 1;
+            snapshot.forEach((childSnapshot) => {
+                const data = childSnapshot.val();
+                const qDiv = document.createElement('div');
+                qDiv.style.borderBottom = '1px solid rgba(255,255,255,0.1)';
+                qDiv.style.padding = '10px 0';
+                qDiv.innerHTML = `
+                    <strong>${count}. ${data.word}</strong> (${data.gender}) <br>
+                    <span style="font-size: 12px; opacity: 0.8;">ترجمہ: ${data.translation}</span>
+                `;
+                listContainer.appendChild(qDiv);
+                count++;
+            });
+        } else {
+            listContainer.innerHTML = '<p style="text-align: center; opacity: 0.7;">ابھی کوئی لفظ محفوظ نہیں ہے...</p>';
+        }
+    });
+};
+// کوئز کے بلک سوالات محفوظ کرنے کا فنکشن
+window.saveBulkQuizQuestions = async function() {
+    const text = document.getElementById('quizBulkText').value;
+    if (!text.trim()) {
+        alert("پہلے کچھ سوالات پیسٹ کریں!");
+        return;
+    }
+
+    // ہر سوال کو خالی لائن سے الگ کریں
+    const blocks = text.trim().split(/\n\s*\n/);
+    let savedCount = 0;
+
+    try {
+        for (const block of blocks) {
+            const lines = block.split("\n");
+            let q = { question: "", options: ["", "", "", ""], correctOption: 0 };
+
+            lines.forEach(line => {
+                const [key, ...rest] = line.split(":");
+                const val = rest.join(":").trim();
+                const k = key.trim();
+
+                if (k.includes("سوال")) q.question = val;
+                else if (k.includes("آپشن 1") || k.includes("option 1")) q.options[0] = val;
+                else if (k.includes("آپشن 2") || k.includes("option 2")) q.options[1] = val;
+                else if (k.includes("آپشن 3") || k.includes("option 3")) q.options[2] = val;
+                else if (k.includes("آپشن 4") || k.includes("option 4")) q.options[3] = val;
+                else if (k.includes("صحیح جواب") || k.includes("correct")) q.correctOption = parseInt(val);
+            });
+
+            if (q.question && q.options.every(o => o) && q.correctOption >= 1 && q.correctOption <= 4) {
+                const dbRef = ref(db, 'quiz_questions');
+                const newRef = push(dbRef);
+                await set(newRef, {
+                    question: q.question,
+                    options: q.options,
+                    correctOption: q.correctOption,
+                    createdAt: Date.now()
+                });
+                savedCount++;
+            }
+        }
+
+        if (savedCount > 0) {
+            alert(`✅ ${savedCount} سوالات کامیابی سے محفوظ ہو گئے!`);
+            document.getElementById('quizBulkText').value = '';
+        } else {
+            alert("❌ کوئی صحیح فارمیٹ کا سوال نہیں ملا۔ براہ کرم فارمیٹ چیک کریں۔");
+        }
+    } catch (error) {
+        console.error("Bulk Save Error:", error);
+        alert("❌ محفوظ کرنے میں خرابی آئی: " + error.message);
+    }
+};
+// ٹرانسلیٹر کے بلک الفاظ محفوظ کرنے کا فنکشن
+window.saveBulkTranslatorWords = async function() {
+    const text = document.getElementById('translatorBulkText').value;
+    if (!text.trim()) {
+        alert("پہلے کچھ الفاظ پیسٹ کریں!");
+        return;
+    }
+
+    const blocks = text.trim().split(/\n\s*\n/);
+    let savedCount = 0;
+
+    try {
+        for (const block of blocks) {
+            const lines = block.split("\n");
+            let w = { word: "", translation: "", gender: "neutral", alternatives: [] };
+
+            lines.forEach(line => {
+                const [key, ...rest] = line.split(":");
+                const val = rest.join(":").trim();
+                const k = key.trim();
+
+                if (k.includes("لفظ") || k.includes("word")) w.word = val;
+                else if (k.includes("ترجمہ") || k.includes("translation")) w.translation = val;
+                else if (k.includes("جنس") || k.includes("gender")) {
+                    if (val.includes("مرد") || val.toLowerCase().includes("male")) w.gender = "male";
+                    else if (val.includes("عورت") || val.toLowerCase().includes("female")) w.gender = "female";
+                    else w.gender = "neutral";
+                }
+                else if (k.includes("متبادل") || k.includes("alternative")) {
+                    w.alternatives = val.split(',').map(s => s.trim()).filter(Boolean);
+                }
+            });
+
+            if (w.word && w.translation) {
+                const dbRef = ref(db, 'translator_words');
+                const newRef = push(dbRef);
+                await set(newRef, {
+                    ...w,
+                    createdAt: Date.now()
+                });
+                savedCount++;
+            }
+        }
+
+        if (savedCount > 0) {
+            alert(`✅ ${savedCount} الفاظ کامیابی سے محفوظ ہو گئے!`);
+            document.getElementById('translatorBulkText').value = '';
+        } else {
+            alert("❌ کوئی صحیح فارمیٹ کا لفظ نہیں ملا۔");
+        }
+    } catch (error) {
+        console.error("Bulk Save Error:", error);
+        alert("❌ محفوظ کرنے میں خرابی آئی: " + error.message);
+    }
+};
