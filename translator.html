@@ -23,23 +23,55 @@
             max-width: 650px;
             width: 100%;
             padding: 25px;
+            padding-top: 60px; /* واپسی بٹن کے لیے جگہ */
             box-shadow: 0 0 30px rgba(0, 210, 255, 0.2);
             position: relative;
         }
-        .back-btn {
-            position: absolute;
-            top: 15px;
-            left: 15px;
-            background: #6c757d;
-            color: white;
-            text-decoration: none;
-            padding: 8px 15px;
-            border-radius: 8px;
-            font-size: 14px;
-            font-weight: bold;
+
+		/* ✅ واپسی بٹن — ٹیکسٹ باکس کے بالکل دائیں طرف، باہر کی طرف */
+		.back-btn {
+			position: absolute;
+			top: 250px;
+			right: -4px;
+			background: #6c757d;
+			color: white;
+			text-decoration: none;
+			padding: 10px 22px;
+			border-radius: 25px;
+			font-size: 14px;
+			font-weight: bold;
+			border: 2px solid #00d2ff;
+			box-shadow: 0 0 18px rgba(0, 210, 255, 0.5);
+			z-index: 10;
+
+			/* 👇 بٹن کو کھڑا کرنے کا فارمولا */
+			transform: rotate(90deg);
+			transform-origin: center right;
+			white-space: nowrap;
+			display: inline-block;
+			transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+		}
+
+		/* 👇 ہوور کرنے پر بھی کھڑا رہے گا */
+		.back-btn:hover {
+			background: #00d2ff;
+			color: #000;
+			transform: rotate(90deg) scale(1.08) !important;
+			box-shadow: 0 0 25px rgba(0, 210, 255, 0.8);
+		}
+		.back-btn:hover {
+			background: #00d2ff;
+			color: #000;
+			transform: scale(1.08);        /* hover میں بھی translateX ہٹا دیں */
+			box-shadow: 0 0 25px rgba(0, 210, 255, 0.8);
+		}
+        .back-btn:hover {
+            background: #00d2ff;
+            color: #000;
+            transform: translateX(50%) scale(1.08);
+            box-shadow: 0 0 25px rgba(0, 210, 255, 0.8);
         }
-        .back-btn:hover { background: #5a6268; }
-        
+
         h2 { color: #00d2ff; margin-bottom: 20px; text-align: center; font-size: 24px; }
 
         .mode-buttons { display: flex; gap: 10px; margin-bottom: 20px; }
@@ -71,7 +103,6 @@
 
         .status { text-align: center; font-size: 16px; color: #aaa; margin-bottom: 15px; min-height: 24px; font-weight: bold; }
 
-        /* نتائج کا باکس */
         .result-box {
             background: #09111d;
             border: 2px solid #00d2ff;
@@ -93,7 +124,22 @@
         }
         .copy-icon:hover { color: #fff; }
 
-        /* متبادل معنی کا باکس */
+        .gender-box {
+            background: rgba(0, 210, 255, 0.1);
+            border: 2px solid #00d2ff;
+            border-radius: 10px;
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            display: none;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .gender-box .gender-label { color: #aaa; font-size: 14px; display: block; margin-bottom: 5px; }
+        .gender-box .gender-male { color: #00d2ff; }
+        .gender-box .gender-female { color: #ff69b4; }
+        .gender-box .gender-unknown { color: #ffd200; }
+
         .alternatives-box {
             background: rgba(255, 210, 0, 0.1);
             border: 2px dashed #ffd200;
@@ -107,12 +153,12 @@
         .alternatives-box ul { list-style: none; padding: 0; margin: 0; }
         .alternatives-box li { font-size: 16px; color: #ddd; margin-bottom: 8px; line-height: 1.5; }
         .alternatives-box li strong { color: #fff; }
-
     </style>
 </head>
 <body>
 
     <div class="translator-container">
+        <!-- ✅ واپسی بٹن — اوپر، بیچ میں، ↑ اوور -->
         <a href="index.html" class="back-btn">🔙 واپس جائیں</a>
         
         <h2>🌐 مفت ٹرانسلیٹر</h2>
@@ -130,7 +176,6 @@
 
         <div class="status" id="statusMsg"></div>
 
-        <!-- مکمل ترجمہ -->
         <div class="result-box" id="mainResultBox">
             <div class="result-header">
                 <span>📖 مکمل ترجمہ (Translation)</span>
@@ -139,7 +184,11 @@
             <div class="result-text" id="mainTranslation"></div>
         </div>
 
-        <!-- متبادل معنی -->
+        <div class="gender-box" id="genderBox">
+            <span class="gender-label">🧬 جنس (Gender)</span>
+            <span id="genderResult"></span>
+        </div>
+
         <div class="alternatives-box" id="alternativesBox">
             <h3>💡 متبادل معنی اور الفاظ (Alternatives)</h3>
             <ul id="alternativesList"></ul>
@@ -157,12 +206,14 @@
             const input = document.getElementById('inputText');
             const mainBox = document.getElementById('mainResultBox');
             const altBox = document.getElementById('alternativesBox');
+            const genderBox = document.getElementById('genderBox');
             const status = document.getElementById('statusMsg');
 
             input.value = '';
             status.innerText = '';
             mainBox.style.display = 'none';
             altBox.style.display = 'none';
+            genderBox.style.display = 'none';
 
             if (mode === 'urToEn') {
                 btnUrToEn.classList.add('active');
@@ -177,7 +228,144 @@
             }
         }
 
-        // ترجمہ کرنے کا فنکشن
+        // ================================================================
+        //  ✅ درست EXCEPTIONS — صرف وہ الفاظ جو عام اصول کے خلاف ہیں
+        //  (یہاں صرف اصل مستثنیات ہیں، 'ت' والے مؤنث الفاظ شامل نہیں)
+        // ================================================================
+        const EXCEPTIONS = {
+            // 'ی' پر ختم لیکن مذکر
+            "پانی": "مذکر", "بھائی": "مذکر", "آدمی": "مذکر", "قاضی": "مذکر",
+            "ہاتھی": "مذکر", "گھی": "مذکر", "سخی": "مذکر", "والی": "مذکر",
+            "دھوبی": "مذکر", "مولی": "مذکر", "پتی": "مذکر", "شیخی": "مذکر",
+            "بھتیجا": "مذکر", "کوئی": "مذکر", "کچھ": "مذکر", "سیٹھی": "مذکر",
+
+            // 'ت' پر ختم لیکن مذکر (صرف یہی اصل مستثنیات)
+            "وقت": "مذکر", "دوست": "مذکر", "ہاتھ": "مذکر",
+            "بخت": "مذکر", "تخت": "مذکر", "درخت": "مذکر",
+            "شکایت": "مؤنث", "ہدایت": "مؤنث", "عنایت": "مؤنث",
+            "کرامت": "مؤنث", "نعمت": "مؤنث", "قسمت": "مؤنث",
+            "خلوت": "مؤنث", "قربت": "مؤنث", "نفرت": "مؤنث",
+            "عظمت": "مؤنث", "عبرت": "مؤنث",
+
+            // 'ہ' پر ختم لیکن مذکر
+            "بچہ": "مذکر", "پتہ": "مذکر", "منہ": "مذکر", "دودھ": "مذکر",
+            "گھر": "مذکر", "شہر": "مذکر", "چاند": "مذکر", "سورج": "مذکر",
+            "پھول": "مذکر", "گلاب": "مذکر", "روپیہ": "مذکر",
+            "پیسہ": "مذکر", "دھواں": "مذکر", "دھوکہ": "مذکر", "مزہ": "مذکر",
+            "دکھ": "مذکر", "سکھ": "مذکر", "گوشت": "مذکر", "پھل": "مذکر",
+            "پہاڑ": "مذکر", "دریا": "مذکر", "سمندر": "مذکر", "آسمان": "مذکر",
+            "بازار": "مذکر", "مندر": "مذکر", "گاؤں": "مذکر", "کنواں": "مذکر",
+
+            // 'ا' پر ختم لیکن مؤنث
+            "ہوا": "مؤنث", "دعا": "مؤنث", "دنیا": "مؤنث", "جنت": "مؤنث",
+            "سزا": "مؤنث", "وفا": "مؤنث", "ادا": "مؤنث", "غذا": "مؤنث",
+            "صدا": "مؤنث", "ردا": "مؤنث", "قبا": "مؤنث", "جفا": "مؤنث",
+            "رضا": "مؤنث", "بلا": "مؤنث", "دوا": "مؤنث",
+
+            // 'ں' پر ختم لیکن مؤنث
+            "زمین": "مؤنث", "دھوپ": "مؤنث", "کہانی": "مؤنث", "چین": "مؤنث",
+            "بین": "مؤنث", "تین": "مؤنث", "نین": "مؤنث", "ماں": "مؤنث"
+        };
+
+        // ================================================================
+        //  ✅ خودکار جنس کی تشخیص — درست ترتیب
+        // ================================================================
+        function guessGender(word) {
+            const w = word.trim();
+            if (!w) return { gender: "نامعلوم", reason: "خالی لفظ" };
+
+            // 1) پہلے مستثنیٰ لسٹ (سب سے مضبوط)
+            if (EXCEPTIONS[w]) {
+                return { gender: EXCEPTIONS[w], reason: "مستثنیٰ لسٹ سے" };
+            }
+
+            // 2) پھر عام اصول (آخری حرف کے مطابق)
+            if (w.endsWith("یت")) return { gender: "مؤنث", reason: "آخر میں 'یت' (کیفیت)" };
+            if (w.endsWith("ات")) return { gender: "مؤنث", reason: "آخر میں 'ات'" };
+            if (w.endsWith("ش")) return { gender: "مؤنث", reason: "آخر میں 'ش'" };
+            if (w.endsWith("ی")) return { gender: "مؤنث", reason: "آخر میں 'ی' (عام اصول)" };
+            if (w.endsWith("ت")) return { gender: "مؤنث", reason: "آخر میں 'ت' (عام اصول)" };
+            if (w.endsWith("ہ")) return { gender: "مشکوک", reason: "'ہ' مبہم ہے — مذکر/مؤنث دونوں ممکن" };
+            if (w.endsWith("ا")) return { gender: "مذکر", reason: "آخر میں 'ا' (عام اصول)" };
+            if (w.endsWith("و")) return { gender: "مذکر", reason: "آخر میں 'و' (عام اصول)" };
+            if (w.endsWith("ں")) return { gender: "مشکوک", reason: "'ں' مبہم ہے" };
+
+            return { gender: "مشکوک", reason: "کوئی واضح اصول لاگو نہیں ہوا" };
+        }
+
+        // ===== ڈکشنری (جنس کے ساتھ) =====
+        const dictionary = {
+            "چمبیلی": { meanings: ["Jasmine", "Chambeli (Flower Name)"], gender: "مؤنث" },
+            "گلاب": { meanings: ["Rose", "A beautiful red flower"], gender: "مذکر" },
+            "مہندی": { meanings: ["Henna", "Mehndi"], gender: "مؤنث" },
+            "کتاب": { meanings: ["Book", "A written work"], gender: "مؤنث" },
+            "لڑکا": { meanings: ["Boy", "Male child"], gender: "مذکر" },
+            "لڑکی": { meanings: ["Girl", "Female child"], gender: "مؤنث" },
+            "پانی": { meanings: ["Water", "H2O"], gender: "مذکر" },
+            "دودھ": { meanings: ["Milk", "A white liquid"], gender: "مذکر" },
+            "روٹی": { meanings: ["Bread", "Chapati"], gender: "مؤنث" },
+            "آدمی": { meanings: ["Man", "Male person"], gender: "مذکر" },
+            "عورت": { meanings: ["Woman", "Female person"], gender: "مؤنث" },
+            "بچہ": { meanings: ["Child", "Kid"], gender: "مذکر" },
+            "بچی": { meanings: ["Girl child", "Little girl"], gender: "مؤنث" },
+            "استاد": { meanings: ["Teacher", "Instructor"], gender: "مذکر" },
+            "طالبہ": { meanings: ["Female student"], gender: "مؤنث" },
+            "شیر": { meanings: ["Lion", "Brave person"], gender: "مذکر" },
+            "شیرنی": { meanings: ["Lioness", "Female lion"], gender: "مؤنث" },
+            "مچھلی": { meanings: ["Fish", "Aquatic animal"], gender: "مؤنث" },
+            "پرندہ": { meanings: ["Bird", "Flying creature"], gender: "مذکر" },
+            "پھول": { meanings: ["Flower", "Blossom"], gender: "مذکر" },
+            "درخت": { meanings: ["Tree", "Plant"], gender: "مذکر" },
+            "سیب": { meanings: ["Apple", "A fruit"], gender: "مذکر" },
+            "آم": { meanings: ["Mango", "A tropical fruit"], gender: "مذکر" },
+            "شہر": { meanings: ["City", "Town"], gender: "مذکر" },
+            "گاؤں": { meanings: ["Village", "Rural area"], gender: "مذکر" },
+            "گاڑی": { meanings: ["Car", "Vehicle"], gender: "مؤنث" },
+            "سائیکل": { meanings: ["Bicycle", "Cycle"], gender: "مؤنث" },
+            "مسجد": { meanings: ["Mosque"], gender: "مؤنث" },
+            "گھر": { meanings: ["House", "Home"], gender: "مذکر" },
+            "دکان": { meanings: ["Shop", "Store"], gender: "مؤنث" },
+            "بازار": { meanings: ["Market", "Bazaar"], gender: "مذکر" },
+            "پہاڑ": { meanings: ["Mountain", "Hill"], gender: "مذکر" },
+            "دریا": { meanings: ["River", "Stream"], gender: "مذکر" },
+            "سمندر": { meanings: ["Sea", "Ocean"], gender: "مذکر" },
+            "چاند": { meanings: ["Moon", "Lunar"], gender: "مذکر" },
+            "سورج": { meanings: ["Sun", "Solar"], gender: "مذکر" },
+            "زمین": { meanings: ["Earth", "Ground"], gender: "مؤنث" },
+            "آسمان": { meanings: ["Sky", "Heaven"], gender: "مذکر" },
+            "ہوا": { meanings: ["Air", "Wind"], gender: "مؤنث" },
+            "آگ": { meanings: ["Fire", "Flame"], gender: "مؤنث" },
+            "بارش": { meanings: ["Rain", "Rainfall"], gender: "مؤنث" },
+            "برف": { meanings: ["Snow", "Ice"], gender: "مؤنث" },
+            "jasmine": { meanings: ["چمبیلی", "خوشبودار پھول"], gender: "مؤنث" },
+            "rose": { meanings: ["گلاب", "سرخ پھول"], gender: "مذکر" },
+            "henna": { meanings: ["مہندی", "جڑی بوٹی"], gender: "مؤنث" },
+            "book": { meanings: ["کتاب", "پڑھنے کی چیز"], gender: "مؤنث" },
+            "boy": { meanings: ["لڑکا", "نوجوان"], gender: "مذکر" },
+            "girl": { meanings: ["لڑکی", "نوجوان لڑکی"], gender: "مؤنث" },
+            "water": { meanings: ["پانی", "مائع"], gender: "مذکر" },
+            "milk": { meanings: ["دودھ", "سفید مائع"], gender: "مذکر" },
+            "bread": { meanings: ["روٹی", "ڈبل روٹی"], gender: "مؤنث" },
+            "man": { meanings: ["آدمی", "مرد"], gender: "مذکر" },
+            "woman": { meanings: ["عورت", "خاتون"], gender: "مؤنث" },
+            "teacher": { meanings: ["استاد", "معلم"], gender: "مذکر" },
+            "lion": { meanings: ["شیر", "دلیر"], gender: "مذکر" },
+            "fish": { meanings: ["مچھلی", "آبی جانور"], gender: "مؤنث" },
+            "bird": { meanings: ["پرندہ", "پکشی"], gender: "مذکر" },
+            "flower": { meanings: ["پھول", "گل"], gender: "مذکر" },
+            "tree": { meanings: ["درخت", "پودا"], gender: "مذکر" },
+            "city": { meanings: ["شہر", "قصبہ"], gender: "مذکر" },
+            "village": { meanings: ["گاؤں", "دیہات"], gender: "مذکر" },
+            "car": { meanings: ["گاڑی", "سواری"], gender: "مؤنث" },
+            "house": { meanings: ["گھر", "مکان"], gender: "مذکر" },
+            "moon": { meanings: ["چاند", "قمر"], gender: "مذکر" },
+            "sun": { meanings: ["سورج", "آفتاب"], gender: "مذکر" },
+            "earth": { meanings: ["زمین", "دنیا"], gender: "مؤنث" },
+            "sky": { meanings: ["آسمان", "فلک"], gender: "مذکر" },
+            "rain": { meanings: ["بارش", "موسلا دھار"], gender: "مؤنث" }
+        };
+
+        // ===== ترجمہ کرنے کا فنکشن =====
         async function translateText() {
             const input = document.getElementById('inputText').value.trim();
             const status = document.getElementById('statusMsg');
@@ -185,6 +373,8 @@
             const mainTranslation = document.getElementById('mainTranslation');
             const altBox = document.getElementById('alternativesBox');
             const altList = document.getElementById('alternativesList');
+            const genderBox = document.getElementById('genderBox');
+            const genderResult = document.getElementById('genderResult');
 
             if (!input) {
                 status.innerText = "⚠️ براہ کرم پہلے کچھ ٹیکسٹ لکھیں!";
@@ -196,22 +386,20 @@
             status.style.color = "#00d2ff";
             mainBox.style.display = 'none';
             altBox.style.display = 'none';
+            genderBox.style.display = 'none';
             altList.innerHTML = '';
 
             const sourceLang = currentMode === 'urToEn' ? "ur" : "en";
             const targetLang = currentMode === 'urToEn' ? "en" : "ur";
 
             try {
-                // گوگل ٹرانسلیٹ API
                 const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sourceLang}&tl=${targetLang}&dt=t&q=${encodeURIComponent(input)}`;
                 const response = await fetch(url);
                 const data = await response.json();
 
                 let translatedText = "";
                 if (data && data[0]) {
-                    data[0].forEach(item => {
-                        if (item[0]) translatedText += item[0];
-                    });
+                    data[0].forEach(item => { if (item[0]) translatedText += item[0]; });
                 }
 
                 if (translatedText) {
@@ -225,38 +413,56 @@
                     status.style.color = "#ff4d4d";
                 }
 
-                // ===== متبادل معنی (ڈکشنری) =====
-                // یہاں ہم چند اہم الفاظ کے معنی خود لکھ رہے ہیں
-                const dictionary = {
-                    // اردو سے انگریزی
-                    "چمبیلی": ["Jasmine", "Chambeli (Flower Name)", "A type of fragrant flower"],
-                    "گلاب": ["Rose", "A beautiful red flower"],
-                    "مہندی": ["Henna", "Mehndi"],
-                    // انگریزی سے اردو
-                    "jasmine": ["چمبیلی", "ایک خوشبودار پھول", "جیسمین"],
-                    "rose": ["گلاب", "ایک خوبصورت سرخ پھول"],
-                    "henna": ["مہندی", "ایک قسم کی جڑی بوٹی"]
-                };
-
+                // ===== متبادل معنی اور جنس =====
                 let searchWord = input.toLowerCase().trim();
-                
-                // اگر لفظ ڈکشنری میں موجود ہے
-                if (dictionary[searchWord]) {
+                let genderInfo = null;
+
+                if (dictionary[searchWord] && dictionary[searchWord].gender) {
+                    const entry = dictionary[searchWord];
+                    genderInfo = { gender: entry.gender, reason: "ڈکشنری سے تصدیق شدہ" };
+                    
                     altBox.style.display = 'block';
-                    dictionary[searchWord].forEach(meaning => {
+                    entry.meanings.forEach(meaning => {
                         const li = document.createElement('li');
                         li.innerHTML = `🔹 <strong>${meaning}</strong>`;
                         altList.appendChild(li);
                     });
-                } 
-                // اگر ڈکشنری میں نہیں ہے، لیکن ایک لفظ ہے
-                else if (input.split(' ').length === 1) {
+                } else if (input.split(' ').length === 1) {
+                    genderInfo = guessGender(searchWord);
+                    
                     altBox.style.display = 'block';
                     const li = document.createElement('li');
-                    li.innerHTML = `<span style="color:#aaa;">اس لفظ کے مزید معنی ابھی دستیاب نہیں ہیں۔ آپ مکمل جملہ لکھ کر ترجمہ کر سکتے ہیں۔</span>`;
+                    
+                    // 👇 یہاں نیا نوٹ شامل کیا گیا ہے
+                    li.innerHTML = `
+                        <div style="color:#ddd; font-size:14px; line-height:1.8; text-align:right; direction:rtl;">
+                            <b style="color:#ffd200;">مؤنث کی پہچان:</b> لفظ کے آخر میں <b>ی، ن، ت، ٹ، س</b> ہو تو عموماً مؤنث ہوتا ہے۔<br>
+                            <span style="color:#ff69b4;">مستثنیٰ:</span> کچھ الفاظ اس اصول کے باوجود مذکر ہوتے ہیں، جیسے <b>پانی</b> (ی کے باوجود مذکر)، <b>وقت</b>، <b>دوست</b>، <b>ہاتھ</b>، <b>بخت</b>، <b>تخت</b>۔<br><br>
+                            
+                            <b style="color:#00d2ff;">مذکر کی پہچان:</b> لفظ کے آخر میں <b>ا، و</b> ہو تو عموماً مذکر ہوتا ہے۔<br>
+                            <span style="color:#00d2ff;">مستثنیٰ:</span> کچھ الفاظ اس اصول کے باوجود مؤنث ہوتے ہیں، جیسے <b>ہوا</b> (ا کے باوجود مؤنث)، <b>دعا</b>، <b>دنیا</b>۔<br><br>
+                            
+                            <span style="color:#aaa; font-size:12px;">(نوٹ: یہ صرف عمومی اصول ہیں، ہر لفظ کے لیے ڈکشنری سے تصدیق بہتر ہے۔)</span>
+                        </div>
+                    `;
                     altList.appendChild(li);
                 }
 
+                if (genderInfo && genderInfo.gender !== "نامعلوم") {
+                    genderBox.style.display = 'block';
+                    let icon, cls, label;
+                    if (genderInfo.gender === "مذکر") {
+                        icon = "♂️"; cls = "gender-male"; label = "مذکر (Masculine)";
+                    } else if (genderInfo.gender === "مؤنث") {
+                        icon = "♀️"; cls = "gender-female"; label = "مؤنث (Feminine)";
+                    } else {
+                        icon = "❓"; cls = "gender-unknown"; label = "مشکوک (Uncertain)";
+                    }
+                    genderResult.innerHTML = 
+                        `<span class="${cls}">${icon} ${label}</span>` +
+                        `<br><small style="color:#888;font-size:12px;font-weight:normal;">` +
+                        `وجہ: ${genderInfo.reason}</small>`;
+                }ss
             } catch (error) {
                 console.error(error);
                 status.innerText = "❌ انٹرنیٹ یا سروس کا مسئلہ ہے۔";
@@ -264,11 +470,10 @@
             }
         }
 
-        // کاپی کرنے کا فنکشن
+        // ===== کاپی کرنے کا فنکشن =====
         function copyText(id) {
             const text = document.getElementById(id).innerText;
             if (!text) return;
-            
             navigator.clipboard.writeText(text).then(() => {
                 const status = document.getElementById('statusMsg');
                 status.innerText = "📋 کاپی ہو گیا!";
