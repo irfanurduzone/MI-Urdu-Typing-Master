@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>MI Media Converter | میڈیا کنورٹر</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap');
+
+    :root {
+      --bg: #0b1220;
+      --panel-2: rgba(27, 41, 62, .72);
+      --line: rgba(148, 163, 184, .17);
+      --text: #edf4ff;
+      --muted: #9aaac0;
+      --blue: #67b7ff;
+      --cyan: #5eead4;
+      --green: #67e8a5;
+      --danger: #fb7185;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(37, 99, 235, .18), transparent 28rem),
+        radial-gradient(circle at 90% 30%, rgba(20, 184, 166, .10), transparent 25rem),
+        var(--bg);
+      font-family: "Inter", "Noto Nastaliq Urdu", sans-serif;
+    }
+    body[dir="rtl"] { font-family: "Noto Nastaliq Urdu", "Inter", sans-serif; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    .page { width: min(1120px, calc(100% - 32px)); margin: 0 auto; padding: 26px 0 46px; }
+    .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:34px; }
+    .brand { display:flex; align-items:center; gap:12px; }
+    .brand-mark {
+      width:48px; height:48px; border-radius:15px; display:grid; place-items:center;
+      color:#071522; font-size:22px; font-weight:800;
+      background:linear-gradient(135deg,var(--blue),var(--cyan));
+      box-shadow:0 8px 28px rgba(94,234,212,.16);
+    }
+    .brand h1 { font-size:19px; margin:0; }
+    .brand p { color:var(--muted); margin:3px 0 0; font-size:12px; }
+    .lang-btn {
+      border:1px solid var(--line); background:rgba(255,255,255,.05); color:var(--text);
+      padding:10px 15px; border-radius:12px; font-weight:700;
+    }
+    .hero { text-align:center; margin:0 auto 28px; max-width:760px; }
+    .eyebrow {
+      display:inline-flex; align-items:center; gap:8px; padding:7px 12px;
+      border:1px solid rgba(103,183,255,.24); border-radius:99px;
+      color:#a9d8ff; background:rgba(59,130,246,.09); font-size:12px; font-weight:700;
+    }
+    .hero h2 { font-size:clamp(27px,5vw,43px); line-height:1.45; margin:15px 0 8px; }
+    .gradient { background:linear-gradient(90deg,#8acaff,#65ead5); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .hero p { color:var(--muted); line-height:1.9; margin:0; font-size:14px; }
+    .main-card {
+      background:linear-gradient(145deg,rgba(24,37,57,.94),rgba(14,24,40,.94));
+      border:1px solid var(--line); border-radius:26px; padding:clamp(17px,3vw,30px);
+      box-shadow:0 24px 80px rgba(0,0,0,.28); backdrop-filter:blur(16px);
+    }
+    .section-head { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:17px; }
+    .section-head h3 { margin:0; font-size:17px; }
+    .private-note { color:var(--green); font-size:12px; display:flex; align-items:center; gap:6px; }
+    .dropzone {
+      border:1.5px dashed rgba(103,183,255,.45); background:rgba(59,130,246,.055);
+      border-radius:19px; min-height:190px; display:flex; flex-direction:column;
+      align-items:center; justify-content:center; text-align:center; padding:22px; transition:.2s;
+    }
+    .dropzone.dragover { border-color:var(--cyan); background:rgba(20,184,166,.10); }
+    .upload-icon {
+      width:58px; height:58px; display:grid; place-items:center; border-radius:18px;
+      background:rgba(103,183,255,.13); color:var(--blue); margin-bottom:12px;
+    }
+    .upload-icon svg { width:28px; height:28px; }
+    .dropzone strong { font-size:16px; }
+    .dropzone p { color:var(--muted); font-size:12px; margin:7px 0 14px; }
+    .primary-btn {
+      border:0; border-radius:12px; padding:11px 20px; color:#061522; font-weight:800;
+      background:linear-gradient(100deg,#83c8ff,#66e8d4); box-shadow:0 8px 24px rgba(94,234,212,.13);
+    }
+    .primary-btn:disabled { opacity:.55; cursor:not-allowed; }
+    .file-input { display:none; }
+    .file-info {
+      display:none; margin-top:14px; padding:13px 15px; border:1px solid var(--line);
+      border-radius:13px; background:rgba(255,255,255,.035); align-items:center; gap:12px;
+    }
+    .file-info.visible { display:flex; }
+    .file-symbol { width:40px; height:40px; border-radius:11px; display:grid; place-items:center; background:rgba(103,183,255,.12); color:var(--blue); }
+    .file-meta { min-width:0; flex:1; }
+    .file-meta strong { display:block; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-size:13px; }
+    .file-meta small { color:var(--muted); display:block; margin-top:4px; }
+    .remove-btn { border:0; background:transparent; color:var(--danger); font-size:20px; padding:4px 8px; }
+    .settings { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:20px; }
+    .field label { display:block; font-size:13px; color:#c9d6e8; margin:0 0 8px; font-weight:700; }
+    .field select {
+      width:100%; color:var(--text); background:#111d30; border:1px solid var(--line);
+      border-radius:12px; padding:13px 14px; outline:none;
+    }
+    .field select:focus { border-color:rgba(103,183,255,.7); }
+    .convert-row { display:flex; align-items:center; gap:14px; margin-top:20px; }
+    .convert-btn { flex:1; min-height:48px; font-size:15px; }
+    .hint { color:var(--muted); font-size:11px; line-height:1.7; }
+    .progress-wrap { display:none; margin-top:18px; }
+    .progress-wrap.visible { display:block; }
+    .progress-top { display:flex; justify-content:space-between; gap:12px; color:var(--muted); font-size:12px; margin-bottom:8px; }
+    .progress-track { height:8px; background:rgba(148,163,184,.15); border-radius:99px; overflow:hidden; }
+    .progress-fill { height:100%; width:0; background:linear-gradient(90deg,var(--blue),var(--cyan)); border-radius:99px; transition:width .25s; }
+    .result { display:none; margin-top:17px; padding:14px; border-radius:14px; border:1px solid rgba(103,232,165,.25); background:rgba(34,197,94,.07); }
+    .result.visible { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+    .result strong { color:#9af0bd; font-size:13px; }
+    .download-btn { text-decoration:none; color:#061522; background:var(--green); border-radius:10px; padding:9px 14px; font-size:12px; font-weight:800; white-space:nowrap; }
+    .formats { margin-top:25px; }
+    .formats h3 { font-size:15px; margin:0 0 13px; }
+    .format-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+    .format-item { background:var(--panel-2); border:1px solid var(--line); border-radius:13px; padding:13px 10px; text-align:center; }
+    .format-item b { display:block; font-size:13px; color:#dcecff; }
+    .format-item span { display:block; font-size:11px; color:var(--muted); margin-top:4px; }
+    .footer { text-align:center; color:#718198; font-size:11px; margin-top:22px; line-height:1.8; }
+    .status-msg { font-size:12px; color:var(--danger); margin-top:10px; display:none; }
+    .status-msg.visible { display:block; }
+
+    @media (max-width:650px) {
+      .page { width:min(100% - 22px,1120px); padding-top:17px; }
+      .topbar { margin-bottom:26px; }
+      .brand h1 { font-size:16px; }
+      .brand-mark { width:42px; height:42px; }
+      .hero { margin-bottom:20px; }
+      .settings { grid-template-columns:1fr; }
+      .format-grid { grid-template-columns:repeat(2,1fr); }
+      .convert-row { flex-direction:column; align-items:stretch; }
+      .hint { text-align:center; }
+      .result.visible { align-items:flex-start; flex-direction:column; }
+    }
+  </style>
+</head>
+<body dir="rtl">
+  <main class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">MI</div>
+        <div>
+          <h1 data-ur="MI میڈیا کنورٹر" data-en="MI Media Converter">MI میڈیا کنورٹر</h1>
+          <p data-ur="آسان، تیز اور نجی میڈیا کنورژن" data-en="Simple, fast and private media conversion">آسان، تیز اور نجی میڈیا کنورژن</p>
+        </div>
+      </div>
+      <button class="lang-btn" id="languageToggle" type="button">English</button>
+    </header>
+
+    <section class="hero">
+      <span class="eyebrow">آل اِن ون میڈیا ٹول</span>
+      <h2 data-ur="آپ کی فائل، آپ کی مرضی — <span class='gradient'>آسان کنورژن</span>" data-en="Your files, your choice — <span class='gradient'>easy conversion</span>">آپ کی فائل، آپ کی مرضی — <span class="gradient">آسان کنورژن</span></h2>
+      <p data-ur="ویڈیو اور آڈیو فائل منتخب کریں، فارمیٹ چنیں اور چند آسان مراحل میں تیار کریں۔" data-en="Choose a video or audio file, select a format and convert in a few simple steps.">ویڈیو اور آڈیو فائل منتخب کریں، فارمیٹ چنیں اور چند آسان مراحل میں تیار کریں۔</p>
+    </section>
+
+    <section class="main-card">
+      <div class="section-head">
+        <h3 data-ur="فائل اپ لوڈ کریں" data-en="Upload your file">فائل اپ لوڈ کریں</h3>
+        <span class="private-note">● <span data-ur="فائل آپ کے ڈیوائس پر رہے گی" data-en="Files stay on your device">فائل آپ کے ڈیوائس پر رہے گی</span></span>
+      </div>
+
+      <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Choose media file">
+        <div class="upload-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M4 15.5v3A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-3"/>
+          </svg>
+        </div>
+        <strong data-ur="فائل یہاں ڈراپ کریں" data-en="Drop your file here">فائل یہاں ڈراپ کریں</strong>
+        <p data-ur="یا اپنے ڈیوائس سے فائل منتخب کریں (ویڈیو یا آڈیو)" data-en="or browse files from your device (video or audio)">یا اپنے ڈیوائس سے فائل منتخب کریں (ویڈیو یا آڈیو)</p>
+        <button class="primary-btn" id="browseBtn" type="button" data-ur="فائل منتخب کریں" data-en="Choose File">فائل منتخب کریں</button>
+        <input class="file-input" id="fileInput" type="file" accept="video/*,audio/*">
+      </div>
+
+      <div class="file-info" id="fileInfo">
+        <div class="file-symbol">♫</div>
+        <div class="file-meta"><strong id="fileName">—</strong><small id="fileSize">—</small></div>
+        <button class="remove-btn" id="removeFile" type="button" aria-label="Remove file">×</button>
+      </div>
+
+      <div class="settings">
+        <div class="field">
+          <label for="category" data-ur="کنورژن کی قسم" data-en="Conversion type">کنورژن کی قسم</label>
+          <select id="category">
+            <option value="audio" data-ur="ویڈیو / آڈیو سے آڈیو" data-en="Video / Audio to Audio">ویڈیو / آڈیو سے آڈیو</option>
+            <option value="video" data-ur="ویڈیو فارمیٹ تبدیل کریں" data-en="Convert video format">ویڈیو فارمیٹ تبدیل کریں</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="format" data-ur="مطلوبہ فارمیٹ" data-en="Output format">مطلوبہ فارمیٹ</label>
+          <select id="format">
+            <option value="mp3">MP3</option>
+            <option value="wav">WAV</option>
+            <option value="m4a">M4A</option>
+            <option value="ogg">OGG</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="convert-row">
+        <button class="primary-btn convert-btn" id="convertBtn" type="button" data-ur="کنورژن شروع کریں ←" data-en="Start Conversion →">کنورژن شروع کریں ←</button>
+        <span class="hint" data-ur="فائل آپ کے براؤزر میں ہی کنورٹ ہوگی — انٹرنیٹ پر اپ لوڈ نہیں ہوگی۔" data-en="The file converts inside your browser — nothing is uploaded to the internet.">فائل آپ کے براؤزر میں ہی کنورٹ ہوگی — انٹرنیٹ پر اپ لوڈ نہیں ہوگی۔</span>
+      </div>
+
+      <p class="status-msg" id="statusMsg"></p>
+
+      <div class="progress-wrap" id="progressWrap">
+        <div class="progress-top"><span id="progressLabel" data-ur="کنورٹ ہو رہا ہے..." data-en="Converting...">کنورٹ ہو رہا ہے...</span><span id="progressText">0%</span></div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+
+      <div class="result" id="result">
+        <strong id="resultText">✅ تیار!</strong>
+        <a class="download-btn" id="downloadBtn" href="#" download>⬇️ ڈاؤن لوڈ کریں</a>
+      </div>
+    </section>
+
+    <section class="formats">
+      <h3 data-ur="معروف فارمیٹس" data-en="Popular formats">معروف فارمیٹس</h3>
+      <div class="format-grid">
+        <div class="format-item"><b>MP3</b><span data-ur="آڈیو" data-en="Audio">آڈیو</span></div>
+        <div class="format-item"><b>MP4</b><span data-ur="ویڈیو" data-en="Video">ویڈیو</span></div>
+        <div class="format-item"><b>WAV</b><span data-ur="ہائی کوالٹی آڈیو" data-en="High quality audio">ہائی کوالٹی آڈیو</span></div>
+        <div class="format-item"><b>AVI</b><span data-ur="ویڈیو" data-en="Video">ویڈیو</span></div>
+        <div class="format-item"><b>M4A</b><span data-ur="آڈیو" data-en="Audio">آڈیو</span></div>
+        <div class="format-item"><b>MKV</b><span data-ur="ویڈیو" data-en="Video">ویڈیو</span></div>
+        <div class="format-item"><b>OGG</b><span data-ur="آڈیو" data-en="Audio">آڈیو</span></div>
+        <div class="format-item"><b>MOV</b><span data-ur="ویڈیو" data-en="Video">ویڈیو</span></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span data-ur="MI Media Converter — آپ کے میڈیا کے لیے ایک آسان جگہ" data-en="MI Media Converter — one simple place for your media">MI Media Converter — آپ کے میڈیا کے لیے ایک آسان جگہ</span>
+    </footer>
+  </main>
+
+  <!-- FFmpeg.wasm لائبریری -->
+  <script src="https://unpkg.com/@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.js"></script>
+  <script src="https://unpkg.com/@ffmpeg/util@0.12.1/dist/umd/index.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
