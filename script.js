@@ -152,13 +152,18 @@ async function loadFirebaseQuestions() {
     onValue(quizRef, (snapshot) => {
       const data = snapshot.val();
       if (data) {
-        const firebaseQuestions = Object.values(data);
+        const firebaseQuestions = Object.values(data).map(q => {
+    if (!q.cat) q.cat = 'general';
+    return q;
+});
         console.log('Firebase سے سوالات:', firebaseQuestions.length);
 
         const merged = removeDuplicates([...allQuestions, ...firebaseQuestions]);
         allQuestions = merged;
+		const catEl = document.getElementById('categorySelect');
+		if (catEl) catEl.value = 'all';
 
-        loadCategoryQuestions();
+		loadCategoryQuestions();
       }
     });
   } catch (err) {
@@ -215,6 +220,21 @@ function loadCategoryQuestions() {
   if (totalCount) totalCount.textContent = questions.length;
 
   loadQuestion();
+}
+
+// ===== آپشنز کی ترتیب بدلنے کا فنکشن =====
+function shuffleQuestion(q) {
+  if (!q || !q.options) return q;
+
+  const correctAnswer = q.options[q.answer];
+  const shuffledOptions = [...q.options].sort(() => Math.random() - 0.5);
+  const newAnswerIndex = shuffledOptions.indexOf(correctAnswer);
+
+  return {
+    ...q,
+    options: shuffledOptions,
+    answer: newAnswerIndex
+  };
 }
 
 // ===== سوال لوڈ =====
