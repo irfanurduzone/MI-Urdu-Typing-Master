@@ -142,7 +142,29 @@ function loadQuestions() {
   }
   return removeDuplicates([...masterQuestions, ...abbrev]);
 }
+// ===== Firebase سے سوالات لوڈ کریں =====
+async function loadFirebaseQuestions() {
+  try {
+    const { db } = await import('./firebase-init.js');
+    const { ref, onValue } = await import("https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js");
 
+    const quizRef = ref(db, 'quiz_questions');
+    onValue(quizRef, (snapshot) => {
+      const data = snapshot.val();
+      if (data) {
+        const firebaseQuestions = Object.values(data);
+        console.log('Firebase سے سوالات:', firebaseQuestions.length);
+
+        const merged = removeDuplicates([...allQuestions, ...firebaseQuestions]);
+        allQuestions = merged;
+
+        loadCategoryQuestions();
+      }
+    });
+  } catch (err) {
+    console.error('Firebase load error:', err);
+  }
+}
 let allQuestions = loadQuestions();
 let currentShuffledQ = null;
 let questions = [];
@@ -436,4 +458,5 @@ window.onload = function() {
   if (catEl) catEl.addEventListener('change', loadCategoryQuestions);
   if (shuffleEl) shuffleEl.addEventListener('change', loadCategoryQuestions);
   loadCategoryQuestions();
+  loadFirebaseQuestions();
 };
