@@ -153,8 +153,13 @@ async function loadFirebaseQuestions() {
       const data = snapshot.val();
       if (data) {
         const firebaseQuestions = Object.values(data).map(q => {
-    if (!q.cat) q.cat = 'general';
-    return q;
+    return {
+        q: q.question,
+        options: q.options,
+        answer: q.correctOption - 1,
+        explain: q.explain || '',
+        cat: q.cat || 'general'
+    };
 });
         console.log('Firebase سے سوالات:', firebaseQuestions.length);
 
@@ -193,10 +198,8 @@ const totalCount = document.getElementById('totalCount');
 function loadCategoryQuestions() {
   const catEl = document.getElementById('categorySelect');
   const shuffleEl = document.getElementById('shuffleSelect');
-  if (!catEl || !shuffleEl) return;
-
-  const cat = catEl.value;
-  const shuffle = shuffleEl.value === 'yes';
+  const cat = catEl ? catEl.value : 'all';
+  const shuffle = shuffleEl ? shuffleEl.value === 'yes' : false;
 
   // 1. کیٹیگری کے مطابق فلٹر کریں
   if (cat === 'all') {
