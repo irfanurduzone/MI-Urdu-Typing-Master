@@ -153,6 +153,26 @@
         .alternatives-box ul { list-style: none; padding: 0; margin: 0; }
         .alternatives-box li { font-size: 16px; color: #ddd; margin-bottom: 8px; line-height: 1.5; }
         .alternatives-box li strong { color: #fff; }
+		.disclaimer-note {
+		background: rgba(255, 210, 0, 0.12);
+		border: 1px solid #ffd200;
+		border-radius: 10px;
+		padding: 10px 12px;
+		margin-bottom: 15px;
+		font-size: 13px;
+		line-height: 1.7;
+		color: #ddd;
+		text-align: right;
+		direction: rtl;
+	}
+	.disclaimer-note strong { color: #ffd200; }
+
+	@media (max-width: 600px) {
+		.disclaimer-note {
+			font-size: 12px;
+			padding: 8px 10px;
+		}
+	}
     </style>
 </head>
 <body>
@@ -162,6 +182,11 @@
         <a href="index.html" class="back-btn">🔙 واپس جائیں</a>
         
         <h2>🌐 مفت ٹرانسلیٹر</h2>
+<div class="disclaimer-note">
+    <strong>⚠️ اہم وضاحت:</strong>
+    <b>ڈکشنری سے تصدیق شدہ</b> نتائج مستند ہیں، جبکہ <b>اندازے</b> صرف عمومی اصولوں پر مبنی ہیں اور <b>حتمی نہیں</b>۔
+    درست تصدیق کے لیے لغت سے رجوع کریں۔
+</div>
         
         <div class="mode-buttons">
             <button id="btnUrToEn" class="active" onclick="setMode('urToEn')">اردو ➡️ انگریزی</button>
@@ -364,7 +389,35 @@
             "sky": { meanings: ["آسمان", "فلک"], gender: "مذکر" },
             "rain": { meanings: ["بارش", "موسلا دھار"], gender: "مؤنث" }
         };
+        // ===== Firebase سے الفاظ لوڈ کریں =====
+		let firebaseDictionary = {};
 
+		async function loadFirebaseDictionary() {
+			try {
+				const { db } = await import('./firebase-init.js');
+				const { ref, onValue } = await import("https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js");
+
+				const wordsRef = ref(db, 'translator_words');
+				onValue(wordsRef, (snapshot) => {
+					const data = snapshot.val();
+					if (data) {
+						firebaseDictionary = {};
+						Object.values(data).forEach(item => {
+							if (item.word && item.translation) {
+								firebaseDictionary[item.word.toLowerCase()] = {
+									meanings: [item.translation],
+									gender: item.gender === 'male' ? 'مذکر' : item.gender === 'female' ? 'مؤنث' : 'مشکوک',
+									alternatives: item.alternatives || []
+								};
+							}
+						});
+						console.log('Firebase سے الفاظ لوڈ ہو گئے:', Object.keys(firebaseDictionary).length);
+					}
+				});
+			} catch (err) {
+				console.error('Firebase dictionary load error:', err);
+			}
+		}
         // ===== ترجمہ کرنے کا فنکشن =====
         async function translateText() {
             const input = document.getElementById('inputText').value.trim();
@@ -417,8 +470,10 @@
                 let searchWord = input.toLowerCase().trim();
                 let genderInfo = null;
 
-                if (dictionary[searchWord] && dictionary[searchWord].gender) {
-                    const entry = dictionary[searchWord];
+               let dictEntry = firebaseDictionary[searchWord] || dictionary[searchWord];
+
+				if (dictEntry && dictEntry.gender) {
+					const entry = dictEntry;
                     genderInfo = { gender: entry.gender, reason: "ڈکشنری سے تصدیق شدہ" };
                     
                     altBox.style.display = 'block';
@@ -449,20 +504,28 @@
                 }
 
                 if (genderInfo && genderInfo.gender !== "نامعلوم") {
-                    genderBox.style.display = 'block';
-                    let icon, cls, label;
-                    if (genderInfo.gender === "مذکر") {
-                        icon = "♂️"; cls = "gender-male"; label = "مذکر (Masculine)";
-                    } else if (genderInfo.gender === "مؤنث") {
-                        icon = "♀️"; cls = "gender-female"; label = "مؤنث (Feminine)";
-                    } else {
-                        icon = "❓"; cls = "gender-unknown"; label = "مشکوک (Uncertain)";
-                    }
-                    genderResult.innerHTML = 
-                        `<span class="${cls}">${icon} ${label}</span>` +
-                        `<br><small style="color:#888;font-size:12px;font-weight:normal;">` +
-                        `وجہ: ${genderInfo.reason}</small>`;
-                }ss
+				genderBox.style.display = 'block';
+				let icon, cls, label;
+				if (genderInfo.gender === "مذکر") {
+					icon = "♂️"; cls = "gender-male"; label = "مذکر (Masculine)";
+				} else if (genderInfo.gender === "مؤنث") {
+					icon = "♀️"; cls = "gender-female"; label = "مؤنث (Feminine)";
+				} else {
+					icon = "❓"; cls = "gender-unknown"; label = "مشکوک (Uncertain)";
+				}
+
+				let sourceBadge = "";
+				if (genderInfo.reason === "ڈکشنری سے تصدیق شدہ") {
+					sourceBadge = `<span style="color:#00c853; font-size:12px;">✅ ڈکشنری سے تصدیق شدہ</span>`;
+				} else {
+					sourceBadge = `<span style="color:#ffd200; font-size:12px;">⚠️ اندازے پر مبنی (حتمی نہیں)</span>`;
+				}
+
+				genderResult.innerHTML = 
+					`<span class="${cls}">${icon} ${label}</span>` +
+					`<br><small style="color:#888;font-size:12px;font-weight:normal;">` +
+					`${sourceBadge} — وجہ: ${genderInfo.reason}</small>`;
+			}
             } catch (error) {
                 console.error(error);
                 status.innerText = "❌ انٹرنیٹ یا سروس کا مسئلہ ہے۔";
@@ -481,6 +544,9 @@
                 setTimeout(() => { status.innerText = ""; }, 2000);
             });
         }
+		window.addEventListener('load', function() {
+		loadFirebaseDictionary();
+	});
     </script>
 
 </body>
