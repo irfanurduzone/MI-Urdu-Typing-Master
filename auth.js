@@ -125,7 +125,32 @@ window.loadQuizQuestionsList = function() {
 // ==========================================
 // ٹرانسلیٹر کے فنکشنز
 // ==========================================
-
+// کوئز سوال ڈیلیٹ کرنے کا فنکشن
+window.deleteQuizQuestion = async function(id) {
+    if (!confirm('کیا آپ واقعی یہ سوال ڈیلیٹ کرنا چاہتے ہیں؟')) return;
+    
+    try {
+        const dbRef = ref(db, 'quiz_questions/' + id);
+        await remove(dbRef);
+        alert("🗑️ سوال کامیابی سے ڈیلیٹ ہو گیا!");
+    } catch (error) {
+        console.error("Delete Error:", error);
+        alert("❌ ڈیلیٹ کرنے میں خرابی آئی: " + error.message);
+    }
+};
+// ٹرانسلیٹر لفظ ڈیلیٹ کرنے کا فنکشن
+window.deleteTranslatorWord = async function(id) {
+    if (!confirm('کیا آپ واقعی یہ لفظ ڈیلیٹ کرنا چاہتے ہیں؟')) return;
+    
+    try {
+        const dbRef = ref(db, 'translator_words/' + id);
+        await remove(dbRef);
+        alert("🗑️ لفظ کامیابی سے ڈیلیٹ ہو گیا!");
+    } catch (error) {
+        console.error("Delete Error:", error);
+        alert("❌ ڈیلیٹ کرنے میں خرابی آئی: " + error.message);
+    }
+};
 // ٹرانسلیٹر کا لفظ محفوظ کرنے کا فنکشن
 window.saveTranslatorWord = async function() {
     const word = document.getElementById('word').value;
