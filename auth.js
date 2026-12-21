@@ -138,23 +138,35 @@ window.saveTranslatorWord = async function() {
         return;
     }
 
-    try {
-        const dbRef = ref(db, 'translator_words');
-        const newRef = push(dbRef);
-        
-        await set(newRef, {
-            word: word,
-            translation: trans,
-            gender: gender,
-            alternatives: alts.split(',').map(s => s.trim()).filter(Boolean),
-            createdAt: Date.now()
-        });
+    const alternativesArray = alts.split(',').map(s => s.trim()).filter(Boolean);
 
-        alert("✅ لفظ کامیابی سے محفوظ ہو گیا!");
+    try {
+        if (window.editingTranslatorId) {
+            // ایڈٹ موڈ
+            const dbRef = ref(db, 'translator_words/' + window.editingTranslatorId);
+            await update(dbRef, {
+                word: word,
+                translation: trans,
+                gender: gender,
+                alternatives: alternativesArray,
+                updatedAt: Date.now()
+            });
+            alert("✅ لفظ کامیابی سے اپ ڈیٹ ہو گیا!");
+        } else {
+            // نیا لفظ
+            const dbRef = ref(db, 'translator_words');
+            const newRef = push(dbRef);
+            await set(newRef, {
+                word: word,
+                translation: trans,
+                gender: gender,
+                alternatives: alternativesArray,
+                createdAt: Date.now()
+            });
+            alert("✅ لفظ کامیابی سے محفوظ ہو گیا!");
+        }
         
-        document.getElementById('word').value = '';
-        document.getElementById('translation').value = '';
-        document.getElementById('alternatives').value = '';
+        if (typeof window.cancelTranslatorEdit === 'function') window.cancelTranslatorEdit();
         
     } catch (error) {
         console.error("Save Error:", error);
@@ -171,27 +183,33 @@ window.loadTranslatorList = function() {
     listContainer.innerHTML = '<p style="text-align: center; opacity: 0.7;">ڈیٹا لوڈ ہو رہا ہے...</p>';
 
     onValue(dbRef, (snapshot) => {
-        listContainer.innerHTML = ''; 
+        window.allTranslatorData = [];
         
         if (snapshot.exists()) {
-            let count = 1;
             snapshot.forEach((childSnapshot) => {
-                const data = childSnapshot.val();
-                const qDiv = document.createElement('div');
-                qDiv.style.borderBottom = '1px solid rgba(255,255,255,0.1)';
-                qDiv.style.padding = '10px 0';
-                qDiv.innerHTML = `
-                    <strong>${count}. ${data.word}</strong> (${data.gender}) <br>
-                    <span style="font-size: 12px; opacity: 0.8;">ترجمہ: ${data.translation}</span>
-                `;
-                listContainer.appendChild(qDiv);
-                count++;
+                window.allTranslatorData.push({
+                    id: childSnapshot.key,
+                    ...childSnapshot.val()
+                });
             });
-        } else {
-            listContainer.innerHTML = '<p style="text-align: center; opacity: 0.7;">ابھی کوئی لفظ محفوظ نہیں ہے...</p>';
+        }
+        
+        // سرچ انپٹ کے مطابق فلٹر کر کے رینڈر کریں
+        const searchQuery = document.getElementById('translatorSearchInput')?.value?.trim().toLowerCase() || '';
+        const filtered = searchQuery 
+            ? window.allTranslatorData.filter(w => 
+                (w.word || '').toLowerCase().includes(searchQuery) ||
+                (w.translation || '').toLowerCase().includes(searchQuery) ||
+                (Array.isArray(w.alternatives) ? w.alternatives.join(' ') : (w.alternatives || '')).toLowerCase().includes(searchQuery)
+              )
+            : window.allTranslatorData;
+        
+        if (typeof window.renderTranslatorList === 'function') {
+            window.renderTranslatorList(filtered);
         }
     });
 };
+
 // کوئز کے بلک سوالات محفوظ کرنے کا فنکشن
 window.saveBulkQuizQuestions = async function() {
     const text = document.getElementById('quizBulkText').value;
