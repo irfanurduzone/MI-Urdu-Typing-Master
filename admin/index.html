@@ -24,6 +24,19 @@
         .dash-card:hover { transform: translateY(-5px) scale(1.02); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), inset 0 0 20px rgba(255,255,255,0.4); background: linear-gradient(135deg, rgba(0, 114, 255, 0.9), rgba(0, 198, 255, 0.9)); }
         .logout-card { background: linear-gradient(135deg, rgba(255, 65, 108, 0.7), rgba(255, 75, 43, 0.7)); }
         .logout-card:hover { background: linear-gradient(135deg, rgba(255, 65, 108, 0.9), rgba(255, 75, 43, 0.9)); }
+        
+        /* نیا اسٹائل: سرچ باکس اور ایڈٹ/ڈیلیٹ بٹن */
+        .search-box { width: 100%; padding: 10px 15px; border-radius: 8px; border: none; background: rgba(255,255,255,0.9); margin-bottom: 10px; font-size: 14px; box-sizing: border-box; }
+        .item-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.1); gap: 10px; }
+        .item-row:hover { background: rgba(255,255,255,0.1); border-radius: 6px; }
+        .item-text { flex: 1; font-size: 13px; word-break: break-word; }
+        .item-actions { display: flex; gap: 5px; flex-shrink: 0; }
+        .btn-edit { background: #ffc107; color: #000; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; font-size: 12px; width: auto; margin: 0; }
+        .btn-edit:hover { background: #e0a800; transform: none; box-shadow: none; }
+        .btn-delete { background: #dc3545; color: #fff; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; font-size: 12px; width: auto; margin: 0; }
+        .btn-delete:hover { background: #c82333; transform: none; box-shadow: none; }
+        .edit-mode-badge { background: #ffc107; color: #000; padding: 3px 8px; border-radius: 5px; font-size: 12px; font-weight: bold; margin-bottom: 10px; display: inline-block; }
+        .cancel-edit { background: #6c757d; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; font-size: 12px; width: auto; margin: 5px 0; }
     </style>
 </head>
 <body>
@@ -42,7 +55,7 @@
         <div class="error" id="loginError">غلط ای میل یا پاسورڈ!</div>
     </div>
 
-    <!-- مین پینل (لاگ ان کے بعد) -->
+    <!-- مین پینل -->
     <div class="login-container" id="adminPanel" style="display: none; max-width: 650px; width: 90%; padding: 25px; text-align: right; height: 90vh; flex-direction: column;">
         
         <!-- ہیڈر -->
@@ -73,7 +86,7 @@
         </div>
 
         <!-- کوئز مینیجر کا سیکشن -->
-        <div id="quizManagerSection" style="display: none; flex-direction: column; flex: 1;">
+        <div id="quizManagerSection" style="display: none; flex-direction: column; flex: 1; overflow-y: auto;">
             <div style="margin-bottom: 15px;">
                 <button onclick="showDashboard()" style="width: auto; padding: 8px 15px; font-size: 14px; background: rgba(255,255,255,0.3); margin: 0; border-radius: 8px;">
                     <i class="fas fa-arrow-right"></i> واپس ڈیش بورڈ پر جائیں
@@ -81,6 +94,10 @@
             </div>
             <div style="background: rgba(255,255,255,0.15); padding: 20px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2);">
                 <h3 style="margin-top: 0; color: white;">نیا سوال شامل کریں (کوئز)</h3>
+                <div id="quizEditBadge" class="edit-mode-badge" style="display: none;">
+                    <i class="fas fa-edit"></i> ایڈٹ موڈ
+                    <button class="cancel-edit" onclick="cancelQuizEdit()" style="margin-right: 10px;">منسوخ کریں</button>
+                </div>
                 <input type="text" id="qText" placeholder="سوال یہاں لکھیں" style="width: 100%; padding: 12px; border-radius: 8px; border: none; background: rgba(255,255,255,0.9); margin-bottom: 10px;">
                 <div style="display: flex; gap: 10px; margin-bottom: 10px;">
                     <input type="text" id="opt1" placeholder="آپشن 1" style="flex: 1; padding: 12px; border-radius: 8px; border: none; background: rgba(255,255,255,0.9);">
@@ -97,10 +114,11 @@
                     <option value="3">آپشن 3</option>
                     <option value="4">آپشن 4</option>
                 </select>
-                <button onclick="saveQuizQuestion()" style="width: 100%; background: #28a745; color: white; padding: 12px; border-radius: 8px; border: none; font-size: 16px; cursor: pointer;">
+                <button onclick="saveQuizQuestion()" id="quizSaveBtn" style="width: 100%; background: #28a745; color: white; padding: 12px; border-radius: 8px; border: none; font-size: 16px; cursor: pointer;">
                     <i class="fas fa-save"></i> سوال محفوظ کریں
                 </button>
-				                <!-- بلک پیسٹ کا ٹیکسٹ ایریا -->
+                
+                <!-- بلک پیسٹ -->
                 <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.2);">
                     <h4 style="margin-top: 0; color: white;">ایک ساتھ کئی سوالات شامل کریں (بلک پیسٹ)</h4>
                     <textarea id="quizBulkText" rows="5" style="width: 100%; padding: 12px; border-radius: 8px; border: none; background: rgba(255,255,255,0.9); font-family: monospace;" placeholder="سوال: پاکستان کا دارالحکومت کیا ہے؟
@@ -108,21 +126,17 @@
 آپشن 2: اسلام آباد
 آپشن 3: لاہور
 آپشن 4: پشاور
-صحیح جواب: 2
-
-سوال: قرآن پاک کی کتنی سورتیں ہیں؟
-آپشن 1: 110
-آپشن 2: 114
-آپشن 3: 120
-آپشن 4: 100
 صحیح جواب: 2"></textarea>
                     <button onclick="saveBulkQuizQuestions()" style="width: 100%; background: #007bff; color: white; padding: 12px; border-radius: 8px; border: none; font-size: 16px; cursor: pointer; margin-top: 10px;">
                         <i class="fas fa-upload"></i> بلک محفوظ کریں
                     </button>
                 </div>
+                
+                <!-- محفوظ شدہ سوالات کی لسٹ + سرچ -->
                 <div style="margin-top: 20px;">
                     <h3 style="margin-top: 0; color: white;">محفوظ شدہ سوالات کی لسٹ</h3>
-                    <div id="quizListContainer" style="background: rgba(0,0,0,0.2); padding: 15px; border-radius: 8px; max-height: 200px; overflow-y: auto; font-size: 14px; color: white;">
+                    <input type="text" id="quizSearchInput" class="search-box" placeholder="🔍 سوال سرچ کریں..." oninput="searchQuizList()">
+                    <div id="quizListContainer" style="background: rgba(0,0,0,0.2); padding: 15px; border-radius: 8px; max-height: 250px; overflow-y: auto; font-size: 14px; color: white;">
                         <p style="text-align: center; opacity: 0.7;">لوڈ ہو رہا ہے...</p>
                     </div>
                 </div>
@@ -130,7 +144,7 @@
         </div>
 
         <!-- ٹرانسلیٹر مینیجر کا سیکشن -->
-        <div id="translatorManagerSection" style="display: none; flex-direction: column; flex: 1;">
+        <div id="translatorManagerSection" style="display: none; flex-direction: column; flex: 1; overflow-y: auto;">
             <div style="margin-bottom: 15px;">
                 <button onclick="showDashboard()" style="width: auto; padding: 8px 15px; font-size: 14px; background: rgba(255,255,255,0.3); margin: 0; border-radius: 8px;">
                     <i class="fas fa-arrow-right"></i> واپس ڈیش بورڈ پر جائیں
@@ -138,6 +152,10 @@
             </div>
             <div style="background: rgba(255,255,255,0.15); padding: 20px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2);">
                 <h3 style="margin-top: 0; color: white;">نیا لفظ شامل کریں (لغت / ٹرانسلیٹر)</h3>
+                <div id="translatorEditBadge" class="edit-mode-badge" style="display: none;">
+                    <i class="fas fa-edit"></i> ایڈٹ موڈ
+                    <button class="cancel-edit" onclick="cancelTranslatorEdit()" style="margin-right: 10px;">منسوخ کریں</button>
+                </div>
                 <div style="display: flex; gap: 10px; margin-bottom: 10px;">
                     <input type="text" id="word" placeholder="لفظ" style="flex: 1; padding: 12px; border-radius: 8px; border: none; background: rgba(255,255,255,0.9);">
                     <input type="text" id="translation" placeholder="ترجمہ" style="flex: 1; padding: 12px; border-radius: 8px; border: none; background: rgba(255,255,255,0.9);">
@@ -150,37 +168,42 @@
                     </select>
                     <input type="text" id="alternatives" placeholder="متبادل الفاظ (کاما سے الگ کریں)" style="flex: 2; padding: 12px; border-radius: 8px; border: none; background: rgba(255,255,255,0.9);">
                 </div>
-                <button onclick="saveTranslatorWord()" style="width: 100%; background: #28a745; color: white; padding: 12px; border-radius: 8px; border: none; font-size: 16px; cursor: pointer;">
+                <button onclick="saveTranslatorWord()" id="translatorSaveBtn" style="width: 100%; background: #28a745; color: white; padding: 12px; border-radius: 8px; border: none; font-size: 16px; cursor: pointer;">
                     <i class="fas fa-save"></i> لفظ محفوظ کریں
                 </button>
-				                <!-- ٹرانسلیٹر بلک پیسٹ -->
+                
+                <!-- ٹرانسلیٹر بلک پیسٹ -->
                 <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.2);">
                     <h4 style="margin-top: 0; color: white;">ایک ساتھ کئی الفاظ شامل کریں (بلک پیسٹ)</h4>
                     <textarea id="translatorBulkText" rows="5" style="width: 100%; padding: 12px; border-radius: 8px; border: none; background: rgba(255,255,255,0.9); font-family: monospace;" placeholder="لفظ: کتاب
 ترجمہ: Book
 جنس: female
-متبادل: کتابیں, کتابوں
-
-لفظ: قلم
-ترجمہ: Pen
-جنس: male
-متبادل: اقلام"></textarea>
+متبادل: کتابیں, کتابوں"></textarea>
                     <button onclick="saveBulkTranslatorWords()" style="width: 100%; background: #007bff; color: white; padding: 12px; border-radius: 8px; border: none; font-size: 16px; cursor: pointer; margin-top: 10px;">
                         <i class="fas fa-upload"></i> بلک محفوظ کریں
                     </button>
                 </div>
+                
+                <!-- محفوظ شدہ الفاظ کی لسٹ + سرچ -->
                 <div style="margin-top: 20px;">
                     <h3 style="margin-top: 0; color: white;">محفوظ شدہ الفاظ کی لسٹ</h3>
-                    <div id="translatorListContainer" style="background: rgba(0,0,0,0.2); padding: 15px; border-radius: 8px; max-height: 200px; overflow-y: auto; font-size: 14px; color: white;">
+                    <input type="text" id="translatorSearchInput" class="search-box" placeholder="🔍 لفظ سرچ کریں..." oninput="searchTranslatorList()">
+                    <div id="translatorListContainer" style="background: rgba(0,0,0,0.2); padding: 15px; border-radius: 8px; max-height: 250px; overflow-y: auto; font-size: 14px; color: white;">
                         <p style="text-align: center; opacity: 0.7;">لوڈ ہو رہا ہے...</p>
                     </div>
                 </div>
             </div>
         </div>
 
-    </div> <!-- adminPanel بند -->
+    </div>
 
     <script>
+        // ===== ایڈٹ موڈ کے لیے گلوبل ویری ایبلز =====
+        window.editingQuizId = null;
+        window.editingTranslatorId = null;
+        window.allQuizData = [];
+        window.allTranslatorData = [];
+
         function togglePassword() {
             const passwordInput = document.getElementById('password');
             const icon = document.querySelector('.toggle-password');
@@ -215,10 +238,153 @@
             document.querySelector('.dashboard-grid').style.display = 'grid'; 
             document.getElementById('quizManagerSection').style.display = 'none'; 
             document.getElementById('translatorManagerSection').style.display = 'none';
+            cancelQuizEdit();
+            cancelTranslatorEdit();
         }
+
+        // ===== کوئز سرچ =====
+        function searchQuizList() {
+            const query = document.getElementById('quizSearchInput').value.trim().toLowerCase();
+            const container = document.getElementById('quizListContainer');
+            if (!window.allQuizData || window.allQuizData.length === 0) return;
+            
+            const filtered = query 
+                ? window.allQuizData.filter(q => 
+                    (q.question || '').toLowerCase().includes(query) ||
+                    (q.options && q.options.some(o => o.toLowerCase().includes(query)))
+                  )
+                : window.allQuizData;
+            
+            renderQuizList(filtered);
+        }
+
+        // ===== کوئز لسٹ رینڈر =====
+        window.renderQuizList = function(questions) {
+            const container = document.getElementById('quizListContainer');
+            if (!questions || questions.length === 0) {
+                container.innerHTML = '<p style="text-align: center; opacity: 0.7;">کوئی سوال نہیں ملا</p>';
+                return;
+            }
+            let html = '';
+            questions.forEach((q, idx) => {
+                const id = q.id || q._id || idx;
+                html += `<div class="item-row">
+                    <div class="item-text">
+                        <strong>${idx + 1}.</strong> ${q.question || 'سوال'}
+                        <div style="font-size: 11px; opacity: 0.8; margin-top: 3px;">
+                            ${(q.options || []).map((o, i) => `${i+1}. ${o}`).join(' | ')}
+                        </div>
+                    </div>
+                    <div class="item-actions">
+                        <button class="btn-edit" onclick="editQuizQuestion('${id}')"><i class="fas fa-edit"></i></button>
+                        <button class="btn-delete" onclick="deleteQuizQuestion('${id}')"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>`;
+            });
+            container.innerHTML = html;
+        };
+
+        // ===== کوئز ایڈٹ =====
+        window.editQuizQuestion = function(id) {
+            const q = window.allQuizData.find(item => (item.id || item._id || '') == id);
+            if (!q) return;
+            
+            window.editingQuizId = id;
+            document.getElementById('qText').value = q.question || '';
+            document.getElementById('opt1').value = (q.options && q.options[0]) || '';
+            document.getElementById('opt2').value = (q.options && q.options[1]) || '';
+            document.getElementById('opt3').value = (q.options && q.options[2]) || '';
+            document.getElementById('opt4').value = (q.options && q.options[3]) || '';
+            document.getElementById('correctAns').value = q.correctAnswer || q.correct || '';
+            document.getElementById('quizEditBadge').style.display = 'inline-block';
+            document.getElementById('quizSaveBtn').innerHTML = '<i class="fas fa-save"></i> تبدیلی محفوظ کریں';
+            
+            // فارم تک اسکرول
+            document.getElementById('qText').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        };
+
+        window.cancelQuizEdit = function() {
+            window.editingQuizId = null;
+            document.getElementById('qText').value = '';
+            document.getElementById('opt1').value = '';
+            document.getElementById('opt2').value = '';
+            document.getElementById('opt3').value = '';
+            document.getElementById('opt4').value = '';
+            document.getElementById('correctAns').value = '';
+            document.getElementById('quizEditBadge').style.display = 'none';
+            document.getElementById('quizSaveBtn').innerHTML = '<i class="fas fa-save"></i> سوال محفوظ کریں';
+        };
+
+        // ===== ٹرانسلیٹر سرچ =====
+        function searchTranslatorList() {
+            const query = document.getElementById('translatorSearchInput').value.trim().toLowerCase();
+            if (!window.allTranslatorData || window.allTranslatorData.length === 0) return;
+            
+            const filtered = query 
+                ? window.allTranslatorData.filter(w => 
+                    (w.word || '').toLowerCase().includes(query) ||
+                    (w.translation || '').toLowerCase().includes(query) ||
+                    (w.alternatives || '').toLowerCase().includes(query)
+                  )
+                : window.allTranslatorData;
+            
+            renderTranslatorList(filtered);
+        }
+
+        // ===== ٹرانسلیٹر لسٹ رینڈر =====
+        window.renderTranslatorList = function(words) {
+            const container = document.getElementById('translatorListContainer');
+            if (!words || words.length === 0) {
+                container.innerHTML = '<p style="text-align: center; opacity: 0.7;">کوئی لفظ نہیں ملا</p>';
+                return;
+            }
+            let html = '';
+            words.forEach((w, idx) => {
+                const id = w.id || w._id || idx;
+                html += `<div class="item-row">
+                    <div class="item-text">
+                        <strong>${idx + 1}.</strong> ${w.word || 'لفظ'} → ${w.translation || 'ترجمہ'}
+                        <div style="font-size: 11px; opacity: 0.8; margin-top: 3px;">
+                            جنس: ${w.gender || '-'} | متبادل: ${w.alternatives || '-'}
+                        </div>
+                    </div>
+                    <div class="item-actions">
+                        <button class="btn-edit" onclick="editTranslatorWord('${id}')"><i class="fas fa-edit"></i></button>
+                        <button class="btn-delete" onclick="deleteTranslatorWord('${id}')"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>`;
+            });
+            container.innerHTML = html;
+        };
+
+        // ===== ٹرانسلیٹر ایڈٹ =====
+        window.editTranslatorWord = function(id) {
+            const w = window.allTranslatorData.find(item => (item.id || item._id || '') == id);
+            if (!w) return;
+            
+            window.editingTranslatorId = id;
+            document.getElementById('word').value = w.word || '';
+            document.getElementById('translation').value = w.translation || '';
+            document.getElementById('gender').value = w.gender || 'male';
+            document.getElementById('alternatives').value = w.alternatives || '';
+            document.getElementById('translatorEditBadge').style.display = 'inline-block';
+            document.getElementById('translatorSaveBtn').innerHTML = '<i class="fas fa-save"></i> تبدیلی محفوظ کریں';
+            
+            document.getElementById('word').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        };
+
+        window.cancelTranslatorEdit = function() {
+            window.editingTranslatorId = null;
+            document.getElementById('word').value = '';
+            document.getElementById('translation').value = '';
+            document.getElementById('gender').value = 'male';
+            document.getElementById('alternatives').value = '';
+            document.getElementById('translatorEditBadge').style.display = 'none';
+            document.getElementById('translatorSaveBtn').innerHTML = '<i class="fas fa-save"></i> لفظ محفوظ کریں';
+        };
     </script>
     
-   <script type="module" src="../firebase-init.js"></script>
-   <script type="module" src="../auth.js"></script>
+    <script type="module" src="firebase-init.js"></script>
+    <script type="module" src="auth.js"></script>
 </body>
 </html>
