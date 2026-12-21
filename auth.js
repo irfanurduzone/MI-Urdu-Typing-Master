@@ -58,25 +58,30 @@ window.saveQuizQuestion = async function() {
     }
 
     try {
-        const dbRef = ref(db, 'quiz_questions'); // کوئز کے لیے الگ جگہ
-        const newRef = push(dbRef);
+        if (window.editingQuizId) {
+            // ایڈٹ موڈ
+            const dbRef = ref(db, 'quiz_questions/' + window.editingQuizId);
+            await update(dbRef, {
+                question: qText,
+                options: [opt1, opt2, opt3, opt4],
+                correctOption: parseInt(correct),
+                updatedAt: Date.now()
+            });
+            alert("✅ سوال کامیابی سے اپ ڈیٹ ہو گیا!");
+        } else {
+            // نیا سوال
+            const dbRef = ref(db, 'quiz_questions');
+            const newRef = push(dbRef);
+            await set(newRef, {
+                question: qText,
+                options: [opt1, opt2, opt3, opt4],
+                correctOption: parseInt(correct),
+                createdAt: Date.now()
+            });
+            alert("✅ نیا سوال کامیابی سے محفوظ ہو گیا!");
+        }
         
-        await set(newRef, {
-            question: qText,
-            options: [opt1, opt2, opt3, opt4],
-            correctOption: parseInt(correct),
-            createdAt: Date.now()
-        });
-
-        alert("✅ نیا سوال کامیابی سے محفوظ ہو گیا!");
-        
-        // فارم خالی کر دیں
-        document.getElementById('qText').value = '';
-        document.getElementById('opt1').value = '';
-        document.getElementById('opt2').value = '';
-        document.getElementById('opt3').value = '';
-        document.getElementById('opt4').value = '';
-        document.getElementById('correctAns').value = '';
+        if (typeof window.cancelQuizEdit === 'function') window.cancelQuizEdit();
         
     } catch (error) {
         console.error("Save Error:", error);
@@ -89,26 +94,31 @@ window.loadQuizQuestionsList = function() {
     const listContainer = document.getElementById('quizListContainer');
     
     if(!listContainer) return;
+    listContainer.innerHTML = '<p style="text-align: center; opacity: 0.7;">ڈیٹا لوڈ ہو رہا ہے...</p>';
 
     onValue(dbRef, (snapshot) => {
-        listContainer.innerHTML = ''; // پہلے سے موجود لسٹ صاف کریں
+        window.allQuizData = [];
         
         if (snapshot.exists()) {
-            let count = 1;
             snapshot.forEach((childSnapshot) => {
-                const data = childSnapshot.val();
-                const qDiv = document.createElement('div');
-                qDiv.style.borderBottom = '1px solid rgba(255,255,255,0.1)';
-                qDiv.style.padding = '10px 0';
-                qDiv.innerHTML = `
-                    <strong>${count}. ${data.question}</strong><br>
-                    <span style="font-size: 12px; opacity: 0.8;">صحیح جواب: ${data.options[data.correctOption - 1]}</span>
-                `;
-                listContainer.appendChild(qDiv);
-                count++;
+                window.allQuizData.push({
+                    id: childSnapshot.key,
+                    ...childSnapshot.val()
+                });
             });
-        } else {
-            listContainer.innerHTML = '<p style="text-align: center; opacity: 0.7;">ابھی کوئی سوال محفوظ نہیں ہے...</p>';
+        }
+        
+        // سرچ انپٹ کے مطابق فلٹر کر کے رینڈر کریں
+        const searchQuery = document.getElementById('quizSearchInput')?.value?.trim().toLowerCase() || '';
+        const filtered = searchQuery 
+            ? window.allQuizData.filter(q => 
+                (q.question || '').toLowerCase().includes(searchQuery) ||
+                (q.options && q.options.some(o => (o || '').toLowerCase().includes(searchQuery)))
+              )
+            : window.allQuizData;
+        
+        if (typeof window.renderQuizList === 'function') {
+            window.renderQuizList(filtered);
         }
     });
 };
