@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MI Urdu Typing Master - Official Website</title>
+	    <link rel="manifest" href="manifest.json">
+        <meta name="theme-color" content="#120b2e">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         /* ===== فونٹ ===== */
@@ -1025,7 +1027,7 @@
     <nav class="navbar">
         <ul class="nav-links">
             <li><a href="index.html"><i class="fas fa-home"></i> ہوم</a></li>
-            <li><a href="#download"><i class="fas fa-download"></i> ڈاؤن لوڈز</a></li>
+            <li><a href="#" id="installAppBtn" onclick="installApp(event)" style="display: none;"><i class="fas fa-mobile-alt"></i> انسٹال ایپ</a></li>
             <li><a href="about.html"><i class="fas fa-info-circle"></i> ہمارے بارے میں</a></li>
             <li><a href="contact.html"><i class="fas fa-envelope"></i> رابطہ</a></li>
             <li><a href="admin/index.html" class="admin-btn"><i class="fas fa-user-shield"></i> ایڈمن</a></li>
@@ -1458,6 +1460,39 @@
     window.addEventListener('load', function() {
         drawClock();
         typeQuote();
+    });
+	    // ===== PWA Install (انسٹال ایپ) کا کوڈ =====
+    let deferredPrompt = null;
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        const btn = document.getElementById('installAppBtn');
+        if (btn) btn.style.display = 'flex';
+    });
+
+    window.installApp = async function(event) {
+        if (event) event.preventDefault();
+        const btn = document.getElementById('installAppBtn');
+        
+        if (!deferredPrompt) {
+            alert("براؤزر ابھی انسٹال کی اجازت نہیں دے رہا۔\nبراہ کرم Chrome یا Edge استعمال کریں، یا براؤزر مینو سے 'Install App' منتخب کریں۔");
+            return;
+        }
+        
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        
+        if (outcome === 'accepted') {
+            btn.style.display = 'none';
+            alert("✅ ایپ کامیابی سے انسٹال ہو گئی!");
+        }
+        deferredPrompt = null;
+    };
+
+    window.addEventListener('appinstalled', () => {
+        const btn = document.getElementById('installAppBtn');
+        if (btn) btn.style.display = 'none';
     });
 </script>
 </body>
