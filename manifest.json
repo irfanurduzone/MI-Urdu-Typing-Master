@@ -2,21 +2,20 @@
   "name": "MI Urdu Zone",
   "short_name": "MI Urdu Zone",
   "description": "MI Urdu Typing Master, Quiz, Translator aur Games — sab kuch ek jagah",
-  "start_url": "index.html",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#120b2e",
   "theme_color": "#120b2e",
   "orientation": "portrait",
+  "lang": "ur",
+  "dir": "rtl",
   "icons": [
     {
-      "src": "logo.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "logo.png",
+      "src": "./logo.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
