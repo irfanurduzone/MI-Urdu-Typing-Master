@@ -1490,10 +1490,14 @@
         deferredPrompt = null;
     };
 
-    window.addEventListener('appinstalled', () => {
-        const btn = document.getElementById('installAppBtn');
-        if (btn) btn.style.display = 'none';
-    });
+  window.addEventListener('appinstalled', () => {
+    const btn = document.getElementById('installAppBtn');
+    if (btn) btn.style.display = 'none';
+});
 </script>
+
+<!-- نیون لوڈنگ بار — صرف یہ 1 لائن -->
+<script src="./neon-loader.js"></script>
+
 </body>
 </html>
