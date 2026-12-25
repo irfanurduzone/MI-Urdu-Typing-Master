@@ -1490,11 +1490,17 @@
         deferredPrompt = null;
     };
 
-    window.addEventListener('appinstalled', () => {
+       window.addEventListener('appinstalled', () => {
         const btn = document.getElementById('installAppBtn');
         if (btn) btn.style.display = 'none';
     });
 </script>
+
+<!-- Firebase Init -->
+<script type="module" src="./firebase-init.js"></script>
+
+<!-- Auth (loginAdmin وغیرہ) -->
+<script type="module" src="./auth.js"></script>
 
 </body>
 </html>
