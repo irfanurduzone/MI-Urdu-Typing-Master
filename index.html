@@ -1045,20 +1045,21 @@
     <!-- ===== ہیڈر ===== -->
     <h1>⌨️ MI Urdu Typing Zone</h1>
 
-    <!-- ===== گیمز، ٹولز اور ٹائپنگ ماسٹر کارڈ گرڈ ===== -->
+        <!-- ===== گیمز، ٹولز اور ٹائپنگ ماسٹر کارڈ گرڈ ===== -->
     <section class="tools-section" id="tools">
         <h2>✨ گیمز، ٹولز اور سافٹ ویئر</h2>
 
         <div class="tools-grid">
 
-            <!-- 1. MI اردو ٹائپنگ ماسٹر (بند کارڈ، کلک پر تفصیل) -->
-            <a href="javascript:void(0)" onclick="openTypingMaster()" id="download" class="tool-card feature-card" title="ٹائپنگ ماسٹر کی تفصیلات دیکھیں">
+            <!-- 1. MI اردو ٹائپنگ ماسٹر (کارڈ — کلک پر پاپ اپ) -->
+            <a href="javascript:void(0)" onclick="openTypingMaster()" class="tool-card feature-card" title="تفصیلات دیکھیں">
                 <span class="tool-icon">⌨️</span>
                 <h4>MI اردو ٹائپنگ ماسٹر</h4>
                 <p>کمپیوٹر والوں کے لیے اردو اور انگریزی ٹائپنگ پریکٹس</p>
+                <span class="badge-android">ℹ️ تفصیلات دیکھیں</span>
             </a>
 
-            <!-- 6. مفت کوئز ٹیسٹ -->
+            <!-- 2. مفت کوئز ٹیسٹ -->
             <a href="quiz.html" class="tool-card feature-card">
                 <span class="tool-icon">📝</span>
                 <h4>مفت کوئز ٹیسٹ</h4>
@@ -1123,7 +1124,7 @@
                 <span class="badge-android">✅ دستیاب</span>
             </a>
 
-            <!-- 2. مزیدار مفت گیم -->
+            <!-- 6. مزیدار مفت گیم -->
             <a href="game.html" class="tool-card feature-card">
                 <span class="tool-icon">🎮</span>
                 <h4>مزیدار مفت گیم</h4>
@@ -1140,17 +1141,18 @@
             </a>
 
         </div>
-		    <!-- ===== ای میل اور فیس بک بٹن (مین ویب سائٹ کے کارڈ کے اندر) ===== -->
-		<div style="display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin: 25px 0 10px 0;">
-			<a href="mailto:irfanurduzone@gmail.com"
-			   style="display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #ffd200, #ffb703); color: #000; padding: 12px 22px; border-radius: 12px; text-decoration: none; font-weight: bold; font-size: 0.95rem; box-shadow: 0 6px 16px rgba(255, 210, 0, 0.35);">
-				📧 irfanurduzone@gmail.com
-			</a>
-			<a href="https://www.facebook.com/profile.php?id=61560203874001" target="_blank"
-			   style="display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #1877F2, #0a58ca); color: #fff; padding: 12px 22px; border-radius: 12px; text-decoration: none; font-weight: bold; font-size: 0.95rem; box-shadow: 0 6px 16px rgba(24, 119, 242, 0.4);">
-				📘 Facebook Page
-			</a>
-		</div>
+
+        <!-- ===== ای میل اور فیس بک بٹن ===== -->
+        <div style="display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin: 25px 0 10px 0;">
+            <a href="mailto:irfanurduzone@gmail.com"
+               style="display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #ffd200, #ffb703); color: #000; padding: 12px 22px; border-radius: 12px; text-decoration: none; font-weight: bold; font-size: 0.95rem; box-shadow: 0 6px 16px rgba(255, 210, 0, 0.35);">
+                📧 irfanurduzone@gmail.com
+            </a>
+            <a href="https://www.facebook.com/profile.php?id=61560203874001" target="_blank"
+               style="display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #1877F2, #0a58ca); color: #fff; padding: 12px 22px; border-radius: 12px; text-decoration: none; font-weight: bold; font-size: 0.95rem; box-shadow: 0 6px 16px rgba(24, 119, 242, 0.4);">
+                📘 Facebook Page
+            </a>
+        </div>
     </section>
 
 
@@ -1161,12 +1163,12 @@
 
 </div> <!-- container بند -->
 
-<!-- ===== ٹائپنگ ماسٹر کی مکمل تفصیلات کا پاپ اپ (بند کارڈ پر کلک سے کھلے گا) ===== -->
+<!-- ===== ٹائپنگ ماسٹر کی مکمل تفصیلات کا پاپ اپ ===== -->
 <div id="typingMasterModal" class="modal-overlay">
     <div class="modal-box wide">
         <button onclick="closeTypingMaster()" class="modal-close">✕</button>
         <h2 style="color: var(--gold); margin-bottom: 12px; font-size: 1.55rem;">💻 MI Urdu Typing Master — مکمل تفصیلات</h2>
-		        <p class="subtitle" style="margin-bottom: 10px;">⚡ پاکستان کا پہلا آف لائن اردو ٹائپنگ ماسٹر</p>
+        <p class="subtitle" style="margin-bottom: 10px;">⚡ پاکستان کا پہلا آف لائن اردو ٹائپنگ ماسٹر</p>
         <div class="badge-row" style="margin-bottom: 14px;">
             <span class="badge">✅ مکمل مفت ڈاؤن لوڈ</span>
             <span class="badge warning">🔑 چلانے کے لیے لائسنس درکار</span>
@@ -1176,11 +1178,19 @@
             یہ ایک مکمل آف لائن اردو ٹائپنگ سافٹ ویئر ہے جس میں <strong>فونیٹک (Phonetic)</strong> کی بورڈ استعمال کیا گیا ہے۔ نیچے سے اپنی پسند کے مطابق انسٹالر یا پورٹیبل ورژن ڈاؤن لوڈ کریں:
         </p>
 
-        <!-- ڈاؤن لوڈ بٹنز -->
+        <!-- ✅ ڈیمو بٹن — پاپ اپ کے اندر، ڈاؤن لوڈ سے اوپر -->
+        <div style="text-align: center; margin: 18px 0;">
+            <a href="demo.html" target="_blank"
+               style="display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(135deg, #8b5cf6, #3b82f6); color: #fff; padding: 14px 28px; border-radius: 14px; text-decoration: none; font-weight: bold; font-size: 1.1rem; box-shadow: 0 6px 20px rgba(139, 92, 246, 0.5); border: 1px solid #a78bfa;">
+                🎬 براؤزر میں ڈیمو آزمائیں (2 سبق مفت)
+            </a>
+            <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 8px;">مکمل ورژن ڈاؤن لوڈ کرنے سے پہلے آزمائش کریں</p>
+        </div>
+
+        <!-- ✅ ڈاؤن لوڈ بٹنز — پاپ اپ کے اندر -->
         <div class="dl-buttons-row">
             <a href="https://github.com/irfanurduzone/MI-Urdu-Typing-Master/releases/download/v1.0.0/2.in.1.Typing.Master.Setup.x64.1.0.0.exe"
-               target="_blank"
-               class="dl-btn"
+               target="_blank" class="dl-btn"
                data-tooltip="MI Urdu Typing Master download karny k liye click karein">
                 <span style="font-size: 22px; margin-bottom: 4px;">⬇️</span>
                 💻 سیٹ اپ صرف کمپیوٹر کے لیے (Installer)
@@ -1188,8 +1198,7 @@
             </a>
 
             <a href="https://github.com/irfanurduzone/MI-Urdu-Typing-Master/releases/download/v1.0.0/2.in.1.Typing.Master-Portable-x641.0.0.exe"
-               target="_blank"
-               class="dl-btn"
+               target="_blank" class="dl-btn"
                data-tooltip="MI Urdu Typing Master download karny k liye click karein">
                 <span style="font-size: 22px; margin-bottom: 4px;">⬇️</span>
                 🚀 پورٹیبل صرف کمپیوٹر کے لیے (Portable)
