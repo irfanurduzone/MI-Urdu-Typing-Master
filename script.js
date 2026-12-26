@@ -238,8 +238,7 @@ function loadCategoryQuestions() {
   statCorrect.textContent = 0; statWrong.textContent = 0;
   progressFill.style.width = '0%';
   resultScreen.classList.remove('show');
-  quizArea.classList.remove('hidden');
-  hideBanner(); 
+  quizArea.classList.remove('hidden'); 
 
   if (totalCount) totalCount.textContent = questions.length;
 
@@ -300,7 +299,6 @@ function loadQuestion() {
 function selectAnswer(index, el) {
   if (answered) return;
   answered = true;
-  hideBanner();                    // 👈 یہ لائن شامل کریں
   const q = currentShuffledQ;
   const allOptions = optionsEl.querySelectorAll('.option');
   allOptions.forEach(o => o.classList.add('disabled'));
@@ -385,6 +383,7 @@ function saveBookmark() {
     timestamp: Date.now()
   };
   localStorage.setItem(BOOKMARK_KEY, JSON.stringify(state));
+  showResumeBanner();
 }
 
 function clearBookmark() {
