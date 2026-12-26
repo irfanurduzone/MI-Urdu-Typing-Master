@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MI اردو ٹائپنگ ماسٹر — ڈیمو</title>
+    <style>
+     @font-face {
+	    font-family: 'Jameel Noori Nastaleeq';
+	    src: url('JameelNooriNastaleeq.otf') format('truetype');
+	    font-weight: normal;
+	    font-style: normal;
+	 }
+	 * { font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', Arial, sans-serif !important; }
+        input, textarea, select, button { font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', Arial, sans-serif !important; font-size: 18px !important; }
+       :root {
+			--bg: #08080a; --box: #111115; --color: #0066ff;
+			--accent: #00f0ff; --accent-hover: #49ff87;
+			--border-color: rgba(0, 240, 255, 0.2);
+			--border-glow: rgba(0, 240, 255, 0.1);
+		}
+        body {
+            background: var(--bg); color: white; min-height: 100vh; padding: 15px;
+            overflow-y: auto; border: 5px solid #0099ff !important;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.3), inset 0 0 50px rgba(0, 212, 255, 0.05);
+            position: relative;
+        }
+        .sticky-header {
+            position: sticky; top: 0; z-index: 100; background: var(--bg);
+            padding: 10px 0 15px 0; border-bottom: 1px solid rgba(0, 240, 255, 0.05); margin-bottom: 8px;
+        }
+        .container {
+            position: relative; width: 100%; max-width: 100%; background: var(--box);
+            border-radius: 20px; padding: 25px; box-shadow: 0 0 30px rgba(0, 0, 0, .5);
+            margin: 0 auto; border: 2px solid var(--border-color); border-radius: 20px;
+        }
+        .demo-banner {
+            background: linear-gradient(90deg, rgba(255,183,3,0.2), rgba(255,183,3,0.05));
+            border: 2px solid #ffb703; color: #ffb703; text-align: center;
+            padding: 10px; border-radius: 12px; margin-bottom: 10px;
+            font-size: 18px; font-weight: bold;
+        }
+        .demo-banner a { color: #49ff87; text-decoration: underline; }
+        .top-left-clock {
+			background: #f5e6c8; border-radius: 50%; width: 100px; height: 100px;
+			border: 2px solid #0099ff; display: flex; align-items: center;
+			justify-content: center; padding: 0; box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+			margin-right: auto !important; margin-left: 8px !important; flex-shrink: 0;
+		}
+		#analogClock { display: block; width: 100px; height: 100px; border-radius: 50%; }
+        .header-top {
+            display: flex; justify-content: space-between; align-items: center;
+            direction: ltr; flex-wrap: wrap; gap: 8px; width: 100%;
+        }
+        .header-left { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+        .header-center { flex: 1; text-align: center; }
+        .header-right { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; justify-content: flex-end; margin-left: auto; }
+        .title { text-align: center; font-size: 24px; margin-bottom: 2px; color: var(--accent); }
+        .user-name-display {
+            text-align: center !important; margin: 0 auto !important; font-size: 18px;
+            font-weight: bold; color: var(--accent); padding: 2px 0;
+            text-shadow: 0 0 20px rgba(0, 240, 255, 0.3); letter-spacing: 1px;
+        }
+        .user-name-display span {
+            display: inline-block !important; visibility: visible !important; opacity: 1 !important;
+            color: #fff; background: rgba(0, 240, 255, 0.08);
+            padding: 2px 18px; border-radius: 30px; border: 1px solid rgba(0, 240, 255, 0.15);
+        }
+        .subtitle { text-align: center; margin-bottom: 10px; color: #ffb703 !important; font-size: 21px; }
+        .main-layout { display: grid; grid-template-columns: 150px 1fr; gap: 12px; align-items: start; }
+        .sidebar-bar { display: flex; flex-direction: column; gap: 5px; }
+        .card {
+            background: #13243b; padding: 4px 6px; border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.05); text-align: center;
+        }
+        .card h3 { color: #88a0c0; margin-bottom: 1px; font-size: 10px; font-weight: 500; }
+        .value { font-size: 15px; font-weight: bold; color: #fff; }
+        #wpm, #accuracy { color: var(--accent); }
+        .timer-card {
+            background: #13243b; padding: 4px 6px; border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.05); text-align: center;
+        }
+        .timer-card h3 { color: #88a0c0; margin-bottom: 1px; font-size: 10px; font-weight: 500; }
+        .timer-card .value { font-size: 15px; font-weight: bold; color: #ffb703; }
+        .typing-area-wrapper {
+            position: relative; background: #09111d; border: 1px solid #13243b;
+            border-radius: 12px; padding: 8px 14px; min-height: 39px;
+            display: flex; align-items: center; direction: rtl; cursor: text;
+        }
+        .typing-area-wrapper.focused { border-color: var(--accent); }
+        #textDisplay {
+            font-size: clamp(27px, 5vw, 43px); line-height: 2.0;
+            color: #4a9eff !important; opacity: 1 !important;
+            white-space: pre-wrap; width: 90%; text-align: right; padding-right: 5px;
+        }
+        .next-char { color: #ffb703 !important; font-weight: bold; }
+        .correct { color: #ffffff !important; }
+        .wrong { color: #ff4d4d !important; background: rgba(255, 77, 77, 0.15); border-bottom: 2px dashed #ff4d4d; }
+        .pending { color: rgba(74, 158, 255, 0.9) !important; }
+        .timer-near-box {
+            position: absolute; left: 9px; top: 19%; transform: translateY(-50%);
+            font-size: 15px; color: var(--accent); font-weight: bold;
+            background: rgba(0, 0, 0, 0.6); padding: 2px 10px; border-radius: 6px;
+            border: 1px solid var(--border-color); font-family: monospace; direction: ltr;
+        }
+        .progress-bar { width: 100%; height: 4px; background: #09111d; border-radius: 10px; overflow: hidden; margin-top: -3px; }
+        #progressFill { width: 0%; height: 100%; background: linear-gradient(90deg, #00f0ff, #49ff87); transition: width 0.1s ease; }
+        .keyboard {
+            display: flex; flex-direction: column; gap: 6px; direction: ltr;
+            user-select: none; padding: 8px; background: rgba(0, 0, 0, 0.2);
+            border-radius: 12px; border: 1px solid rgba(0, 240, 255, 0.05);
+        }
+        .keyboard-row { display: flex; justify-content: center; gap: 6px; }
+        .key {
+            background: linear-gradient(145deg, #13243b, #0a1524);
+            border: 1px solid rgba(109, 213, 255, .12); border-radius: 8px;
+            height: 51px; min-width: 45px; color: #88a0c0;
+            display: flex; flex-direction: column; justify-content: center;
+            align-items: center; box-shadow: 0 2px 4px rgba(0, 0, 0, .3);
+            transition: all 0.15s ease; font-size: 13px;
+        }
+        .key b { font-size: 11px; color: #49ff87 !important; font-weight: normal; }
+        .key-ur { font-size: 21px; font-weight: Normal; color: #0088ff !important; line-height: 1.2; margin-top: -10px; }
+        .key.active { background: #fff !important; color: #000 !important; box-shadow: 0 0 20px rgba(255, 255, 255, 0.4); transform: scale(0.92); }
+        .key.next-key-active { border-color: #00f0ff !important; box-shadow: 0 0 15px rgba(0, 240, 255, 0.4); }
+        .key.shift-active { border-color: #ffb703 !important; box-shadow: 0 0 15px rgba(255, 183, 3, 0.3); }
+        .key.wide { min-width: 72px; }
+        .key.space { min-width: 220px; }
+        .bottom { display: flex; gap: 5px; flex-wrap: wrap; justify-content: center; }
+        .bottom button {
+            padding: 6px 12px; border: 1px solid rgba(109, 213, 255, 0.3);
+            border-radius: 8px; background: rgba(19, 36, 59, 0.5);
+            color: var(--accent); font-size: 11px; font-weight: bold;
+            cursor: pointer; transition: all 0.3s ease; min-width: 90px; flex: 1; max-width: 160px;
+        }
+        .bottom button:hover { background: var(--accent); color: black; transform: scale(1.02); }
+        .btn-download {
+            background: #25d366 !important; color: #fff !important; border: none !important;
+            font-size: 15px !important; padding: 10px 20px !important;
+            border-radius: 12px !important; font-weight: bold; cursor: pointer;
+            box-shadow: 0 0 15px rgba(37, 211, 102, 0.4);
+        }
+        .btn-download:hover { background: #1ebe5a !important; transform: scale(1.03); }
+        .demo-end-box {
+            background: rgba(37, 211, 102, 0.12); border: 2px solid #25d366;
+            border-radius: 12px; padding: 12px; margin-top: 10px; text-align: center;
+        }
+        .demo-end-box p { margin: 4px 0; font-size: 15px; color: #e0e0e0; }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <!-- ⭐ ڈیمو بینر -->
+    <div class="demo-banner">
+        🎬 یہ <strong>ڈیمو ورژن</strong> ہے — صرف 2 سبق اور 30 سیکنڈ ٹائمر۔
+        <a href="landing.html">مکمل ورژن ڈاؤن لوڈ کریں</a>
+    </div>
+
+    <div class="sticky-header">
+        <div class="header-top">
+            <div class="header-left">
+                <div class="top-left-clock" style="position:relative;">
+                    <canvas id="analogClock" width="100" height="100"></canvas>
+                    <div style="position:absolute; bottom:18px; left:0; right:0; text-align:center; color:#ff66b2; font-size:13px; font-weight:bold;">
+                        وقت کی قدر کریں
+                    </div>
+                </div>
+            </div>
+            <div class="header-center">
+                <div class="user-name-display">
+                    <span>👤 <span id="displayUserName">ڈیمو</span></span>
+                </div>
+            </div>
+            <div class="header-right">
+                <select id="keyboardMode" onchange="setKeyboardMode(this.value)" style="padding:6px 10px;border-radius:8px;background:#09111d;color:white;border:1px solid var(--accent);font-size:13px;">
+                    <option value="phonetic">🔤 فونیٹک</option>
+                    <option value="default">🖥️ ڈیفالٹ</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <h1 class="title">MI اردو ٹائپنگ ماسٹر</h1>
+    <p class="subtitle">مسلسل محنت کامیابی کی ضامن ہے</p>
+
+    <div class="main-layout">
+        <div class="sidebar-bar">
+            <div class="card"><h3>رفتار (WPM)</h3><div class="value" id="wpm">0</div></div>
+            <div class="card"><h3>غلطیاں</h3><div class="value" id="mistakes">0</div></div>
+            <div class="card"><h3>درستگی</h3><div class="value" id="accuracy">100%</div></div>
+            <div class="timer-card">
+                <h3>وقت (ڈیمو)</h3>
+                <div class="value" id="timer">30</div>
+            </div>
+        </div>
+        <div class="main-content">
+            <div id="lessonsSection">
+                <div class="typing-area-wrapper" id="wrapperArea" onclick="focusInput()">
+                    <div id="textDisplay"></div>
+                    <div id="enterHint" style="color:#ffb703;font-size:20px;text-align:right;display:none;margin-top:5px;padding-right:80px;direction:ltr;width:40%;">⏎ Enter → اگلا سبق</div>
+                    <div class="timer-near-box">⏱ <span id="timerNearBox">30</span>s</div>
+                </div>
+                <div class="progress-bar"><div id="progressFill"></div></div>
+            </div>
+
+            <div class="keyboard" id="keyboard"></div>
+
+            <div class="bottom">
+                <button onclick="resetTest()">🔄 ری سیٹ</button>
+                <button onclick="nextLesson()">📖 اگلا سبق</button>
+                <button class="btn-download" onclick="openDownload()">⬇️ مکمل ورژن ڈاؤن لوڈ کریں</button>
+            </div>
+
+            <div class="demo-end-box">
+                <p>✅ یہ صرف <strong>ڈیمو</strong> ہے۔</p>
+                <p>مکمل ورژن میں <strong>50+ سبق، تمام لیولز، اسپیڈ ٹیسٹ، ایڈوانس نوٹ پیڈ</strong> اور <strong>آف لائن</strong> استعمال شامل ہے۔</p>
+                <button class="btn-download" onclick="openDownload()">⬇️ فل ورژن ڈاؤن لوڈ کریں</button>
+            </div>
+        </div>
+    </div>
+
+    <audio id="keySound" src="key.mp3" preload="auto"></audio>
+    <audio id="errorSound" src="error.mp3" preload="auto"></audio>
+
+    <script>
+        // ⭐ ڈیمو: صرف 2 سبق، 30 سیکنڈ ٹائمر
+        const levels = {
+            beginner: [
+                'ا س د ف گ ھ ج ک ل ھ ج ک ل ف د س ',
+                'ق و ع ر ت ے ی ہ پ ز ش چ ط ب ن م ظاہر',
+            ]
+        };
+
+        const engToUrduMap = {
+            'a': 'ا', 'A': 'آ',  'b': 'ب', 'B': 'ٹ', 'c': 'چ', 'C': 'ث',
+            'd': 'د', 'D': 'ڈ', 'e': 'ع', 'E': 'ٰ', 'f': 'ف', 'F': 'ف',
+            'g': 'گ', 'G': 'غ', 'h': 'ھ', 'H': 'ح', 'i': 'ی', 'I': 'ٰ',
+            'J': 'ض', 'j': 'ج', 'k': 'ک', 'K': 'خ', 'l': 'ل', 'L': 'ل',
+            'm': 'م', 'M': 'م', 'n': 'ن', 'N': 'ں', 'o': 'ہ', 'O': 'ۃ',
+            'p': 'پ', 'P': 'ُ', 'q': 'ق', 'Q': 'ْ', 'r': 'ر', 'R': 'ڑ',
+            's': 'س', 'S': 'ص', 't': 'ت', 'T': 'ٹ', 'u': 'ء', 'U': 'ء',
+            'v': 'ط', 'V': 'ظ', 'w': 'و', 'W': 'ّ', 'x': 'ش', 'X': 'ژ',
+            'y': 'ے', 'Y': 'َ', 'z': 'ز', 'Z': 'ذ', ' ': ' '
+        };
+
+        const urduToEngKeyMap = {
+            'ا': 'A', 'آ': 'A', 'ب': 'B', 'ٹ': 'T', 'چ': 'C', 'ث': 'C',
+            'د': 'D', 'ڈ': 'D', 'ع': 'E', 'ف': 'F', 'ض': 'J', 'گ': 'G',
+            'غ': 'G', 'ح': 'H', 'ھ': 'H', 'ی': 'I', 'ج': 'J', 'ک': 'K',
+            'خ': 'K', 'ل': 'L', 'م': 'M', 'ن': 'N', 'ں': 'N', 'ہ': 'O',
+            'ۃ': 'O', 'پ': 'P', 'ق': 'Q', 'ر': 'R', 'ڑ': 'R', 'س': 'S',
+            'ص': 'S', 'ت': 'T', 'ء': 'U', 'ؤ': 'U', 'ط': 'V', 'ظ': 'V',
+            'و': 'W', 'ش': 'X', 'ژ': 'X', 'ے': 'Y', 'ز': 'Z', 'ذ': 'Z', ' ': 'SPACE'
+        };
+
+        const physicalRows = [
+            [['Q','ق'],['W','و'],['E','ع'],['R','ر'],['T','ت'],['Y','ے'],['U','ء'],['I','ی'],['O','ہ'],['P','پ']],
+            [['A','ا'],['S','س'],['D','د'],['F','ف'],['G','گ'],['H','ح'],['J','ج'],['K','ک'],['L','ل']],
+            [['Z','ز'],['X','ش'],['C','چ'],['V','ط'],['B','ب'],['N','ن'],['M','م']]
+        ];
+
+        const keyMap = {
+            'ا': {key:'A', shift:false}, 'آ': {key:'A', shift:true}, 'ب': {key:'B',shift:false},
+            'پ': {key:'P',shift:false}, 'ت': {key:'T',shift:false}, 'ٹ': {key:'T',shift:true},
+            'ث': {key:'C',shift:true}, 'ج': {key:'J',shift:false}, 'چ': {key:'C',shift:false},
+            'ح': {key:'H',shift:true}, 'خ': {key:'K',shift:true}, 'د': {key:'D',shift:false},
+            'ڈ': {key:'D',shift:true}, 'ذ': {key:'Z',shift:true}, 'ر': {key:'R',shift:false},
+            'ڑ': {key:'R',shift:true}, 'ز': {key:'Z',shift:false}, 'ژ': {key:'X',shift:true},
+            'س': {key:'S',shift:false}, 'ش': {key:'X',shift:false}, 'ص': {key:'S',shift:true},
+            'ض': {key:'J',shift:true}, 'ط': {key:'V',shift:false}, 'ظ': {key:'V',shift:true},
+            'ع': {key:'E',shift:false}, 'غ': {key:'G',shift:true}, 'ف': {key:'F',shift:false},
+            'ق': {key:'Q',shift:false}, 'ک': {key:'K',shift:false}, 'گ': {key:'G',shift:false},
+            'ل': {key:'L',shift:false}, 'م': {key:'M',shift:false}, 'ن': {key:'N',shift:false},
+            'ں': {key:'N',shift:true}, 'و': {key:'W',shift:false}, 'ہ': {key:'O',shift:false},
+            'ۃ': {key:'O',shift:true}, 'ھ': {key:'H',shift:false}, 'ئ': {key:'U',shift:false},
+            'ی': {key:'I',shift:false}, 'ے': {key:'Y',shift:false}, ' ': {key:'SPACE',shift:false}
+        };
+
+        let currentLevel = 'beginner';
+        let lessons = levels[currentLevel];
+        let currentLesson = 0;
+        let started = false;
+        let timeLeft = 30;
+        let maxTime = 30;
+        let timerInterval;
+        let totalElapsedSeconds = 0;
+        let typedString = "";
+        let isFocused = false;
+
+        const textDisplay = document.getElementById('textDisplay');
+        const wrapperArea = document.getElementById('wrapperArea');
+        const mistakesEl = document.getElementById('mistakes');
+        const accuracyEl = document.getElementById('accuracy');
+        const wpmEl = document.getElementById('wpm');
+        const timerEl = document.getElementById('timer');
+        const keySound = document.getElementById('keySound');
+        const errorSound = document.getElementById('errorSound');
+
+        localStorage.setItem('keyboard_mode', 'phonetic');
+
+        function buildKeyboard() {
+            const keyboard = document.getElementById('keyboard');
+            keyboard.innerHTML = '';
+            const rows = [physicalRows[0], physicalRows[1], physicalRows[2]];
+            rows.forEach((row, index) => {
+                const rowDiv = document.createElement('div');
+                rowDiv.className = 'keyboard-row';
+                if (index === 2) {
+                    const shift = document.createElement('div');
+                    shift.className = 'key wide'; shift.id = 'key-LEFTSHIFT';
+                    shift.innerHTML = '<b>Shift</b>'; rowDiv.appendChild(shift);
+                }
+                row.forEach(key => {
+                    const div = document.createElement('div');
+                    div.className = 'key'; div.id = 'key-' + key[0];
+                    let displayUrduChar = key[1];
+                    if (key[0] === 'O') displayUrduChar = 'ہ';
+                    if (key[0] === 'H') displayUrduChar = 'ھ';
+                    div.innerHTML = `<b>${key[0]}</b><div class="key-ur">${displayUrduChar}</div>`;
+                    rowDiv.appendChild(div);
+                });
+                if (index === 2) {
+                    const shift = document.createElement('div');
+                    shift.className = 'key wide'; shift.id = 'key-RIGHTSHIFT';
+                    shift.innerHTML = '<b>Shift</b>'; rowDiv.appendChild(shift);
+                }
+                keyboard.appendChild(rowDiv);
+            });
+            const spaceRow = document.createElement('div');
+            spaceRow.className = 'keyboard-row';
+            const space = document.createElement('div');
+            space.className = 'key space'; space.id = 'key-SPACE';
+            spaceRow.appendChild(space); keyboard.appendChild(spaceRow);
+        }
+
+        function updateAnalogClock() {
+            const canvas = document.getElementById('analogClock');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width, h = canvas.height;
+            const cx = w/2, cy = h/2, r = 50;
+            ctx.clearRect(0, 0, w, h);
+            ctx.beginPath(); ctx.arc(cx, cy, r, 0, 2 * Math.PI);
+            ctx.fillStyle = '#f5e6c8'; ctx.fill();
+            ctx.strokeStyle = '#00aaff'; ctx.lineWidth = 2; ctx.stroke();
+            for (let i = 1; i <= 12; i++) {
+                const a = (i / 12) * 2 * Math.PI - Math.PI / 2;
+                const len = (i % 3 === 0) ? 10 : 6;
+                ctx.beginPath();
+                ctx.moveTo(cx + (r - 4) * Math.cos(a), cy + (r - 4) * Math.sin(a));
+                ctx.lineTo(cx + (r - len) * Math.cos(a), cy + (r - len) * Math.sin(a));
+                ctx.strokeStyle = '#333'; ctx.lineWidth = (i % 3 === 0) ? 3 : 1.5; ctx.stroke();
+            }
+            const now = new Date();
+            const hh = now.getHours() % 12, mm = now.getMinutes(), ss = now.getSeconds();
+            drawHand(ctx, cx, cy, (hh / 12 + mm / 720) * 2 * Math.PI - Math.PI / 2, r * 0.5, 5, '#b8860b');
+            drawHand(ctx, cx, cy, (mm / 60 + ss / 3600) * 2 * Math.PI - Math.PI / 2, r * 0.7, 3, '#333');
+            drawHand(ctx, cx, cy, (ss / 60) * 2 * Math.PI - Math.PI / 2, r * 0.8, 1.5, '#cc0000');
+            ctx.beginPath(); ctx.arc(cx, cy, 3, 0, 2 * Math.PI); ctx.fillStyle = '#333'; ctx.fill();
+        }
+        function drawHand(ctx, cx, cy, angle, length, width, color) {
+            ctx.beginPath(); ctx.moveTo(cx, cy);
+            ctx.lineTo(cx + length * Math.cos(angle), cy + length * Math.sin(angle));
+            ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = 'round'; ctx.stroke();
+        }
+        setInterval(updateAnalogClock, 1000);
+        updateAnalogClock();
+
+        function focusInput() { if (timeLeft > 0) { isFocused = true; wrapperArea.classList.add('focused'); } }
+
+        document.addEventListener('click', (e) => {
+            if (wrapperArea.contains(e.target)) focusInput();
+            else { isFocused = false; wrapperArea.classList.remove('focused'); }
+        });
+
+        function renderLesson() {
+            const text = lessons[currentLesson];
+            let htmlOutput = '';
+            for (let i = 0; i < text.length; i++) {
+                if (i < typedString.length) {
+                    if (typedString[i] === text[i]) htmlOutput += `<span class="correct">${text[i]}</span>`;
+                    else htmlOutput += `<span class="wrong">${text[i]}</span>`;
+                } else if (i === typedString.length) htmlOutput += `<span class="next-char">${text[i]}</span>`;
+                else htmlOutput += `<span class="pending">${text[i]}</span>`;
+            }
+            textDisplay.innerHTML = htmlOutput;
+            const hint = document.getElementById('enterHint');
+            hint.style.display = (typedString.length === text.length && typedString.length > 0) ? 'block' : 'none';
+        }
+
+        function highlightNextKey() {
+            document.querySelectorAll('.key').forEach(key => key.classList.remove('next-key-active', 'shift-active'));
+            const text = lessons[currentLesson];
+            const nextChar = text[typedString.length];
+            if (!nextChar) return;
+            const data = keyMap[nextChar];
+            if (!data) return;
+            const keyEl = document.getElementById('key-' + data.key);
+            if (keyEl) keyEl.classList.add('next-key-active');
+            if (data.shift) {
+                document.getElementById('key-LEFTSHIFT')?.classList.add('shift-active');
+                document.getElementById('key-RIGHTSHIFT')?.classList.add('shift-active');
+            }
+        }
+
+        function calculateStats(text, typed) {
+            let mistakes = 0;
+            for (let i = 0; i < typed.length; i++) if (typed[i] !== text[i]) mistakes++;
+            mistakesEl.innerText = mistakes;
+            let accuracy = typed.length ? Math.round(((typed.length - mistakes) / typed.length) * 100) : 100;
+            accuracyEl.innerText = accuracy + '%';
+        }
+
+        function updateProgress() {
+            const text = lessons[currentLesson];
+            document.getElementById('progressFill').style.width = (typedString.length / text.length) * 100 + '%';
+        }
+
+        function processTypingEngine(characterPressed) {
+            const text = lessons[currentLesson];
+            if (characterPressed === 'Backspace') {
+                if (typedString.length > 0) typedString = typedString.substring(0, typedString.length - 1);
+            } else {
+                let mappedChar = (localStorage.getItem('keyboard_mode') !== 'phonetic') ? characterPressed : engToUrduMap[characterPressed];
+                if (!mappedChar) return;
+                if (mappedChar === 'آ') mappedChar = 'ٓ';
+                if (typedString.length >= text.length) return;
+                typedString += mappedChar;
+                if (typedString[typedString.length - 1] !== text[typedString.length - 1]) {
+                    if (errorSound) { errorSound.currentTime = 0; errorSound.volume = 0.2; errorSound.play().catch(() => {}); }
+                }
+            }
+            if (!started && typedString.length > 0) { started = true; startTimer(); }
+            calculateStats(text, typedString);
+            renderLesson();
+            highlightNextKey();
+            updateProgress();
+            updateWPM();
+        }
+
+        function updateWPM() {
+            if (totalElapsedSeconds > 0) {
+                let timeSpentMin = totalElapsedSeconds / 60;
+                wpmEl.innerText = Math.round((typedString.length / 5) / timeSpentMin);
+            } else wpmEl.innerText = '0';
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                totalElapsedSeconds++;
+                timerEl.innerText = timeLeft;
+                document.getElementById('timerNearBox').innerText = timeLeft;
+                updateWPM();
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    isFocused = false;
+                    wrapperArea.classList.remove('focused');
+                    alert('⏰ ڈیمو کا وقت ختم! مکمل ورژن ڈاؤن لوڈ کریں۔');
+                }
+            }, 1000);
+        }
+
+        function resetTest() {
+            clearInterval(timerInterval);
+            started = false;
+            timeLeft = maxTime;
+            totalElapsedSeconds = 0;
+            timerEl.innerText = maxTime;
+            document.getElementById('timerNearBox').innerText = maxTime;
+            wpmEl.innerText = '0'; mistakesEl.innerText = '0'; accuracyEl.innerText = '100%';
+            typedString = '';
+            document.getElementById('progressFill').style.width = '0%';
+            renderLesson(); highlightNextKey();
+            setTimeout(focusInput, 50);
+        }
+
+        function nextLesson() {
+            currentLesson = (currentLesson + 1) % lessons.length;
+            typedString = ''; started = false; resetTest();
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.ctrlKey || e.altKey || e.metaKey) return;
+            const isInputAllowed = (isFocused && timeLeft > 0);
+            if (!isInputAllowed) return;
+            if (keySound && isFocused) { keySound.currentTime = 0; keySound.play().catch(() => {}); }
+            let keyKey = e.key.toUpperCase();
+            if (e.key === ' ') keyKey = 'SPACE';
+            else if (urduToEngKeyMap[e.key]) keyKey = urduToEngKeyMap[e.key];
+            const el = document.getElementById('key-' + keyKey);
+            if (el) el.classList.add('active');
+            if (e.key === 'Shift') {
+                document.getElementById('key-LEFTSHIFT')?.classList.add('active');
+                document.getElementById('key-RIGHTSHIFT')?.classList.add('active');
+            }
+            if (e.key === 'Backspace' || e.key === ' ' || e.key.length === 1) {
+                e.preventDefault(); processTypingEngine(e.key);
+            }
+            if (e.key === 'Enter' && typedString.length === lessons[currentLesson].length && typedString.length > 0) {
+                e.preventDefault(); nextLesson();
+            }
+        });
+
+        window.addEventListener('keyup', (e) => {
+            let keyKey = e.key.toUpperCase();
+            if (e.key === ' ') keyKey = 'SPACE';
+            else if (urduToEngKeyMap[e.key]) keyKey = urduToEngKeyMap[e.key];
+            const el = document.getElementById('key-' + keyKey);
+            if (el) el.classList.remove('active');
+            if (e.key === 'Shift') {
+                document.getElementById('key-LEFTSHIFT')?.classList.remove('active');
+                document.getElementById('key-RIGHTSHIFT')?.classList.remove('active');
+            }
+        });
+
+        function setKeyboardMode(mode) {
+            localStorage.setItem('keyboard_mode', mode);
+            alert(mode === 'phonetic' ? '🔤 فونیٹک موڈ فعال' : '🖥️ ڈیفالٹ موڈ فعال');
+        }
+
+        function openDownload() {
+            // ⭐ یہاں EXE ڈاؤن لوڈ لنک رکھیں
+            window.open('https://your-website.com/download/MI-Urdu-Typing-Master.exe', '_blank');
+        }
+
+        buildKeyboard();
+        resetTest();
+    </script>
+</body>
+</html>
