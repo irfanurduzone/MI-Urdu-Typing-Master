@@ -106,7 +106,24 @@ const masterQuestions = [
  { q: "اسلام میں سب سے پہلے اذان دینے والے کون تھے؟", options: ["حضرت ابوبکر صدیقؓ", "حضرت بلال بن رباحؓ", "حضرت عمر فاروقؓ", "حضرت زید بن حارثہؓ"], answer: 1, explain: "حضرت بلال بن رباحؓ (بلال حبشی) اسلام کے پہلے مؤذن تھے، جنہیں نبی کریم ﷺ نے ان کی خوبصورت آواز کی وجہ سے مقرر کیا۔", cat: "islamiat" },
   { q: "دنیا کا سب سے بڑا شہر کون سا ہے؟", options: ["ٹوکیو", "نیو یارک", "لندن", "کراچی"], answer: 0, explain: "ٹوکیو", cat: "gk" },
   { q: "دنیا کا سب سے خشک صحرا کون سا ہے؟", options: ["صحرائے صحارا", "صحرائے اٹاکاما", "صحرائے گوبی", "صحرائے تھر"], answer: 1, explain: "اٹاکاما", cat: "gk" },
-  { q: "دنیا کا سب سے بڑا پھول کون سا ہے؟", options: ["رافلیزیا", "سورج مکھی", "گلاب", "کنول"], answer: 0, explain: "رافلیزیا", cat: "gk" }
+  { q: "دنیا کا سب سے بڑا پھول کون سا ہے؟", options: ["رافلیزیا", "سورج مکھی", "گلاب", "کنول"], answer: 0, explain: "رافلیزیا", cat: "gk" },
+ 
+ // ===== ریاضی (Math) — 15 =====
+  { q: "5 + 7 = ?", options: ["10", "11", "12", "13"], answer: 2, explain: "5 + 7 = 12", cat: "math" },
+  { q: "12 × 8 = ?", options: ["86", "96", "106", "116"], answer: 1, explain: "12 × 8 = 96", cat: "math" },
+  { q: "144 ÷ 12 = ?", options: ["10", "11", "12", "13"], answer: 2, explain: "144 ÷ 12 = 12", cat: "math" },
+  { q: "√144 = ?", options: ["10", "11", "12", "14"], answer: 2, explain: "√144 = 12", cat: "math" },
+  { q: "2/3 of 90 = ?", options: ["30", "45", "60", "75"], answer: 2, explain: "90 × 2/3 = 60", cat: "math" },
+  { q: "15% of 200 = ?", options: ["15", "20", "25", "30"], answer: 3, explain: "200 × 15/100 = 30", cat: "math" },
+  { q: "مثلث کے زاویوں کا مجموعہ کتنا ہے؟", options: ["90°", "180°", "270°", "360°"], answer: 1, explain: "مثلث کے تینوں زاویوں کا مجموعہ 180° ہوتا ہے", cat: "math" },
+  { q: "دائرے کا رقبہ (Area) کیا ہے؟", options: ["2πr", "πr²", "πd", "r²"], answer: 1, explain: "دائرے کا رقبہ = πr²", cat: "math" },
+  { q: "4 اور 6 کا LCM کیا ہے؟", options: ["8", "10", "12", "24"], answer: 2, explain: "LCM of 4 and 6 = 12", cat: "math" },
+  { q: "12 اور 18 کا HCF کیا ہے؟", options: ["2", "3", "6", "9"], answer: 2, explain: "HCF of 12 and 18 = 6", cat: "math" },
+  { q: "5, 10, 15 کا اوسط کیا ہے؟", options: ["5", "10", "15", "30"], answer: 1, explain: "Average = (5+10+15)/3 = 10", cat: "math" },
+  { q: "2⁵ = ?", options: ["10", "25", "32", "64"], answer: 2, explain: "2⁵ = 2×2×2×2×2 = 32", cat: "math" },
+  { q: "5! = ?", options: ["25", "60", "120", "720"], answer: 2, explain: "5! = 5×4×3×2×1 = 120", cat: "math" },
+  { q: "سادہ سود: P=1000، R=5%، T=2 سال → سود = ?", options: ["50", "100", "150", "200"], answer: 1, explain: "SI = P×R×T/100 = 1000×5×2/100 = 100", cat: "math" },
+  { q: "x² - 9 = 0 کے حل کیا ہیں؟", options: ["±2", "±3", "±4", "±9"], answer: 1, explain: "x² = 9 → x = ±3", cat: "math" }
 ];
 
 // ============================================================
@@ -114,6 +131,9 @@ const masterQuestions = [
 // ============================================================
 
 const STORAGE_KEY = 'quiz_questions_100';
+
+const LABELS = ["A", "B", "C", "D"]; 
+const BOOKMARK_KEY = 'quiz_bookmark';
 
 // ===== ڈپلیکیٹ ہٹانے کا فنکشن =====
 function removeDuplicates(arr) {
@@ -219,6 +239,7 @@ function loadCategoryQuestions() {
   progressFill.style.width = '0%';
   resultScreen.classList.remove('show');
   quizArea.classList.remove('hidden');
+  hideBanner(); 
 
   if (totalCount) totalCount.textContent = questions.length;
 
@@ -240,7 +261,6 @@ function shuffleQuestion(q) {
   };
 }
 
-// ===== سوال لوڈ =====
 function loadQuestion() {
   answered = false;
 
@@ -257,7 +277,7 @@ function loadQuestion() {
   }
 
   currentShuffledQ = shuffleQuestion(questions[currentQ]);
-const q = currentShuffledQ;
+  const q = currentShuffledQ;
   qNum.textContent = `سوال ${currentQ + 1} / ${questions.length}`;
   qText.textContent = q.q;
   feedback.className = 'feedback';
@@ -268,11 +288,10 @@ const q = currentShuffledQ;
   q.options.forEach((opt, i) => {
     const div = document.createElement('div');
     div.className = 'option';
-    div.textContent = `${i + 1}. ${opt}`;
+    div.innerHTML = `<span class="opt-label">${LABELS[i]}</span><span class="opt-text">${opt}</span>`;
     div.onclick = () => selectAnswer(i, div);
     optionsEl.appendChild(div);
   });
-
   progressFill.style.width = `${(currentQ / questions.length) * 100}%`;
   statQ.textContent = currentQ + 1;
 }
@@ -281,6 +300,7 @@ const q = currentShuffledQ;
 function selectAnswer(index, el) {
   if (answered) return;
   answered = true;
+  hideBanner();                    // 👈 یہ لائن شامل کریں
   const q = currentShuffledQ;
   const allOptions = optionsEl.querySelectorAll('.option');
   allOptions.forEach(o => o.classList.add('disabled'));
@@ -301,17 +321,19 @@ function selectAnswer(index, el) {
   statCorrect.textContent = correctCount;
   statWrong.textContent = wrongCount;
   nextBtn.disabled = false;
+  saveBookmark();                  // 👈 یہ لائن شامل کریں
 }
-
 // ===== اگلا =====
 nextBtn.onclick = () => {
+  hideBanner();
   currentQ++;
   if (currentQ < questions.length) loadQuestion();
   else showResult();
 };
-
 // ===== نتیجہ =====
 function showResult() {
+  clearBookmark();              // 👈 یہ لائن شامل کریں
+  hideBanner();     
   quizArea.classList.add('hidden');
   resultScreen.classList.add('show');
   progressFill.style.width = '100%';
@@ -341,6 +363,89 @@ function showResult() {
 
 // ===== دوبارہ =====
 function restartQuiz() {
+  loadCategoryQuestions();
+}
+// ===== 📌 بک مارک (ریزیوم پوائنٹ) =====
+
+function saveBookmark() {
+  if (questions.length === 0) return;
+  const nextPos = currentQ + (answered ? 1 : 0);
+  if (nextPos >= questions.length) {
+    localStorage.removeItem(BOOKMARK_KEY);
+    return;
+  }
+  const state = {
+    cat: document.getElementById('categorySelect').value,
+    shuffle: document.getElementById('shuffleSelect').value,
+    order: questions.map(q => q.q),
+    currentQ: nextPos,
+    correctCount,
+    wrongCount,
+    userAnswers,
+    timestamp: Date.now()
+  };
+  localStorage.setItem(BOOKMARK_KEY, JSON.stringify(state));
+}
+
+function clearBookmark() {
+  localStorage.removeItem(BOOKMARK_KEY);
+}
+
+function getBookmark() {
+  const saved = localStorage.getItem(BOOKMARK_KEY);
+  if (!saved) return null;
+  try { return JSON.parse(saved); } catch { return null; }
+}
+
+function hideBanner() {
+  const b = document.getElementById('resumeBanner');
+  if (b) b.classList.remove('show');
+}
+
+function showResumeBanner() {
+  const state = getBookmark();
+  if (!state) return;
+  if (!state.currentQ || state.currentQ <= 0) return;
+  const b = document.getElementById('resumeBanner');
+  const t = document.getElementById('resumeText');
+  if (!b || !t) return;
+  const catNames = {abbr:'مخففات', computer:'کمپیوٹر', pakistan:'پاکستان', islamiat:'اسلامیات', gk:'جنرل نالج', math:'ریاضی', all:'تمام سوالات', general:'دیگر'};
+  t.textContent = `📌 آپ نے پہلے سوال ${state.currentQ + 1} پر چھوڑا تھا (${catNames[state.cat] || state.cat})`;
+  b.classList.add('show');
+}
+
+function resumeFromBookmark() {
+  const state = getBookmark();
+  if (!state) return;
+  hideBanner();
+
+  document.getElementById('categorySelect').value = state.cat;
+  document.getElementById('shuffleSelect').value = state.shuffle;
+
+  const pool = state.cat === 'all' ? allQuestions : allQuestions.filter(q => q.cat === state.cat);
+  const byText = new Map(pool.map(q => [q.q, q]));
+  questions = state.order.map(text => byText.get(text)).filter(Boolean);
+
+  if (questions.length === 0) { clearBookmark(); return; }
+  if (state.currentQ >= questions.length) { clearBookmark(); return; }
+
+  currentQ = state.currentQ;
+  correctCount = state.correctCount || 0;
+  wrongCount = state.wrongCount || 0;
+  userAnswers = state.userAnswers || [];
+  statCorrect.textContent = correctCount;
+  statWrong.textContent = wrongCount;
+
+  if (totalCount) totalCount.textContent = questions.length;
+  resultScreen.classList.remove('show');
+  quizArea.classList.remove('hidden');
+
+  loadQuestion();
+}
+
+function startFresh() {
+  clearBookmark();
+  hideBanner();
   loadCategoryQuestions();
 }
 
@@ -481,5 +586,6 @@ window.onload = function() {
   if (catEl) catEl.addEventListener('change', loadCategoryQuestions);
   if (shuffleEl) shuffleEl.addEventListener('change', loadCategoryQuestions);
   loadCategoryQuestions();
+  showResumeBanner();           // 👈 یہ نئی لائن
   loadFirebaseQuestions();
 };
