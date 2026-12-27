@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://irfanurduzone.github.io/MI-Urdu-Typing-Master/sitemap.xml
