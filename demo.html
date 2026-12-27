@@ -2,7 +2,7 @@
 <html lang="ur" dir="rtl">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>MI اردو ٹائپنگ ماسٹر — ڈیمو</title>
     <style>
      @font-face {
@@ -147,14 +147,120 @@
         }
         .demo-end-box p { margin: 4px 0; font-size: 15px; color: #e0e0e0; }
         .hidden { display: none !important; }
+        .level-switch {
+            display: flex; gap: 6px; justify-content: center; margin: 8px 0;
+        }
+        .level-switch button {
+            padding: 6px 16px; border-radius: 8px; border: 1px solid rgba(109,213,255,0.3);
+            background: rgba(19,36,59,0.5); color: var(--accent); font-size: 12px;
+            font-weight: bold; cursor: pointer; transition: all 0.3s ease;
+        }
+        .level-switch button:hover { background: var(--accent); color: black; }
+        .level-switch button.active-level {
+            background: var(--accent); color: black; border-color: #fff;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+        }
+
+        /* ⭐ مخفی input — موبائل کی بورڈ کے لیے */
+        #hiddenInput {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+            width: 1px;
+            height: 1px;
+            left: 0;
+            top: 0;
+        }
+
+        /* ⭐ موبائل کے لیے بہتر */
+        @media (max-width: 768px) {
+            body {
+                padding: 8px;
+                border-width: 3px !important;
+            }
+            .main-layout {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+            .sidebar-bar {
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 4px;
+            }
+            .sidebar-bar .card,
+            .sidebar-bar .timer-card {
+                flex: 1 1 calc(50% - 4px);
+                min-width: 0;
+            }
+            .card h3, .timer-card h3 {
+                font-size: 11px;
+            }
+            .value {
+                font-size: 16px;
+            }
+            #textDisplay {
+                font-size: clamp(22px, 6vw, 32px);
+                line-height: 1.8;
+                width: 100%;
+                padding-right: 40px;
+            }
+            .typing-area-wrapper {
+                padding: 10px 8px;
+                min-height: 80px;
+            }
+            .timer-near-box {
+                font-size: 13px;
+                top: 10px;
+                left: 6px;
+            }
+            .keyboard {
+                display: none; /* موبائل پر اردو کی بورڈ چھپا دیں */
+            }
+            .level-switch button {
+                padding: 8px 14px;
+                font-size: 13px;
+            }
+            .bottom button {
+                padding: 8px 10px;
+                font-size: 13px;
+            }
+            .title {
+                font-size: 20px;
+            }
+            .subtitle {
+                font-size: 16px;
+            }
+            .demo-banner {
+                font-size: 14px;
+                padding: 8px;
+            }
+            .header-top {
+                gap: 4px;
+            }
+            .top-left-clock {
+                width: 70px !important;
+                height: 70px !important;
+            }
+            #analogClock {
+                width: 70px !important;
+                height: 70px !important;
+            }
+            .user-name-display {
+                font-size: 15px;
+            }
+            .header-right select {
+                font-size: 12px !important;
+                padding: 4px 6px !important;
+            }
+        }
     </style>
 </head>
 <body>
 
     <!-- ⭐ ڈیمو بینر -->
     <div class="demo-banner">
-        🎬 یہ <strong>ڈیمو ورژن</strong> ہے — صرف 2 سبق اور 30 سیکنڈ ٹائمر۔
-        <a href="landing.html">مکمل ورژن ڈاؤن لوڈ کریں</a>
+        🎬 یہ <strong>ڈیمو ورژن</strong> ہے — صرف 2 اردو + 2 انگلش سبق اور 30 سیکنڈ ٹائمر۔
+        <a href="index.html#download">مکمل ورژن ڈاؤن لوڈ کریں</a>
     </div>
 
     <div class="sticky-header">
@@ -200,21 +306,30 @@
                     <div id="textDisplay"></div>
                     <div id="enterHint" style="color:#ffb703;font-size:20px;text-align:right;display:none;margin-top:5px;padding-right:80px;direction:ltr;width:40%;">⏎ Enter → اگلا سبق</div>
                     <div class="timer-near-box">⏱ <span id="timerNearBox">30</span>s</div>
+                    <!-- ⭐ مخفی input — موبائل کی بورڈ کے لیے -->
+                    <input type="text" id="hiddenInput" 
+                           autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
                 </div>
                 <div class="progress-bar"><div id="progressFill"></div></div>
             </div>
 
             <div class="keyboard" id="keyboard"></div>
 
+            <!-- ⭐ لیول سوئچ (اردو / انگلش) -->
+            <div class="level-switch">
+                <button id="btn-urdu" class="active-level" onclick="setDemoLevel('urdu')">🇵🇰 اردو ڈیمو</button>
+                <button id="btn-english" onclick="setDemoLevel('english')">🇬🇧 انگلش ڈیمو</button>
+            </div>
+
+            <!-- ⭐ صرف ری سیٹ اور اگلا سبق -->
             <div class="bottom">
                 <button onclick="resetTest()">🔄 ری سیٹ</button>
                 <button onclick="nextLesson()">📖 اگلا سبق</button>
-                <button class="btn-download" onclick="openDownload()">⬇️ مکمل ورژن ڈاؤن لوڈ کریں</button>
             </div>
 
             <div class="demo-end-box">
                 <p>✅ یہ صرف <strong>ڈیمو</strong> ہے۔</p>
-                <p>مکمل ورژن میں <strong>50+ سبق، تمام لیولز، اسپیڈ ٹیسٹ، ایڈوانس نوٹ پیڈ</strong> اور <strong>آف لائن</strong> استعمال شامل ہے۔</p>
+                <p>مکمل ورژن میں <strong>50+ اردو و انگلش سبق، تمام لیولز، اسپیڈ ٹیسٹ، ایڈوانس نوٹ پیڈ</strong> اور <strong>آف لائن</strong> استعمال شامل ہے۔</p>
                 <button class="btn-download" onclick="openDownload()">⬇️ فل ورژن ڈاؤن لوڈ کریں</button>
             </div>
         </div>
@@ -224,14 +339,19 @@
     <audio id="errorSound" src="error.mp3" preload="auto"></audio>
 
     <script>
-        // ⭐ ڈیمو: صرف 2 سبق، 30 سیکنڈ ٹائمر
+        // ⭐ ڈیمو: 2 اردو + 2 انگلش سبق، 30 سیکنڈ ٹائمر
         const levels = {
-            beginner: [
+            urdu: [
                 'ا س د ف گ ھ ج ک ل ھ ج ک ل ف د س ',
                 'ق و ع ر ت ے ی ہ پ ز ش چ ط ب ن م ظاہر',
+            ],
+            english: [
+                'The quick brown fox jumps over the lazy dog',
+                'Practice makes a man perfect',
             ]
         };
 
+        // ⭐ اردو فونیٹک میپنگ
         const engToUrduMap = {
             'a': 'ا', 'A': 'آ',  'b': 'ب', 'B': 'ٹ', 'c': 'چ', 'C': 'ث',
             'd': 'د', 'D': 'ڈ', 'e': 'ع', 'E': 'ٰ', 'f': 'ف', 'F': 'ف',
@@ -277,7 +397,10 @@
             'ی': {key:'I',shift:false}, 'ے': {key:'Y',shift:false}, ' ': {key:'SPACE',shift:false}
         };
 
-        let currentLevel = 'beginner';
+        // ⭐ اردو حروف کی فہرست (موبائل کے لیے)
+        const urduChars = 'ابپتٹثجچحخدڈذرڑزژسشصضطظعغفقکگلمنںوہۃھءیےآ';
+
+        let currentLevel = 'urdu';
         let lessons = levels[currentLevel];
         let currentLesson = 0;
         let started = false;
@@ -287,6 +410,7 @@
         let totalElapsedSeconds = 0;
         let typedString = "";
         let isFocused = false;
+        let isMobile = window.innerWidth <= 768;
 
         const textDisplay = document.getElementById('textDisplay');
         const wrapperArea = document.getElementById('wrapperArea');
@@ -296,6 +420,7 @@
         const timerEl = document.getElementById('timer');
         const keySound = document.getElementById('keySound');
         const errorSound = document.getElementById('errorSound');
+        const hiddenInput = document.getElementById('hiddenInput');
 
         localStorage.setItem('keyboard_mode', 'phonetic');
 
@@ -367,7 +492,16 @@
         setInterval(updateAnalogClock, 1000);
         updateAnalogClock();
 
-        function focusInput() { if (timeLeft > 0) { isFocused = true; wrapperArea.classList.add('focused'); } }
+        // ⭐ focusInput — موبائل پر کی بورڈ کھولے
+        function focusInput() {
+            if (timeLeft > 0) {
+                isFocused = true;
+                wrapperArea.classList.add('focused');
+                if (isMobile && hiddenInput) {
+                    hiddenInput.focus();
+                }
+            }
+        }
 
         document.addEventListener('click', (e) => {
             if (wrapperArea.contains(e.target)) focusInput();
@@ -391,6 +525,7 @@
 
         function highlightNextKey() {
             document.querySelectorAll('.key').forEach(key => key.classList.remove('next-key-active', 'shift-active'));
+            if (currentLevel !== 'urdu') return;
             const text = lessons[currentLesson];
             const nextChar = text[typedString.length];
             if (!nextChar) return;
@@ -417,12 +552,25 @@
             document.getElementById('progressFill').style.width = (typedString.length / text.length) * 100 + '%';
         }
 
+        // ⭐ processTypingEngine — موبائل اور کمپیوٹر دونوں کے لیے
         function processTypingEngine(characterPressed) {
             const text = lessons[currentLesson];
             if (characterPressed === 'Backspace') {
                 if (typedString.length > 0) typedString = typedString.substring(0, typedString.length - 1);
             } else {
-                let mappedChar = (localStorage.getItem('keyboard_mode') !== 'phonetic') ? characterPressed : engToUrduMap[characterPressed];
+                let mappedChar;
+                if (currentLevel === 'english') {
+                    mappedChar = characterPressed;
+                } else {
+                    // ⭐ اردو: اگر حرف پہلے سے اردو میں ہے تو براہ راست، ورنہ فونیٹک میپنگ
+                    if (urduChars.includes(characterPressed)) {
+                        mappedChar = characterPressed;
+                    } else if (engToUrduMap[characterPressed]) {
+                        mappedChar = engToUrduMap[characterPressed];
+                    } else {
+                        mappedChar = characterPressed;
+                    }
+                }
                 if (!mappedChar) return;
                 if (mappedChar === 'آ') mappedChar = 'ٓ';
                 if (typedString.length >= text.length) return;
@@ -458,7 +606,9 @@
                     clearInterval(timerInterval);
                     isFocused = false;
                     wrapperArea.classList.remove('focused');
-                    alert('⏰ ڈیمو کا وقت ختم! مکمل ورژن ڈاؤن لوڈ کریں۔');
+                    if (confirm('⏰ ڈیمو کا وقت ختم!\n\nکیا آپ مکمل ورژن ڈاؤن لوڈ کرنا چاہتے ہیں؟')) {
+                        window.open('index.html#download', '_blank');
+                    }
                 }
             }, 1000);
         }
@@ -482,10 +632,31 @@
             typedString = ''; started = false; resetTest();
         }
 
+        // ⭐ ڈیمو لیول سوئچ (اردو / انگلش)
+        function setDemoLevel(level) {
+            currentLevel = level;
+            lessons = levels[level];
+            currentLesson = 0;
+            typedString = '';
+            started = false;
+
+            document.getElementById('btn-urdu').classList.remove('active-level');
+            document.getElementById('btn-english').classList.remove('active-level');
+            document.getElementById('btn-' + level).classList.add('active-level');
+
+            // اردو میں کی بورڈ دکھائیں، انگلش میں چھپائیں
+            const kb = document.getElementById('keyboard');
+            kb.style.display = (level === 'urdu') ? 'flex' : 'none';
+
+            resetTest();
+        }
+
+        // ⭐ کمپیوٹر کی بورڈ
         window.addEventListener('keydown', (e) => {
             if (e.ctrlKey || e.altKey || e.metaKey) return;
             const isInputAllowed = (isFocused && timeLeft > 0);
             if (!isInputAllowed) return;
+            if (isMobile) return; // موبائل پر یہ کام نہیں کرے گا
             if (keySound && isFocused) { keySound.currentTime = 0; keySound.play().catch(() => {}); }
             let keyKey = e.key.toUpperCase();
             if (e.key === ' ') keyKey = 'SPACE';
@@ -505,6 +676,7 @@
         });
 
         window.addEventListener('keyup', (e) => {
+            if (isMobile) return;
             let keyKey = e.key.toUpperCase();
             if (e.key === ' ') keyKey = 'SPACE';
             else if (urduToEngKeyMap[e.key]) keyKey = urduToEngKeyMap[e.key];
@@ -516,14 +688,32 @@
             }
         });
 
+        // ⭐ موبائل کی بورڈ سے ٹائپنگ وصول کریں
+        if (hiddenInput) {
+            hiddenInput.addEventListener('input', function(e) {
+                if (timeLeft <= 0) return;
+                const val = e.target.value;
+                if (!val) return;
+                const char = val[val.length - 1];
+                processTypingEngine(char);
+                e.target.value = '';
+            });
+
+            hiddenInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Backspace' && typedString.length > 0) {
+                    e.preventDefault();
+                    processTypingEngine('Backspace');
+                }
+            });
+        }
+
         function setKeyboardMode(mode) {
             localStorage.setItem('keyboard_mode', mode);
             alert(mode === 'phonetic' ? '🔤 فونیٹک موڈ فعال' : '🖥️ ڈیفالٹ موڈ فعال');
         }
 
         function openDownload() {
-            // ⭐ یہاں EXE ڈاؤن لوڈ لنک رکھیں
-            window.open('https://your-website.com/download/MI-Urdu-Typing-Master.exe', '_blank');
+            window.open('index.html#download', '_blank');
         }
 
         buildKeyboard();
