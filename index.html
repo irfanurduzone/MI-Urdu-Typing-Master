@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MI Urdu Typing Master - Official Website</title>
-	    <link rel="manifest" href="manifest.json">
-        <meta name="theme-color" content="#120b2e">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>MI Urdu Typing & Quiz Learning Zone – مفت ٹائپنگ اور کوئز پریکٹس</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="logo.png">
+    <meta name="theme-color" content="#120b2e">
     <style>
         /* ===== فونٹ ===== */
         @font-face {
@@ -1027,7 +1027,7 @@
     <nav class="navbar">
         <ul class="nav-links">
             <li><a href="index.html"><i class="fas fa-home"></i> ہوم</a></li>
-            <li><a href="#" id="installAppBtn" onclick="installApp(event)" style="display: none;"><i class="fas fa-mobile-alt"></i> انسٹال ایپ</a></li>
+            <li><a href="#" id="installAppBtn" onclick="installApp(event)"><i class="fas fa-download"></i> انسٹال ایپ</a></li>
             <li><a href="about.html"><i class="fas fa-info-circle"></i> ہمارے بارے میں</a></li>
             <li><a href="contact.html"><i class="fas fa-envelope"></i> رابطہ</a></li>
             <li><a href="admin/index.html" class="admin-btn"><i class="fas fa-user-shield"></i> ایڈمن</a></li>
@@ -1043,7 +1043,7 @@
     </nav>
 
     <!-- ===== ہیڈر ===== -->
-    <h1>⌨️ MI Urdu Typing Zone</h1>
+   <h1> MI Urdu Typing & Quiz Learning Zone</h1>
 
         <!-- ===== گیمز، ٹولز اور ٹائپنگ ماسٹر کارڈ گرڈ ===== -->
     <section class="tools-section" id="tools">
@@ -1471,38 +1471,35 @@
         typeQuote();
     });
 	    // ===== PWA Install (انسٹال ایپ) کا کوڈ =====
-    let deferredPrompt = null;
+let deferredPrompt = null;
 
-    window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        deferredPrompt = e;
-        const btn = document.getElementById('installAppBtn');
-        if (btn) btn.style.display = 'flex';
-    });
+// یہ بلاک فنکشن سے باہر ہو
+window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+});
 
-    window.installApp = async function(event) {
-        if (event) event.preventDefault();
-        const btn = document.getElementById('installAppBtn');
-        
-        if (!deferredPrompt) {
-            alert("براؤزر ابھی انسٹال کی اجازت نہیں دے رہا۔\nبراہ کرم Chrome یا Edge استعمال کریں، یا براؤزر مینو سے 'Install App' منتخب کریں۔");
-            return;
-        }
-        
-        deferredPrompt.prompt();
-        const { outcome } = await deferredPrompt.userChoice;
-        
-        if (outcome === 'accepted') {
-            btn.style.display = 'none';
-            alert("✅ ایپ کامیابی سے انسٹال ہو گئی!");
-        }
-        deferredPrompt = null;
-    };
+window.installApp = async function(event) {
+    if (event) event.preventDefault();
 
-       window.addEventListener('appinstalled', () => {
-        const btn = document.getElementById('installAppBtn');
-        if (btn) btn.style.display = 'none';
-    });
+    if (window.matchMedia('(display-mode: standalone)').matches) {
+        alert("✅ ایپ پہلے سے انسٹال ہے!");
+        return;
+    }
+
+    if (!deferredPrompt) {
+        alert("براؤزر ابھی انسٹال کی اجازت نہیں دے رہا۔\nبراہ کرم Chrome یا Edge استعمال کریں، یا براؤزر مینو سے 'Install App' منتخب کریں۔");
+        return;
+    }
+
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+
+    if (outcome === 'accepted') {
+        alert("✅ ایپ کامیابی سے انسٹال ہو گئی!");
+    }
+    deferredPrompt = null;
+};
 </script>
 
 <!-- Firebase Init -->
@@ -1521,6 +1518,15 @@ if ('serviceWorker' in navigator) {
             .then(() => console.log('✅ SW registered'))
             .catch((err) => console.error('❌ SW error:', err));
     });
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "MI Urdu Typing & Quiz Learning Zone",
+  "url": "https://irfanurduzone.github.io/MI-Urdu-Typing-Master/",
+  "logo": "https://irfanurduzone.github.io/MI-Urdu-Typing-Master/logo.png"
 }
 </script>
 
