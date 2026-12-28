@@ -12,11 +12,11 @@ window.loginAdmin = async function() {
     const password = document.getElementById('password').value;
     
     try {
-        loginError.style.display = 'none';
+        if (loginError) loginError.style.display = 'none';
         await signInWithEmailAndPassword(auth, email, password);
     } catch (error) {
         console.error("Login Error:", error);
-        loginError.style.display = 'block';
+        if (loginError) loginError.style.display = 'block';
     }
 };
 
@@ -32,12 +32,12 @@ window.logoutAdmin = async function() {
 // سیکیورٹی چیک (لاگ ان رہنے پر پینل کھلا رہے گا)
 onAuthStateChanged(auth, (user) => {
     if (user) {
-        loginScreen.style.display = 'none';
-        adminPanel.style.display = 'flex'; // یہاں flex کیا گیا ہے تاکہ کارڈز صحیح دکھیں
+        if (loginScreen) loginScreen.style.display = 'none';
+        if (adminPanel) adminPanel.style.display = 'flex';
         console.log("Logged in as:", user.email);
     } else {
-        loginScreen.style.display = 'block';
-        adminPanel.style.display = 'none';
+        if (loginScreen) loginScreen.style.display = 'block';
+        if (adminPanel) adminPanel.style.display = 'none';
     }
 });
 
